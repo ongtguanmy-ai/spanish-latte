@@ -67,7 +67,6 @@ API keys are optional, and `scripts/setup_env.sh` prints live `[SET]`/`[UNSET]` 
 - **Visuals**:
   - Default live runtime: bespoke warm espresso-outlined inline SVGs (`js/art.js`) covering 100% of cards, unit covers, dialogue scenes, phonics tiles, and exact countable numbers (`count_1` to `count_10`, always SVG so counts never drift).
   - Optional upgrade (`tools/generate_images.py` with Paid-Tier `GEMINI_API_KEY`): calls Gemini Nano Banana 3 on `v1beta` with transparent PNG output and SHA-256 caching in `pictures/manifest.json`.
-  - Built-in Antigravity `generate_image` may also be used optionally for hero or unit-cover illustrations later without requiring `GEMINI_API_KEY`, while keeping 100% inline SVG fallback coverage.
 
 ## 6. Milestones
 

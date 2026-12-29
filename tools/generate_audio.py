@@ -825,7 +825,20 @@ def detect_ffmpeg_audio_filters(ffmpeg_bin: str | None = None) -> dict:
 
 def make_slow_clip(src_mp3: Path, dst_mp3: Path, ffmpeg_info: dict) -> bool:
     """Generate a 0.75x pitch-preserved MP3 only when ffmpeg supports atempo."""
-    if not ffmpeg_info.get("atempo") or not ffmpeg_info.get("path"):
+    if not ffmpeg_info.get("atempo"):
+        return False
+    return _filter_mp3(src_mp3, dst_mp3, ffmpeg_info, "atempo=0.75")
+
+
+def normalize_clip(mp3: Path, ffmpeg_info: dict) -> bool:
+    """Even out the loudness of one MP3 in place; the original is kept if ffmpeg fails."""
+    if not ffmpeg_info.get("loudnorm"):
+        return False
+    return _filter_mp3(mp3, mp3, ffmpeg_info, "loudnorm=I=-16:TP=-1.5:LRA=11")
+
+
+def _filter_mp3(src_mp3: Path, dst_mp3: Path, ffmpeg_info: dict, audio_filter: str) -> bool:
+    if not ffmpeg_info.get("path"):
         return False
     fd, tmp_name = tempfile.mkstemp(dir=str(dst_mp3.parent), prefix=f".{dst_mp3.stem}.", suffix=".tmp.mp3")
     os.close(fd)
@@ -840,7 +853,9 @@ def make_slow_clip(src_mp3: Path, dst_mp3: Path, ffmpeg_info: dict) -> bool:
                 "-i",
                 str(src_mp3),
                 "-filter:a",
-                "atempo=0.75",
+                audio_filter,
+                "-ar",
+                "44100",
                 "-codec:a",
                 "libmp3lame",
                 "-b:a",
@@ -912,7 +927,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument("--force", action="store_true", help="Regenerate cached clips even if SHA-256 matches")
     parser.add_argument("--env-file", default=None, help="Optional .env file path (values are never logged)")
     parser.add_argument("--generate-slow", action="store_true", help="Create *_slow.mp3 clips if ffmpeg supports atempo")
-    parser.add_argument("--normalize", action="store_true", help="Normalize loudness if ffmpeg supports loudnorm")
+    parser.add_argument("--normalize", action="store_true", help="Even out the loudness of newly generated clips if ffmpeg supports loudnorm")
     parser.add_argument("--delay", type=float, default=0.05, help="Pause between API requests in seconds")
     return parser.parse_args(argv)
 
@@ -1102,13 +1117,15 @@ def main(argv: list[str] | None = None, *, opener=urllib.request.urlopen, sleep_
         rel_url = f"audio/{item['id']}.mp3"
         out_path = root / rel_url
         atomic_write_bytes(out_path, mp3_bytes)
+        if args.normalize and ffmpeg_info["loudnorm"] and not normalize_clip(out_path, ffmpeg_info):
+            print(f"  WARN: could not normalize {item['id']}; keeping the original loudness.")
 
         entry = {
             "hash": item["hash"],
             "text": item["text"],
             "voice": item["voice"],
             "audioUrl": rel_url,
-            "bytes": len(mp3_bytes),
+            "bytes": out_path.stat().st_size,
             "characterCost": meta["characterCost"],
             "requestId": meta["requestId"],
         }

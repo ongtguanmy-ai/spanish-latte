@@ -276,6 +276,13 @@ def _allow_matches(
     return True
 
 
+_BENIGN_ABORT_RE = re.compile(r"\.(?:mp3|png|webp|svg|ico|woff2?|css|js|json)$", re.I)
+
+# Served in place of audio/manifest.json unless a test asks for recorded_audio=True, so tests that
+# read window.__speechLog exercise the Web Speech fallback whatever recordings the repo ships.
+EMPTY_AUDIO_MANIFEST = '{"version":1,"locale":"es-ES","clips":{}}'
+
+
 @dataclass
 class ConsoleTracker:
     """Captures pageerror, console.error, requestfailed, HTTP >= 400, and subpath leaks."""
@@ -315,6 +322,10 @@ class ConsoleTracker:
         def on_request_failed(req: Any) -> None:
             failure = req.failure or "failed"
             url = req.url
+            # A page change cancels in-flight icon/audio/picture downloads. That is normal browser
+            # behaviour, not a fault; genuinely missing files still surface as HTTP >= 400.
+            if "ERR_ABORTED" in failure and _BENIGN_ABORT_RE.search(urllib.parse.urlsplit(url).path):
+                return
             combined = f"{url} :: {failure}"
             if self._is_allowed(kind="requestfailed", text=combined, url=url):
                 return
@@ -476,6 +487,7 @@ class TestEnv:
         permissions: list[str] | None = None,
         locale: str = "en-GB",
         extra_init_scripts: list[str] | None = None,
+        recorded_audio: bool = False,
     ) -> BrowserContext:
         kwargs: dict[str, Any] = {
             "viewport": viewport or VIEWPORT_DESKTOP,
@@ -494,6 +506,13 @@ class TestEnv:
         if extra_init_scripts:
             for script in extra_init_scripts:
                 ctx.add_init_script(script)
+        if not recorded_audio:
+            ctx.route(
+                "**/audio/manifest.json",
+                lambda route: route.fulfill(
+                    status=200, content_type="application/json", body=EMPTY_AUDIO_MANIFEST
+                ),
+            )
         self._contexts.append(ctx)
         return ctx
 
@@ -509,6 +528,7 @@ class TestEnv:
         permissions: list[str] | None = None,
         locale: str = "en-GB",
         extra_init_scripts: list[str] | None = None,
+        recorded_audio: bool = False,
     ) -> tuple[BrowserContext, Page]:
         ctx = context or self.new_context(
             viewport=viewport,
@@ -519,6 +539,7 @@ class TestEnv:
             permissions=permissions,
             locale=locale,
             extra_init_scripts=extra_init_scripts,
+            recorded_audio=recorded_audio,
         )
         pg = ctx.new_page()
         pg.set_default_timeout(self.timeout_ms)
@@ -819,6 +840,8 @@ def install_audio_context_spy(target: BrowserContext | Page, *, reject_resume: b
       }}
       return super.resume();
     }}
+    // A blocked context stays suspended; headless Chromium would otherwise report "running".
+    get state() {{ return {reject_js} ? "suspended" : super.state; }}
     decodeAudioData(buf, ok, fail) {{
       spy.decoded += 1;
       return super.decodeAudioData(buf, ok, fail);
@@ -1965,12 +1988,10 @@ def wait_for_sw_ready_and_controlled(
 ) -> dict[str, Any]:
     """Load base_url, wait for active SW, reload once if needed so page is controlled."""
     page.goto(base_url, wait_until="load")
+    # wait_for_function treats a returned Promise as true straight away, so read the state synchronously.
+    page.evaluate("() => { navigator.serviceWorker.ready.then(r => { window.__swReg = r; }); }")
     page.wait_for_function(
-        """async () => {
-          if (!('serviceWorker' in navigator)) return false;
-          const reg = await navigator.serviceWorker.ready;
-          return Boolean(reg && reg.active && reg.active.state === 'activated');
-        }""",
+        "() => Boolean(window.__swReg && window.__swReg.active && window.__swReg.active.state === 'activated')",
         timeout=timeout_ms,
     )
     info = page.evaluate("""
@@ -2010,6 +2031,10 @@ def goto_route(page: Page, base_url: str, rel_path: str = "", *, wait_until: str
     target = url_for(base_url, rel_path)
     page.goto(target, wait_until=wait_until)
     page.locator("body").wait_for(state="visible")
+    # Both pages stamp the hash they have finished drawing, so tests never read a half-drawn view.
+    page.wait_for_function(
+        "() => Array.from(document.querySelectorAll('[data-route]')).some(e => e.dataset.route === (location.hash || '#/'))"
+    )
 
 
 def click_child_door(page: Page) -> None:
@@ -2030,9 +2055,17 @@ def click_adult_door(page: Page) -> None:
 
 
 def click_check_link(page: Page) -> None:
+    """Open check.html the way a grown-up does with a mouse: press and hold the link."""
     direct = page.locator(CHECK_LINK_CSS)
     if direct.count() > 0 and direct.first.is_visible():
-        direct.first.click()
+        box = direct.first.bounding_box()
+        assert box is not None
+        page.mouse.move(box["x"] + box["width"] / 2, box["y"] + box["height"] / 2)
+        page.mouse.down()
+        try:
+            page.wait_for_url("**/check.html*")
+        finally:
+            page.mouse.up()
         return
     fallback = page.get_by_role("link", name=RE_CHECK_LINK).or_(
         page.get_by_role("button", name=RE_CHECK_LINK)
@@ -2167,6 +2200,9 @@ def largest_main_svg_shapes(page: Page, *, min_dim: float = 48.0) -> int:
     }
   }
   if (!best) return 0;
+  // Number cards mark each countable dot, so decorative shine strokes are not counted.
+  const dots = best.querySelectorAll(".count-dot").length;
+  if (dots) return dots;
   return best.querySelectorAll("path, circle, ellipse, rect, polygon, line, polyline").length;
 }
 """, min_dim))

@@ -42,6 +42,23 @@ function say(clipId, text, slow = false) {
   unlockAudio();
   return playClip(clipId, { text, slow });
 }
+/** Runs fn once the clip has finished (never sooner than minMs, never later than 4.5 s). */
+function afterSay(handle, minMs, fn) {
+  const view = ctx;
+  const wait = (ms) => new Promise((r) => { setTimeout(r, ms); });
+  Promise.all([Promise.race([handle.done, wait(4500)]), wait(minMs)]).then(() => { if (ctx === view) fn(); });
+}
+/** Shows a gentle feedback line and reads it to screen readers. */
+function feedback(msg) {
+  const fb = document.getElementById('fb');
+  if (fb) fb.textContent = msg;
+  announce(msg);
+}
+function reloadSaved() {
+  prefs = loadPrefs();
+  states.child = loadTrackState('child');
+  states.adult = loadTrackState('adult');
+}
 function seedRng() { return Math.random; }
 
 function splitArticle(card) {
@@ -127,6 +144,7 @@ function route() {
   clearTimers();
   stopAudio();
   stopMic();
+  reloadSaved(); // check.html or another tab may have changed progress or settings
   const r = parseRoute();
   ctx = { route: r };
   const track = r.track || null;
@@ -142,6 +160,7 @@ function route() {
   const h = app.querySelector('h1, h2');
   if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); }
   window.scrollTo(0, 0);
+  app.dataset.route = location.hash || '#/';
 }
 
 /* ---------- landing ---------- */
@@ -195,7 +214,11 @@ function renderHub(track) {
       <div class="unit-grid-wrap"><div class="unit-grid">
         <a class="unit-card" href="#/${track}/sound">
           <div class="unit-art">${art('unit_sound')}</div>
-          <div class="unit-body"><h3 class="unit-title">Sound Lab</h3><p class="unit-es" lang="es">Los sonidos</p><p class="unit-meta">Five pure vowels and the tricky letters, with Spain's soft th.</p></div>
+          <div class="unit-body">
+            <h3 class="unit-title">Sound Lab</h3>
+            <p class="unit-es" lang="es">Los sonidos</p>
+            <p class="unit-meta">Five pure vowels and the tricky letters, with Spain's soft th.</p>
+          </div>
           <div><p class="unit-meta">Shared by both doors</p></div>
         </a>
         ${cards}
@@ -250,7 +273,7 @@ function completeCard(track, unitId, text) {
   const other = modes.filter((m) => m !== ctx.route.mode).slice(0, 1)
     .map((m) => `<a class="btn btn-quiet" href="#/${track}/${unitId}/${m}">Try ${MODE_LABEL[m]}</a>`).join('');
   stage().innerHTML = `<div class="complete-card"><h2>${esc(text)}</h2>
-    <div class="unit-actions">${other}${next}<a class="btn btn-quiet" href="#/${track}">All units</a></div></div>`;
+    <div class="unit-actions">${btn('again', 'Play again')}${other}${next}<a class="btn btn-quiet" href="#/${track}">All units</a></div></div>`;
   sfx('complete');
   announce(text);
 }
@@ -263,6 +286,8 @@ function startDiscover(track, unitId) {
 }
 function drawDiscover(track, unitId) {
   const card = ctx.cards[ctx.idx];
+  const focused = stage().contains(document.activeElement) ? document.activeElement.dataset.action : null;
+  stopMic();
   states[track] = markHeard(states[track], card.id);
   persist(track);
   const showEn = prefs.showEnglish[track];
@@ -273,7 +298,7 @@ function drawDiscover(track, unitId) {
       <div class="flashcard-art">${art(card.artId, { decorative: false, alt: card.en })}</div>
       <div class="flashcard-body">
         <p class="word-es">${wordHtml(card)}</p>
-        ${syl ? `<p class="syllables" aria-label="Syllables">${sylHtml(card)}</p>` : ''}
+        ${syl ? `<p class="syllables">${sylHtml(card)}</p>` : ''}
         <p class="phonetic-guide">${esc(card.phonetic)}</p>
         ${showEn ? `<p class="word-en">${esc(card.en)}</p>` : ''}
         ${card.noteEn && track === 'adult' ? `<p class="word-note">${esc(card.noteEn)}</p>` : ''}
@@ -295,8 +320,10 @@ function drawDiscover(track, unitId) {
       ${ctx.idx === ctx.cards.length - 1
         ? `<a class="btn btn-sage" href="#/${track}/${unitId}/listen">Now listen &amp; tap →</a>`
         : btn('next', 'Next →', 'btn-sage')}
-    </div>`;
+    </div>
+    <p class="feedback-line" id="fb"></p>`;
   attachArtFallbacks(stage());
+  if (focused) stage().querySelector(`[data-action="${focused}"]:not(:disabled)`)?.focus({ preventScroll: true });
   say(card.id, card.ttsText || card.es);
 }
 
@@ -319,7 +346,7 @@ function drawListen(track, unitId) {
   const adult = track === 'adult';
   const choices = choiceIds.map((id) => {
     const c = CARD_BY_ID[id];
-    return `<button type="button" class="choice-card" data-action="choose" data-id="${id}" aria-label="${adult ? esc(c.es) : `Picture ${esc(c.en)}`}">
+    return `<button type="button" class="choice-card" data-action="choose" data-choice data-id="${id}"${adult ? '' : ` aria-label="Picture ${esc(c.en)}"`}>
       <span class="art-wrap">${art(c.artId)}</span>${adult ? `<span class="word-es" style="font-size:var(--text-body)" lang="es">${esc(c.es)}</span>` : ''}
     </button>`;
   }).join('');
@@ -347,8 +374,8 @@ function chooseListen(btnEl) {
     stage().querySelectorAll('.choice-card').forEach((b) => { b.disabled = true; });
     const c = CARD_BY_ID[cardId];
     if (fb) fb.innerHTML = `${wordHtml(c)}${track === 'adult' || prefs.showEnglish.child ? ` · ${esc(c.en)}` : ''}`;
-    say(cardId, c.ttsText || c.es);
-    later(() => { ctx.step += 1; drawListen(track, ctx.route.unitId); }, 1500);
+    announce(`Yes. ${c.es}`);
+    afterSay(say(cardId, c.ttsText || c.es), 1500, () => { ctx.step += 1; drawListen(track, ctx.route.unitId); });
   } else {
     ctx.misses += 1;
     if (ctx.misses === 1) states[track] = recordAnswer(states[track], cardId, false).state;
@@ -356,7 +383,7 @@ function chooseListen(btnEl) {
     sfx('soft');
     btnEl.classList.add('choice-card--soft-miss');
     btnEl.disabled = true;
-    if (fb) fb.textContent = 'Listen once more and try again.';
+    feedback('Listen once more and try again.');
     later(() => say(cardId, CARD_BY_ID[cardId].ttsText), 300);
     if (ctx.misses >= 2) {
       const right = stage().querySelector(`[data-id="${cardId}"].choice-card`);
@@ -373,13 +400,10 @@ function startMatch(track, unitId) {
   ctx.matched = new Set();
   ctx.pickPic = null;
   ctx.pickWord = null;
-  const pics = pairs.map((p) => `<button type="button" class="match-card" data-action="match-pic" data-id="${p.cardId}" aria-label="Picture ${esc(p.en)}">${art(p.artId)}</button>`).join('');
+  const pics = pairs.map((p) => `<button type="button" class="match-card" data-action="match-pic" data-tile data-id="${p.cardId}" aria-label="Picture ${esc(p.en)}">${art(p.artId)}</button>`).join('');
   const words = shuffled.map((p) => {
-    const card = CARD_BY_ID[p.cardId];
-    const inner = track === 'adult'
-      ? `<span class="word-es" style="font-size:var(--text-body)" lang="es">${esc(p.es)}</span>`
-      : `${ICON_SPEAKER}`;
-    return `<button type="button" class="match-card" data-action="match-word" data-id="${p.cardId}" aria-label="${track === 'adult' ? esc(p.es) : `Sound ${shuffled.indexOf(p) + 1}`}">${inner}</button>`;
+    const word = `<span class="word-es" style="font-size:var(--text-body)" lang="es">${esc(p.es)}</span>`;
+    return `<button type="button" class="match-card" data-action="match-word" data-tile data-id="${p.cardId}">${track === 'adult' ? '' : ICON_SPEAKER}${word}</button>`;
   }).join('');
   stage().innerHTML = `
     <p class="listen-prompt">${track === 'adult' ? 'Match each picture to its Spanish.' : 'Tap a picture, then tap the sound that matches.'}</p>
@@ -399,6 +423,7 @@ function tryMatch(track, unitId) {
     sfx('chime');
     ctx.matched.add(a);
     els.forEach((e) => { e.classList.remove('match-card--selected'); e.classList.add('match-card--matched'); e.disabled = true; });
+    feedback(ctx.pairs.length === ctx.matched.size ? 'All matched.' : 'That is a pair.');
     if (ctx.pairs.length === ctx.matched.size) {
       if (unitId !== 'sound') {
         ctx.pairs.forEach((p) => { states[track] = recordAnswer(states[track], p.cardId, true).state; });
@@ -411,8 +436,7 @@ function tryMatch(track, unitId) {
     sfx('soft');
     els.forEach((e) => { e.classList.remove('match-card--selected'); e.classList.add('match-card--soft-miss'); });
     later(() => els.forEach((e) => e.classList.remove('match-card--soft-miss')), 700);
-    const fb = document.getElementById('fb');
-    if (fb) fb.textContent = 'Not that pair. Have another go.';
+    feedback('Not that pair. Have another go.');
   }
 }
 
@@ -432,6 +456,8 @@ function drawBuild(track, unitId) {
   ctx.tray = [];
   ctx.done = false;
   paintBuild(track, unitId);
+  // Children hear the phrase and see its picture, so nobody has to read the English prompt.
+  if (track === 'child') say(p.audioId, p.es);
 }
 function paintBuild(track, unitId) {
   const p = ctx.plan[ctx.step];
@@ -439,6 +465,7 @@ function paintBuild(track, unitId) {
   const bank = p.tiles.filter((t) => !ctx.tray.includes(t.id)).map((t) => tile(t, 'tile-add')).join('');
   const tray = ctx.tray.map((id) => tile(p.tiles.find((t) => t.id === id), 'tile-remove')).join('');
   stage().innerHTML = `
+    <div class="build-art">${art(p.artId)}</div>
     <p class="build-prompt">${esc(p.en)}</p>
     <p class="tabular">${ctx.step + 1} of ${ctx.plan.length}</p>
     <div class="build-tray" aria-label="Your phrase">${tray || '<span class="field-hint">Tap the blocks in order.</span>'}</div>
@@ -456,15 +483,15 @@ function addTile(track, unitId, id) {
   paintBuild(track, unitId);
   if (ctx.tray.length === p.answerIds.length) {
     const ok = p.answerIds.every((x, i) => ctx.tray[i] === x);
-    const fb = document.getElementById('fb');
     if (ok) {
       ctx.done = true;
       sfx('chime');
       paintBuild(track, unitId);
+      announce(`Yes. ${p.es}`);
       say(p.audioId, p.es);
     } else {
       sfx('soft');
-      if (fb) fb.textContent = 'Nearly. Listen to the phrase and rearrange the blocks.';
+      feedback('Nearly. Listen to the phrase and rearrange the blocks.');
       say(p.audioId, p.es);
     }
   }
@@ -475,12 +502,14 @@ function startDialogue(track, unitId) {
   const unit = UNIT_BY_ID[unitId];
   ctx.dlg = planDialogueRound(unit.dialogueId);
   ctx.turn = 0;
-  ctx.log = [];
-  ctx.hintShown = false;
   stage().innerHTML = `
     <div class="dialogue-scene">${art(ctx.dlg.sceneArtId, { decorative: false, alt: ctx.dlg.titleEn })}</div>
     <h2>${esc(ctx.dlg.titleEn)} <span lang="es" class="unit-es">${esc(ctx.dlg.titleEs)}</span></h2>
     <div class="dialogue-log" id="dlg-log" aria-live="polite"></div>
+    <div class="audio-controls">
+      ${btn('dlg-hear', `${ICON_SPEAKER} Hear it`, 'btn-primary')}
+      ${btn('dlg-hear-slow', `${ICON_TURTLE} Slow`)}
+    </div>
     <div class="dialogue-choices" id="dlg-choices"></div>
     <p class="feedback-line" id="fb"></p>`;
   attachArtFallbacks(stage());
@@ -490,26 +519,41 @@ function bubble(kind, speaker, es, en) {
   const showEn = prefs.showEnglish[ctx.route.track];
   return `<div class="bubble bubble--${kind}"><span class="bubble-speaker">${esc(speaker)}</span><p class="bubble-es" lang="es">${esc(es)}</p>${showEn && en ? `<p class="bubble-en">${esc(en)}</p>` : ''}</div>`;
 }
-function showTurn(track) {
+function partnerSays(speaker, es, en, audioId) {
+  document.getElementById('dlg-log').insertAdjacentHTML('beforeend', bubble('partner', speaker, es, en));
+  ctx.heard = { id: audioId, es };
+  return say(audioId, es);
+}
+const sentences = (s) => String(s || '').toLowerCase().split(/[.!?¡¿]+/).map((x) => x.trim()).filter(Boolean);
+/** How a reply leads into the next prompt: it may already ask it, overlap with it, or add something new. */
+function replyFit(replyEs, nextEs) {
+  const reply = sentences(replyEs);
+  const next = sentences(nextEs);
+  if (!reply.length) return 'skip';
+  if (next.every((s) => reply.includes(s))) return 'replaces';
+  return next.some((s) => reply.some((r) => s.startsWith(r))) ? 'skip' : 'before';
+}
+function showTurn(track, reply = null) {
   const turn = ctx.dlg.turns[ctx.turn];
-  const log = document.getElementById('dlg-log');
-  log.insertAdjacentHTML('beforeend', bubble('partner', turn.speakerName, turn.promptEs, turn.promptEn));
-  say(turn.audioId, turn.promptEs);
+  if (reply) partnerSays(turn.speakerName, reply.replyEs, reply.replyEn, reply.replyAudioId);
+  else partnerSays(turn.speakerName, turn.promptEs, turn.promptEn, turn.audioId);
   document.getElementById('fb').textContent = '';
-  document.getElementById('dlg-choices').innerHTML = turn.choices.map((c) =>
-    `<button type="button" class="btn btn-quiet" data-action="dlg-choose" data-id="${c.id}" lang="es">${esc(c.textEs)}</button>`).join('');
+  document.getElementById('dlg-choices').innerHTML = turn.choices.map((c, i) => `<div class="dialogue-choice">
+    ${track === 'child' ? `<button type="button" class="btn btn-quiet" data-action="hear-raw" data-id="${c.audioId}" data-text="${esc(c.textEs)}" aria-label="Hear answer ${i + 1}">${ICON_SPEAKER}</button>` : ''}
+    <button type="button" class="btn btn-quiet" data-action="dlg-choose" data-id="${c.id}"><span lang="es">${esc(c.textEs)}</span></button></div>`).join('');
+  // The conversation grows downwards, so keep the new answers on screen.
+  if (ctx.turn > 0) document.getElementById('dlg-choices').scrollIntoView({ block: 'nearest' });
 }
 function chooseDialogue(el) {
   const track = ctx.route.track;
   const turn = ctx.dlg.turns[ctx.turn];
   const c = turn.choices.find((x) => x.id === el.dataset.id);
-  const fb = document.getElementById('fb');
-  say(c.audioId, c.textEs);
+  const spoken = say(c.audioId, c.textEs);
   if (!c.correct) {
     sfx('soft');
     el.disabled = true;
     el.classList.add('choice-card--soft-miss');
-    fb.textContent = c.hintEn || 'Try another answer.';
+    feedback(c.hintEn || 'Try another answer.');
     return;
   }
   sfx('chime');
@@ -517,19 +561,22 @@ function chooseDialogue(el) {
   log.insertAdjacentHTML('beforeend', bubble('learner', 'You', c.textEs, c.textEn));
   document.getElementById('dlg-choices').innerHTML = '';
   const last = ctx.turn === ctx.dlg.turns.length - 1;
+  const reply = () => partnerSays(turn.speakerName, c.replyEs, c.replyEn, c.replyAudioId);
   if (!last) {
     ctx.turn += 1;
-    later(() => showTurn(track), 1400);
+    const fit = replyFit(c.replyEs, ctx.dlg.turns[ctx.turn].promptEs);
+    afterSay(spoken, 1400, () => {
+      if (fit === 'before') afterSay(reply(), 1200, () => showTurn(track));
+      else showTurn(track, fit === 'replaces' ? c : null);
+    });
   } else {
-    later(() => {
-      if (c.replyEs) {
-        log.insertAdjacentHTML('beforeend', bubble('partner', turn.speakerName, c.replyEs, c.replyEn));
-        say(c.replyAudioId, c.replyEs);
-      }
+    afterSay(spoken, 1400, () => {
       states[track] = finishVisit(states[track], ctx.route.unitId);
       persist(track);
-      later(() => completeCard(track, ctx.route.unitId, 'Conversation finished. Muy bien.'), 2600);
-    }, 1400);
+      const done = () => completeCard(track, ctx.route.unitId, 'Conversation finished. Muy bien.');
+      if (c.replyEs) afterSay(reply(), 2600, done);
+      else done();
+    });
   }
 }
 
@@ -551,7 +598,7 @@ function renderSoundLab(track) {
   const cards = PHONICS_IDS.map((id) => CARD_BY_ID[id]);
   const tiles = cards.map((c) => {
     const vowel = c.id.length === 4 && 'aeiou'.includes(c.id[3]);
-    return `<button type="button" class="phonics-tile phonics-tile--${vowel ? 'vowel' : 'tricky'}" data-action="phon" data-id="${c.id}" aria-pressed="false">
+    return `<button type="button" class="phonics-tile phonics-tile--${vowel ? 'vowel' : 'tricky'}" data-action="phon" data-id="${c.id}" data-card-id="${c.id}" aria-pressed="false">
       <span class="phonics-glyph" lang="es">${esc(c.es)}</span></button>`;
   }).join('');
   const pairs = MINIMAL_PAIRS.map((m) => `
@@ -573,6 +620,7 @@ function renderSoundLab(track) {
 function showPhonic(el) {
   const track = ctx.route.track;
   const c = CARD_BY_ID[el.dataset.id];
+  ctx.heard = { id: c.id, es: c.ttsText || c.es };
   states[track] = markHeard(states[track], c.id);
   persist(track);
   app.querySelectorAll('.phonics-tile').forEach((t) => t.setAttribute('aria-pressed', String(t === el)));
@@ -580,6 +628,7 @@ function showPhonic(el) {
   d.hidden = false;
   d.innerHTML = `<div class="flashcard-art">${art(c.artId, { decorative: false, alt: c.en })}</div>
     <div class="flashcard-body"><p class="word-es" lang="es">${esc(c.es)}</p><p class="phonetic-guide">${esc(c.phonetic)}</p>
+    ${(c.ttsText || c.es) !== c.es ? `<p class="unit-es" lang="es">${esc(c.ttsText)}</p>` : ''}
     <p class="word-note">${esc(c.noteEn || '')}</p>
     <div class="audio-controls">${btn('hear', `${ICON_SPEAKER} Hear it`, 'btn-primary', `data-id="${c.id}"`)}${btn('hear-slow', `${ICON_TURTLE} Slow`, 'btn-quiet', `data-id="${c.id}"`)}</div></div>`;
   attachArtFallbacks(d);
@@ -588,6 +637,33 @@ function showPhonic(el) {
 
 /* ---------- events ---------- */
 let micHandle = null;
+function toggleEcho(el) {
+  if (micHandle) { micHandle.stop(); return; }
+  stopAudio();
+  feedback('');
+  el.textContent = 'Stop';
+  let refused = false;
+  const handle = startRecording({
+    onError: () => { refused = true; },
+    onStop: (result) => {
+      if (micHandle === handle) micHandle = null;
+      el.textContent = 'Say it back';
+      if (refused) feedback('The microphone is not available. Allow it in your browser settings, or just say it aloud.');
+      else if (result && result.hasEcho) playLastEcho();
+    },
+  });
+  micHandle = handle;
+}
+/** The clip that S (slow) and Space or Enter (normal) replay in the current mode. */
+function currentClip() {
+  const mode = ctx.route.mode;
+  let c = null;
+  if (mode === 'discover' && ctx.cards) c = ctx.cards[ctx.idx];
+  else if (mode === 'listen' && ctx.plan && ctx.plan[ctx.step]) c = CARD_BY_ID[ctx.plan[ctx.step].cardId];
+  else if (mode === 'build' && ctx.plan && ctx.plan[ctx.step]) return { id: ctx.plan[ctx.step].audioId, es: ctx.plan[ctx.step].es };
+  else return ctx.heard || null;
+  return c && { id: c.id, es: c.ttsText || c.es };
+}
 app.addEventListener('click', (e) => {
   const el = e.target.closest('[data-action]');
   if (!el || el.disabled) return;
@@ -605,11 +681,7 @@ app.addEventListener('click', (e) => {
     case 'next': ctx.idx += 1; drawDiscover(track, unitId); break;
     case 'toggle-syl': setPrefs({ ...prefs, syllables: { ...prefs.syllables, [track]: !prefs.syllables[track] } }); drawDiscover(track, unitId); break;
     case 'toggle-en': setPrefs({ ...prefs, showEnglish: { ...prefs.showEnglish, [track]: !prefs.showEnglish[track] } }); drawDiscover(track, unitId); break;
-    case 'echo':
-      if (micHandle) { micHandle.stop(); micHandle = null; el.textContent = 'Say it back'; break; }
-      el.textContent = 'Stop';
-      micHandle = startRecording({ onStop: () => { micHandle = null; el.textContent = 'Say it back'; playLastEcho(); } });
-      break;
+    case 'echo': toggleEcho(el); break;
     case 'choose': chooseListen(el); break;
     case 'match-pic':
       if (ctx.pickPic) ctx.pickPic.classList.remove('match-card--selected');
@@ -623,6 +695,9 @@ app.addEventListener('click', (e) => {
     case 'tile-remove': if (!ctx.done) { ctx.tray = ctx.tray.filter((x) => x !== el.dataset.id); paintBuild(track, unitId); } break;
     case 'undo': ctx.tray.pop(); paintBuild(track, unitId); break;
     case 'build-next': ctx.step += 1; drawBuild(track, unitId); break;
+    case 'dlg-hear': say(ctx.heard.id, ctx.heard.es); break;
+    case 'dlg-hear-slow': say(ctx.heard.id, ctx.heard.es, true); break;
+    case 'again': route(); break;
     case 'dlg-choose': chooseDialogue(el); break;
     case 'phon': showPhonic(el); break;
     default: break;
@@ -643,24 +718,55 @@ document.addEventListener('keydown', (e) => {
     if (e.key === 'ArrowRight' && ctx.idx < ctx.cards.length - 1) { ctx.idx += 1; drawDiscover(ctx.route.track, ctx.route.unitId); }
     else if (e.key === 'ArrowLeft' && ctx.idx > 0) { ctx.idx -= 1; drawDiscover(ctx.route.track, ctx.route.unitId); }
   }
-  if (e.key.toLowerCase() === 's' && ctx.cards && mode === 'discover') {
-    const c = ctx.cards[ctx.idx]; say(c.id, c.ttsText || c.es, true);
-  }
-  if (/^[1-4]$/.test(e.key) && mode === 'listen') {
-    const b = stage().querySelectorAll('.choice-card:not(:disabled)')[0] && stage().querySelectorAll('.choice-card')[Number(e.key) - 1];
+  const slow = e.key.toLowerCase() === 's';
+  // Space and Enter keep their normal job when a button or link has focus.
+  const replay = (e.key === ' ' || e.key === 'Enter') && !e.target.closest('a, button');
+  const clip = (slow || replay) && ctx && ctx.route ? currentClip() : null;
+  if (clip) { e.preventDefault(); say(clip.id, clip.es, slow); }
+  if (/^[1-4]$/.test(e.key) && (mode === 'listen' || mode === 'dialogue')) {
+    const b = stage().querySelectorAll('[data-action="choose"], [data-action="dlg-choose"]')[Number(e.key) - 1];
     if (b && !b.disabled) b.click();
   }
 });
 
+/* Grown-ups link: a mouse or finger must hold it for 1.2 s; the keyboard opens it straight away. */
+(function holdGate() {
+  const link = document.querySelector('.hold-link');
+  if (!link) return;
+  const label = link.textContent;
+  let timer = null;
+  const cancel = () => { clearTimeout(timer); timer = null; link.classList.remove('held'); };
+  link.addEventListener('pointerdown', (e) => {
+    if (e.button) return;
+    cancel();
+    link.classList.add('held');
+    timer = setTimeout(() => { cancel(); location.href = link.href; }, 1200);
+  });
+  ['pointerup', 'pointerleave', 'pointercancel'].forEach((t) => link.addEventListener(t, cancel));
+  link.addEventListener('contextmenu', (e) => e.preventDefault());
+  link.addEventListener('dragstart', (e) => e.preventDefault());
+  link.addEventListener('click', (e) => {
+    if (e.detail === 0) return; // keyboard or assistive technology
+    e.preventDefault();
+    link.textContent = 'Press and hold to open';
+    setTimeout(() => { link.textContent = label; }, 2500);
+  });
+}());
+
 window.addEventListener('hashchange', route);
+window.addEventListener('storage', reloadSaved);
+window.addEventListener('pageshow', (e) => { if (e.persisted) route(); });
 document.addEventListener('visibilitychange', () => { if (document.hidden) { stopAudio(); stopMic(); } });
 
 (async function boot() {
-  initAudio();
-  await loadPicturesManifest();
+  // Load the clip list first so the first word uses the recording, but never keep a slow network waiting.
+  await Promise.race([
+    Promise.all([initAudio(), loadPicturesManifest()]),
+    new Promise((r) => { setTimeout(r, 2500); }),
+  ]);
   route();
   if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
-  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+  if ('serviceWorker' in navigator && window.isSecureContext) {
     navigator.serviceWorker.register('sw.js').catch(() => {});
   }
 }());

@@ -779,10 +779,7 @@ def t1_f15_05(env: TestEnv) -> None:
     assert live_el.count() >= 1, "Expected aria-live='polite' region in Listen & Tap"
     before = get_live_region_text(page)
 
-    choice = page.locator("main button").filter(
-        has_not_text=re.compile(r"^(play|slow|replay|next|back|units?|0\.75)", re.I)
-    ).first
-    choice.click()
+    page.locator("main button[data-choice]").first.click()
     after = get_live_region_text(page)
     assert after and after != before, f"Expected aria-live text update (before={before!r}, after={after!r})"
     assert_gentle_no_shaming(after, "aria-live feedback")

@@ -1,5 +1,5 @@
 // Grown-ups & audio check: progress, clip QA, microphone test, backup, reset.
-import { CARDS, UNITS } from './words.js';
+import { CARDS, PHRASES, DIALOGUES, MINIMAL_PAIRS } from './words.js';
 import {
   loadTrackState, saveTrackState, loadPrefs, savePrefs, trackSummary, encodeBackup,
   decodeBackup, defaultState, defaultPrefs,
@@ -28,27 +28,48 @@ function progressSection() {
   }).join('');
 }
 
-function audioSection() {
-  const st = getAudioStatus();
-  const rows = CARDS.map((c) => `<tr>
+/** Every other recorded line: Spot the difference words, phrases and conversations. */
+const LINES = [
+  ...MINIMAL_PAIRS.flatMap((m) => [{ id: m.audioIdA, es: m.a, en: m.aEn }, { id: m.audioIdB, es: m.b, en: m.bEn }]),
+  ...PHRASES.map((p) => ({ id: p.audioId, es: p.es, en: p.en })),
+  ...DIALOGUES.flatMap((d) => d.turns.flatMap((t) => [
+    { id: t.audioId, es: t.promptEs, en: t.promptEn },
+    ...t.choices.flatMap((c) => [
+      { id: c.audioId, es: c.textEs, en: c.textEn },
+      { id: c.replyAudioId, es: c.replyEs, en: c.replyEn },
+    ]),
+  ])),
+].filter((l, i, all) => l.id && l.es && all.findIndex((x) => x.id === l.id) === i);
+const CLIP_BY_ID = Object.fromEntries([...CARDS, ...LINES].map((c) => [c.id, c]));
+const wrong = new Set();
+const wrongText = () => [...wrong].map((id) => `${id}: ${CLIP_BY_ID[id].es}`).join('\n');
+
+function clipTable(caption, clips) {
+  const rows = clips.map((c) => `<tr data-clip-id="${c.id}">
     <th scope="row" lang="es">${esc(c.es)}</th><td>${esc(c.en)}</td>
-    <td data-src="${c.id}">${esc(getClipSource(c.id))}</td>
+    <td>${getClipSource(c.id) === 'mp3' ? 'Recorded (MP3)' : 'Browser voice'}</td>
     <td><button type="button" class="btn btn-quiet" data-play="${c.id}">Play</button>
     <button type="button" class="btn btn-quiet" data-slow="${c.id}">Slow</button>
-    <button type="button" class="btn btn-quiet" data-wrong="${c.id}">Sounds wrong</button></td></tr>`).join('');
+    <button type="button" class="btn btn-quiet btn-toggle" data-wrong="${c.id}" aria-pressed="${wrong.has(c.id)}">Sounds wrong</button></td></tr>`).join('');
+  return `<div class="table-wrapper"><table class="qa-table"><caption>${caption}</caption>
+    <thead><tr><th scope="col">Spanish</th><th scope="col">English</th><th scope="col">Source</th><th scope="col">Check</th></tr></thead>
+    <tbody>${rows}</tbody></table></div>`;
+}
+
+function audioSection() {
+  const st = getAudioStatus();
   return `<p>Recorded clips found: <strong class="tabular">${st.mp3Count}</strong>. Browser voice: <strong>${esc(st.selectedVoiceName || 'none found')}</strong> ${esc(st.selectedVoiceLang || '')}.
     Where there is no recorded clip, the browser voice speaks Spain Spanish (es-ES) instead.</p>
-    <div class="table-wrapper"><table class="qa-table"><caption>All ${CARDS.length} cards</caption>
-    <thead><tr><th scope="col">Spanish</th><th scope="col">English</th><th scope="col">Source</th><th scope="col">Check</th></tr></thead>
-    <tbody>${rows}</tbody></table></div>
-    <div class="qa-actions"><textarea class="code-textarea" id="wrong-list" rows="3" readonly aria-label="Clips that sound wrong" placeholder="Clips you mark as 'Sounds wrong' appear here to copy."></textarea>
+    ${clipTable(`All ${CARDS.length} cards`, CARDS)}
+    ${clipTable(`Phrases, conversations and similar-sounding words (${LINES.length})`, LINES)}
+    <div class="qa-actions"><textarea class="code-textarea" id="wrong-list" rows="3" readonly aria-label="Clips that sound wrong" placeholder="Clips you mark as 'Sounds wrong' appear here to copy.">${esc(wrongText())}</textarea>
     <button type="button" class="btn btn-quiet" data-copy="wrong-list">Copy list</button></div>`;
 }
 
 function micSection() {
   if (!isMicSupported()) return '<p>This browser cannot record. That is fine: echo-repeat is optional.</p>';
   return `<div class="mic-panel"><p>Recordings stay on this device and are never saved or uploaded.</p>
-    <label class="field-label"><input type="checkbox" id="mic-pref" ${prefs.micEnabled ? 'checked' : ''}> Allow “Say it back” in lessons</label>
+    <label class="field-label"><input type="checkbox" id="mic-pref" ${prefs.micEnabled ? 'checked' : ''}> Allow the microphone for “Say it back” in lessons</label>
     <div class="qa-actions"><button type="button" class="btn btn-cobalt" id="mic-btn">Record 3 seconds</button>
     <button type="button" class="btn btn-quiet" id="mic-clear">Delete echo</button></div><p id="mic-msg" class="field-hint"></p></div>`;
 }
@@ -88,18 +109,20 @@ function render() {
     ? 'Offline copy is active.' : 'Offline copy is not active yet. Open the app once on a secure address (https) and it will save itself.'}</p></section>`;
 }
 
-const wrong = new Set();
 out.addEventListener('click', async (e) => {
   const t = e.target.closest('button');
   if (!t) return;
   unlockAudio();
-  const c = (id) => CARDS.find((x) => x.id === id);
+  const c = (id) => CLIP_BY_ID[id];
   if (t.dataset.play) { const card = c(t.dataset.play); playClip(card.id, { text: card.ttsText || card.es }); }
   else if (t.dataset.slow) { const card = c(t.dataset.slow); playClip(card.id, { text: card.ttsText || card.es, slow: true }); }
   else if (t.dataset.wrong) {
-    wrong.add(t.dataset.wrong);
-    document.getElementById('wrong-list').value = [...wrong].join('\n');
-    say('Added to the list.');
+    const id = t.dataset.wrong;
+    const added = !wrong.delete(id);
+    if (added) wrong.add(id);
+    t.setAttribute('aria-pressed', String(added));
+    document.getElementById('wrong-list').value = wrongText();
+    say(added ? 'Added to the list.' : 'Removed from the list.');
   } else if (t.dataset.copy || t.dataset.copyText) {
     const text = t.dataset.copyText || document.getElementById(t.dataset.copy).value;
     try { await navigator.clipboard.writeText(text); say('Copied.'); } catch { say('Copy failed. Select the text and copy it by hand.'); }
@@ -108,17 +131,28 @@ out.addEventListener('click', async (e) => {
   } else if (t.id === 'backup-restore') {
     const msg = document.getElementById('backup-msg');
     const r = decodeBackup(document.getElementById('backup-in').value.trim());
-    if (!r.ok) { msg.textContent = r.error; return; }
+    if (!r.ok) {
+      msg.textContent = 'That code is not valid. Copy the whole code, starting with LATTE1. and try again. Your progress has not changed.';
+      return;
+    }
     saveTrackState(r.child, { replace: true });
     saveTrackState(r.adult, { replace: true });
     prefs = r.prefs; savePrefs(prefs);
-    msg.textContent = 'Restored.';
     render();
+    document.getElementById('backup-msg').textContent = 'Restored.';
   } else if (t.id === 'mic-btn') {
     const msg = document.getElementById('mic-msg');
     msg.textContent = 'Recording...';
-    const h = startRecording({ maxMs: 3000, onStop: () => { msg.textContent = 'Playing it back.'; playLastEcho(); } });
-    setTimeout(() => h.stop(), 3000);
+    let refused = false;
+    startRecording({
+      maxMs: 3000,
+      onError: () => { refused = true; },
+      onStop: (r) => {
+        if (refused) msg.textContent = 'The microphone is not available. Allow it in your browser settings and try again.';
+        else if (r && r.hasEcho) { msg.textContent = 'Playing it back.'; playLastEcho(); }
+        else msg.textContent = 'Nothing was recorded. Try again.';
+      },
+    });
   } else if (t.id === 'mic-clear') {
     clearEcho(); document.getElementById('mic-msg').textContent = 'Deleted.';
   } else if (t.dataset.reset) {
@@ -138,4 +172,4 @@ out.addEventListener('change', (e) => {
   }
 });
 
-(async () => { await initAudio(); render(); })();
+(async () => { await initAudio(); render(); out.dataset.route = location.hash || '#/'; })();

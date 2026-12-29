@@ -153,8 +153,7 @@ def t2_f06_05(env: TestEnv) -> None:
     step_before = int(m_before.group(1))
 
     target = _listen_choices(page).first
-    target.click(delay=0)
-    target.click(delay=0)
+    target.dblclick(delay=0)
 
     main_txt_after = page.locator("main").inner_text()
     m_after = re.search(r"(\d+)\s*(?:of|/)\s*(\d+)", main_txt_after)
@@ -426,11 +425,16 @@ def t2_f09_03(env: TestEnv) -> None:
 def t2_f09_04(env: TestEnv) -> None:
     _, page = env.open_page()
     goto_route(page, env.base_url, "#/child/c1/dialogue")
-    t1_prompt = extract_lang_es_texts(page)[0]
+    t1_texts = extract_lang_es_texts(page)
+    ready = page.get_by_role("button", name=RE_REPLAY_ROUND).or_(
+        page.locator("main button:enabled").filter(has=page.locator("[lang^='es']"))
+    )
     advanced = False
     replayed = False
 
     for _ in range(12):
+        # The partner answers aloud between turns, so wait for the next set of choices.
+        expect(ready.first).to_be_visible(timeout=10000)
         replay = page.get_by_role("button", name=RE_REPLAY_ROUND)
         if replay.count() > 0 and replay.first.is_visible():
             replay.first.click()
@@ -441,17 +445,17 @@ def t2_f09_04(env: TestEnv) -> None:
             nxt.first.click()
             advanced = True
             continue
-        choices = page.locator("main button").filter(has=page.locator("[lang^='es']"))
+        choices = page.locator("main button:enabled").filter(has=page.locator("[lang^='es']"))
         if choices.count() > 0:
             choices.first.click()
-            if extract_lang_es_texts(page)[0] != t1_prompt:
+            if extract_lang_es_texts(page) != t1_texts:
                 advanced = True
         else:
             break
 
     assert advanced, "Dialogue never advanced beyond turn 1 before checking Replay"
     assert replayed, "Replay button never appeared or was never clicked at dialogue completion"
-    assert extract_lang_es_texts(page)[0] == t1_prompt, "Replay did not return dialogue to turn 1 prompt"
+    assert sorted(extract_lang_es_texts(page)) == sorted(t1_texts), "Replay did not return dialogue to turn 1 prompt"
     choices_after = page.locator("main button").filter(has=page.locator("[lang^='es']"))
     assert choices_after.count() >= 2, f"Replay did not restore turn 1 reply choices (got {choices_after.count()})"
 
@@ -462,8 +466,7 @@ def t2_f09_05(env: TestEnv) -> None:
     goto_route(page, env.base_url, "#/adult/a1/dialogue")
     ok = page.locator("main button").filter(has_text=re.compile(r"latte", re.I)).first
     expect(ok).to_be_visible()
-    ok.click(delay=0)
-    ok.click(delay=0)
+    ok.dblclick(delay=0)
     body = get_visible_body_text(page).lower()
     assert "unit ready" not in body and "scenario complete" not in body
     m = re.search(r"turn\s*(\d+)\s*(?:of|/)\s*(\d+)", body)
