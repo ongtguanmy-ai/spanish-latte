@@ -1,10 +1,2937 @@
 {
   "version": 1,
   "locale": "es-ES",
-  "modelId": null,
+  "modelId": "eleven_multilingual_v2",
   "outputFormat": "mp3_44100_64",
-  "voices": {},
-  "generatedAt": null,
-  "totalCharacterCost": 0,
-  "clips": {}
+  "voices": {
+    "adult": {
+      "voiceId": "tMIUJmi6IZdUQ0uSyjWu",
+      "name": "Monica - Warm & Approachable Narrator",
+      "tier": "explicit_override"
+    },
+    "child": {
+      "voiceId": "NYiDErxs9IaXM4XDqfFX",
+      "name": "Olivia - Redes y Clientes",
+      "tier": "explicit_override"
+    },
+    "barista": {
+      "voiceId": "oxlXwH38Wog7guFTiUVS",
+      "name": "Mateo - Joven, Expresivo y Cercano",
+      "tier": "explicit_override"
+    }
+  },
+  "generatedAt": "2026-12-29T22:26:01Z",
+  "totalCharacterCost": 2597,
+  "clips": {
+    "c1_hola": {
+      "hash": "387feb93a68b6f7b1314f93120e8a8aea33ba7f348e91196775431af38dc0f9e",
+      "text": "¡Hola!",
+      "voice": "child",
+      "audioUrl": "audio/c1_hola.mp3",
+      "bytes": 7149,
+      "characterCost": 3,
+      "requestId": "e6U2LGAInaCQJ7iXRnUZ",
+      "slowUrl": "audio/c1_hola_slow.mp3"
+    },
+    "c1_adios": {
+      "hash": "0dd7a718eadd53f3d93e93f9117c86455ad395a69dab00ef5b196f947d9c5edb",
+      "text": "¡Adiós!",
+      "voice": "child",
+      "audioUrl": "audio/c1_adios.mp3",
+      "bytes": 7985,
+      "characterCost": 4,
+      "requestId": "W9VApcngpw6U4g4LNnCs",
+      "slowUrl": "audio/c1_adios_slow.mp3"
+    },
+    "c1_buenos_dias": {
+      "hash": "24fb9297bc0b7ae9cb9978f284acdf497380fe11421117bfbf9d5d4ce589b069",
+      "text": "Buenos días",
+      "voice": "child",
+      "audioUrl": "audio/c1_buenos_dias.mp3",
+      "bytes": 9030,
+      "characterCost": 6,
+      "requestId": "L9NcIYhUSJgMeNkrihO6",
+      "slowUrl": "audio/c1_buenos_dias_slow.mp3"
+    },
+    "c1_buenas_noches": {
+      "hash": "000efdfd4d387e066b1d6ada552b08e745dc6a28242fc152cc74bb44d499130f",
+      "text": "Buenas noches",
+      "voice": "child",
+      "audioUrl": "audio/c1_buenas_noches.mp3",
+      "bytes": 9030,
+      "characterCost": 7,
+      "requestId": "66J64mNdts4FkotyzYDH",
+      "slowUrl": "audio/c1_buenas_noches_slow.mp3"
+    },
+    "c1_por_favor": {
+      "hash": "bdbde5e66a15a9c1295d067583c08534e342dcee742a507609b78d507ca6a1ce",
+      "text": "Por favor",
+      "voice": "child",
+      "audioUrl": "audio/c1_por_favor.mp3",
+      "bytes": 7985,
+      "characterCost": 5,
+      "requestId": "aETRowElcstcQb3oM4yX",
+      "slowUrl": "audio/c1_por_favor_slow.mp3"
+    },
+    "c1_gracias": {
+      "hash": "f3958c635abed9c13e59bc7efe242f2ac86b399ec0dc01714c05ba1e7dac7a0f",
+      "text": "Gracias",
+      "voice": "child",
+      "audioUrl": "audio/c1_gracias.mp3",
+      "bytes": 7985,
+      "characterCost": 4,
+      "requestId": "whNjqhBtNvpqSrlxw399",
+      "slowUrl": "audio/c1_gracias_slow.mp3"
+    },
+    "c1_si": {
+      "hash": "7fc6c1a77662bf12fd4eeb6b7553a86cd39c6b7c1a7b2c20775f35ce57d0ee96",
+      "text": "¡Sí!",
+      "voice": "child",
+      "audioUrl": "audio/c1_si.mp3",
+      "bytes": 7567,
+      "characterCost": 2,
+      "requestId": "2eHTjWpCdLBOFluzdx8n",
+      "slowUrl": "audio/c1_si_slow.mp3"
+    },
+    "c1_no": {
+      "hash": "a8c076de63794f94d522d5a7d5cbe9b869d01d7c4f8cb2b769edc72782489b5c",
+      "text": "No",
+      "voice": "child",
+      "audioUrl": "audio/c1_no.mp3",
+      "bytes": 6104,
+      "characterCost": 1,
+      "requestId": "qiw4WGjxyQIgTK6nCnV7",
+      "slowUrl": "audio/c1_no_slow.mp3"
+    },
+    "c1_estoy_feliz": {
+      "hash": "fedcba0d2be71afcdd2d82a542702bcb75ca78de17dbb887c47f19bb9d5fba82",
+      "text": "Estoy feliz",
+      "voice": "child",
+      "audioUrl": "audio/c1_estoy_feliz.mp3",
+      "bytes": 9030,
+      "characterCost": 6,
+      "requestId": "PpWh6DWNHERNgwyBHAmf",
+      "slowUrl": "audio/c1_estoy_feliz_slow.mp3"
+    },
+    "c1_tengo_sueno": {
+      "hash": "e00e3c1fa9088746619ebe12f0ab008e7fdc78487f488a608b49418e151947a2",
+      "text": "Tengo sueño",
+      "voice": "child",
+      "audioUrl": "audio/c1_tengo_sueno.mp3",
+      "bytes": 8821,
+      "characterCost": 6,
+      "requestId": "Zt3qDwHn4tXw1aprGqXd",
+      "slowUrl": "audio/c1_tengo_sueno_slow.mp3"
+    },
+    "phr_c1_hola_feliz": {
+      "hash": "0e96aea2a034c24dbc9d1b4fca29e3fcc94f4751591ae5e36dd803c368769630",
+      "text": "¡Hola! Buenos días, estoy feliz.",
+      "voice": "child",
+      "audioUrl": "audio/phr_c1_hola_feliz.mp3",
+      "bytes": 16971,
+      "characterCost": 16,
+      "requestId": "UYYcUgtk6Omwf5OqNeFv",
+      "slowUrl": "audio/phr_c1_hola_feliz_slow.mp3"
+    },
+    "phr_c1_gracias": {
+      "hash": "6df34a26f5d83e8927734a60b5327afbe34abb9c62948b73c7809ecb46b32b98",
+      "text": "Sí, por favor. ¡Gracias!",
+      "voice": "child",
+      "audioUrl": "audio/phr_c1_gracias.mp3",
+      "bytes": 12373,
+      "characterCost": 12,
+      "requestId": "e8RTtB8a27Z9M9lEjMo7",
+      "slowUrl": "audio/phr_c1_gracias_slow.mp3"
+    },
+    "dlg_c1_t1": {
+      "hash": "d91117315da757ca93d95b55eee6aca44ff6a264438ffab3f83f990bb4add3c5",
+      "text": "¡Hola! Buenos días.",
+      "voice": "child",
+      "audioUrl": "audio/dlg_c1_t1.mp3",
+      "bytes": 11328,
+      "characterCost": 10,
+      "requestId": "ImJxOcZY7GwYcCqnubho",
+      "slowUrl": "audio/dlg_c1_t1_slow.mp3"
+    },
+    "dlg_c1_t2": {
+      "hash": "8a04823011f1bbdaadfcca6d86d695b026f1cdc9b1db6618be76f4fdfd64eca6",
+      "text": "¿Estás feliz hoy?",
+      "voice": "child",
+      "audioUrl": "audio/dlg_c1_t2.mp3",
+      "bytes": 10284,
+      "characterCost": 9,
+      "requestId": "QvIb5jiKOhLz2i7wqgye",
+      "slowUrl": "audio/dlg_c1_t2_slow.mp3"
+    },
+    "dlg_c1_t3": {
+      "hash": "d209ab85a1c765a4ac977cb310ec5b74bad880870b8c97f78f4a8bc419759c78",
+      "text": "Toma una flor. ¡Es para ti!",
+      "voice": "child",
+      "audioUrl": "audio/dlg_c1_t3.mp3",
+      "bytes": 14672,
+      "characterCost": 14,
+      "requestId": "uRaBgYLa5uyWNnOvliKb",
+      "slowUrl": "audio/dlg_c1_t3_slow.mp3"
+    },
+    "dlg_c1_t1_ok": {
+      "hash": "d91117315da757ca93d95b55eee6aca44ff6a264438ffab3f83f990bb4add3c5",
+      "text": "¡Hola! Buenos días.",
+      "voice": "child",
+      "audioUrl": "audio/dlg_c1_t1_ok.mp3",
+      "bytes": 11328,
+      "characterCost": 0,
+      "requestId": "ImJxOcZY7GwYcCqnubho",
+      "slowUrl": "audio/dlg_c1_t1_ok_slow.mp3"
+    },
+    "dlg_c1_t1_no1": {
+      "hash": "a8a74a72dd6bb7790351a3b2bc998d77e624e4310a65040368977035de29e534",
+      "text": "¡Adiós! Hasta pronto.",
+      "voice": "child",
+      "audioUrl": "audio/dlg_c1_t1_no1.mp3",
+      "bytes": 11746,
+      "characterCost": 11,
+      "requestId": "TUp8cdlVogqs1XfTtexq",
+      "slowUrl": "audio/dlg_c1_t1_no1_slow.mp3"
+    },
+    "dlg_c1_t1_no2": {
+      "hash": "8e419bdf6ae79ef8327ab93146f16a002d73438ce40469881519a89b5359acbf",
+      "text": "Buenas noches, Lola.",
+      "voice": "child",
+      "audioUrl": "audio/dlg_c1_t1_no2.mp3",
+      "bytes": 11328,
+      "characterCost": 10,
+      "requestId": "PFyECFauqswa2vfNxtgQ",
+      "slowUrl": "audio/dlg_c1_t1_no2_slow.mp3"
+    },
+    "dlg_c1_t2_ok": {
+      "hash": "a72ff159a2a79f031234a450372369b4b17cc464f0ccf7efffde2adb0d8cc98a",
+      "text": "¡Sí! Estoy feliz.",
+      "voice": "child",
+      "audioUrl": "audio/dlg_c1_t2_ok.mp3",
+      "bytes": 11328,
+      "characterCost": 9,
+      "requestId": "RiM5DxqAQfIEzbySNS3o",
+      "slowUrl": "audio/dlg_c1_t2_ok_slow.mp3"
+    },
+    "dlg_c1_t2_no1": {
+      "hash": "f8bcdfcb7e4921825ab32ef8020b04e0b2ec1ed2fd65a2b2539abf6f02421704",
+      "text": "Sí, por favor.",
+      "voice": "child",
+      "audioUrl": "audio/dlg_c1_t2_no1.mp3",
+      "bytes": 9030,
+      "characterCost": 8,
+      "requestId": "1XKHLghXUlRnHzCDCzLj",
+      "slowUrl": "audio/dlg_c1_t2_no1_slow.mp3"
+    },
+    "dlg_c1_t2_no2": {
+      "hash": "eead8159814b90db91a99ea0dad24d8b20ab5de191e502fcfa722f32964d9867",
+      "text": "No, tengo sueño.",
+      "voice": "child",
+      "audioUrl": "audio/dlg_c1_t2_no2.mp3",
+      "bytes": 9866,
+      "characterCost": 8,
+      "requestId": "hZ7IucPSw2LDkpDfAtY0",
+      "slowUrl": "audio/dlg_c1_t2_no2_slow.mp3"
+    },
+    "dlg_c1_t3_ok": {
+      "hash": "acc72816d107c1e36889446a2a1e7c9f7d36bf2b0b7177c2c7d0f165879fc730",
+      "text": "¡Gracias! ¡Adiós!",
+      "voice": "child",
+      "audioUrl": "audio/dlg_c1_t3_ok.mp3",
+      "bytes": 11328,
+      "characterCost": 9,
+      "requestId": "f0XpwYqdvNOoogAUaIVV",
+      "slowUrl": "audio/dlg_c1_t3_ok_slow.mp3"
+    },
+    "dlg_c1_t3_no1": {
+      "hash": "3a87ae846d09e041c77392ec3828f8a571a26311c10ca210b0cdfac8fb3ec4c3",
+      "text": "No, ahora no quiero.",
+      "voice": "child",
+      "audioUrl": "audio/dlg_c1_t3_no1.mp3",
+      "bytes": 10910,
+      "characterCost": 10,
+      "requestId": "nC36SlwQZvAxnXB8pU6V",
+      "slowUrl": "audio/dlg_c1_t3_no1_slow.mp3"
+    },
+    "dlg_c1_t3_no2": {
+      "hash": "d91117315da757ca93d95b55eee6aca44ff6a264438ffab3f83f990bb4add3c5",
+      "text": "¡Hola! Buenos días.",
+      "voice": "child",
+      "audioUrl": "audio/dlg_c1_t3_no2.mp3",
+      "bytes": 11328,
+      "characterCost": 0,
+      "requestId": "ImJxOcZY7GwYcCqnubho",
+      "slowUrl": "audio/dlg_c1_t3_no2_slow.mp3"
+    },
+    "dlg_c1_t1_reply": {
+      "hash": "8a04823011f1bbdaadfcca6d86d695b026f1cdc9b1db6618be76f4fdfd64eca6",
+      "text": "¿Estás feliz hoy?",
+      "voice": "child",
+      "audioUrl": "audio/dlg_c1_t1_reply.mp3",
+      "bytes": 10284,
+      "characterCost": 0,
+      "requestId": "QvIb5jiKOhLz2i7wqgye",
+      "slowUrl": "audio/dlg_c1_t1_reply_slow.mp3"
+    },
+    "dlg_c1_t2_reply": {
+      "hash": "bd1e0eb7da3e88dedac65c301ee596c1a2f5397e399937e78befa0f270acd2fd",
+      "text": "¡Vale, qué bien! Yo también.",
+      "voice": "child",
+      "audioUrl": "audio/dlg_c1_t2_reply.mp3",
+      "bytes": 12791,
+      "characterCost": 15,
+      "requestId": "2wqnXHnlFEPGA6ClAAQ0",
+      "slowUrl": "audio/dlg_c1_t2_reply_slow.mp3"
+    },
+    "dlg_c1_t3_reply": {
+      "hash": "2b6fcbc6ad540327816db9e81a3ccbda2b038aac879769aa8dccebc685741ce7",
+      "text": "¡Adiós! ¡Hasta pronto!",
+      "voice": "child",
+      "audioUrl": "audio/dlg_c1_t3_reply.mp3",
+      "bytes": 12791,
+      "characterCost": 11,
+      "requestId": "CWAGjoHzN1BmIYZev4fX",
+      "slowUrl": "audio/dlg_c1_t3_reply_slow.mp3"
+    },
+    "a1_cafe_con_leche": {
+      "hash": "3718e0e5c43d0d91cb1b0ce9c0abfb39bdf2182aa500fdf6709bb9f6a481f0b1",
+      "text": "un café con leche",
+      "voice": "adult",
+      "audioUrl": "audio/a1_cafe_con_leche.mp3",
+      "bytes": 11328,
+      "characterCost": 9,
+      "requestId": "Zs6I0YmnOWn8mKkjuV1V",
+      "slowUrl": "audio/a1_cafe_con_leche_slow.mp3"
+    },
+    "a1_leche_condensada": {
+      "hash": "cb3a42582ecc05c1e60f3c4178217282b399340428b0c96e92c7cc25cd8f1314",
+      "text": "la leche condensada",
+      "voice": "adult",
+      "audioUrl": "audio/a1_leche_condensada.mp3",
+      "bytes": 11746,
+      "characterCost": 10,
+      "requestId": "XL7NyWV90nIeKWJgO2LD",
+      "slowUrl": "audio/a1_leche_condensada_slow.mp3"
+    },
+    "a1_con_hielo": {
+      "hash": "78ee93278c09bf667dfa2a46e24ddec26342b4b1d9e76fccad41ec953081c551",
+      "text": "con hielo",
+      "voice": "adult",
+      "audioUrl": "audio/a1_con_hielo.mp3",
+      "bytes": 7567,
+      "characterCost": 5,
+      "requestId": "ygtoLcNUEcEssGDwjtHr",
+      "slowUrl": "audio/a1_con_hielo_slow.mp3"
+    },
+    "a1_caliente": {
+      "hash": "37b0a27857185538b5fef7990a1e7a6edd418362ab5f83a1dc9e02be4b569c4b",
+      "text": "caliente",
+      "voice": "adult",
+      "audioUrl": "audio/a1_caliente.mp3",
+      "bytes": 7985,
+      "characterCost": 4,
+      "requestId": "GgzcsArAR9BBMpTVurwv",
+      "slowUrl": "audio/a1_caliente_slow.mp3"
+    },
+    "a1_sin_azucar": {
+      "hash": "8431db78ea0a339f308994514ce970eec93d24ea2bb5fe64422f55a2abbbfaa6",
+      "text": "sin azúcar",
+      "voice": "adult",
+      "audioUrl": "audio/a1_sin_azucar.mp3",
+      "bytes": 8821,
+      "characterCost": 5,
+      "requestId": "hWUDst6cYLGlAScJLM5Y",
+      "slowUrl": "audio/a1_sin_azucar_slow.mp3"
+    },
+    "a1_un_poco_de_canela": {
+      "hash": "65c76a3481695ff0b8964f66303fc5fca7782860dcedf9a40ef0d72bff94aa12",
+      "text": "un poco de canela",
+      "voice": "adult",
+      "audioUrl": "audio/a1_un_poco_de_canela.mp3",
+      "bytes": 10910,
+      "characterCost": 9,
+      "requestId": "hevMFxOXotJ7k35j3EGf",
+      "slowUrl": "audio/a1_un_poco_de_canela_slow.mp3"
+    },
+    "a1_para_llevar": {
+      "hash": "4e428ce0aa77a7b9be36a66a4aad91a3bdd4c74b90750a3b0656c14c6273e727",
+      "text": "para llevar",
+      "voice": "adult",
+      "audioUrl": "audio/a1_para_llevar.mp3",
+      "bytes": 8821,
+      "characterCost": 6,
+      "requestId": "ALxN4wkK0jFQYeG42GdZ",
+      "slowUrl": "audio/a1_para_llevar_slow.mp3"
+    },
+    "a1_para_tomar_aqui": {
+      "hash": "36cc5074d6f62ed35f6920b70f28fbfb3e4cbf53a2cbd2e0baf09968fe90d9c1",
+      "text": "para tomar aquí",
+      "voice": "adult",
+      "audioUrl": "audio/a1_para_tomar_aqui.mp3",
+      "bytes": 10910,
+      "characterCost": 8,
+      "requestId": "2k1YkP3akr2l3DxahtCT",
+      "slowUrl": "audio/a1_para_tomar_aqui_slow.mp3"
+    },
+    "a1_cuanto_cuesta": {
+      "hash": "4910736058b60cdcf216784b31803a3a8e3dab61ef86122e3b16f60be3c83d4d",
+      "text": "¿Cuánto cuesta?",
+      "voice": "adult",
+      "audioUrl": "audio/a1_cuanto_cuesta.mp3",
+      "bytes": 9030,
+      "characterCost": 8,
+      "requestId": "Wr5BBqh8BdjBfxYY9ken",
+      "slowUrl": "audio/a1_cuanto_cuesta_slow.mp3"
+    },
+    "a1_la_cuenta": {
+      "hash": "7db692310b9831ed54174de67bca8caf0e5dce7e571e9df75393e08ef837f680",
+      "text": "La cuenta, por favor",
+      "voice": "adult",
+      "audioUrl": "audio/a1_la_cuenta.mp3",
+      "bytes": 11328,
+      "characterCost": 10,
+      "requestId": "KMuSkBgpBcrkVauKEmSp",
+      "slowUrl": "audio/a1_la_cuenta_slow.mp3"
+    },
+    "phr_a1_latte": {
+      "hash": "305e4382fba7e6dbf144afc335967db13c57cdb5a409149beb73f491f6924d72",
+      "text": "Quiero un latte español con hielo, por favor.",
+      "voice": "adult",
+      "audioUrl": "audio/phr_a1_latte.mp3",
+      "bytes": 19897,
+      "characterCost": 23,
+      "requestId": "pRibl3TdMjLk02ttezyH",
+      "slowUrl": "audio/phr_a1_latte_slow.mp3"
+    },
+    "phr_a1_llevar": {
+      "hash": "565ad4f38490f65f12116a7d87dc39e63451a235aafec8aac0ce7da17cb37194",
+      "text": "¿Me pones un café con leche para llevar?",
+      "voice": "adult",
+      "audioUrl": "audio/phr_a1_llevar.mp3",
+      "bytes": 18434,
+      "characterCost": 20,
+      "requestId": "t0DXws4xCj5dpLRa7e0d",
+      "slowUrl": "audio/phr_a1_llevar_slow.mp3"
+    },
+    "dlg_a1_t1": {
+      "hash": "218711d2c518f470d9dd56e4b834333b40e271751557967a48e3694eae3c9844",
+      "text": "¡Hola! ¿Qué te pongo hoy?",
+      "voice": "barista",
+      "audioUrl": "audio/dlg_a1_t1.mp3",
+      "bytes": 11746,
+      "characterCost": 13,
+      "requestId": "LOw1FMDYkCuKWaOAG5wJ",
+      "slowUrl": "audio/dlg_a1_t1_slow.mp3"
+    },
+    "dlg_a1_t2": {
+      "hash": "200386767212278cd5db5b8c0b281e7fff8629839d6050cec6ff2c9530ae73f5",
+      "text": "¿Caliente o con hielo?",
+      "voice": "barista",
+      "audioUrl": "audio/dlg_a1_t2.mp3",
+      "bytes": 10910,
+      "characterCost": 11,
+      "requestId": "s9rX6MsPyh0omdfasgLp",
+      "slowUrl": "audio/dlg_a1_t2_slow.mp3"
+    },
+    "dlg_a1_t3": {
+      "hash": "20c9193ae3ac58659a059a62ed23de00a16836371d520343cbac78073d890b44",
+      "text": "¿Para tomar aquí o para llevar?",
+      "voice": "barista",
+      "audioUrl": "audio/dlg_a1_t3.mp3",
+      "bytes": 14254,
+      "characterCost": 16,
+      "requestId": "iADT8GoSTA8xE8L3D1uk",
+      "slowUrl": "audio/dlg_a1_t3_slow.mp3"
+    },
+    "dlg_a1_t4": {
+      "hash": "593d220677b7666333a17ef224fe4082e9297e01ff71a6525aa1bf5b7514fd95",
+      "text": "¿Con tarjeta o en efectivo?",
+      "voice": "barista",
+      "audioUrl": "audio/dlg_a1_t4.mp3",
+      "bytes": 13836,
+      "characterCost": 14,
+      "requestId": "6AVTuv8K6pKKoEaay2ZM",
+      "slowUrl": "audio/dlg_a1_t4_slow.mp3"
+    },
+    "dlg_a1_t5": {
+      "hash": "c9e4bf99ee04753b72a3625d2e1063601555de9d41d99087541f65ea3b1661cf",
+      "text": "Aquí tienes tu latte español con un poco de canela.",
+      "voice": "barista",
+      "audioUrl": "audio/dlg_a1_t5.mp3",
+      "bytes": 22404,
+      "characterCost": 26,
+      "requestId": "1a9FDuxqrbP721zTPjGK",
+      "slowUrl": "audio/dlg_a1_t5_slow.mp3"
+    },
+    "dlg_a1_t1_ok": {
+      "hash": "1be24d9ccc42046bdcb211c49fb181c8a69d4e0a61d70947bbfb3400ba753f4f",
+      "text": "Quiero un latte español, por favor.",
+      "voice": "adult",
+      "audioUrl": "audio/dlg_a1_t1_ok.mp3",
+      "bytes": 16553,
+      "characterCost": 18,
+      "requestId": "3m0Nv3X4chEhqhR5wkJt",
+      "slowUrl": "audio/dlg_a1_t1_ok_slow.mp3"
+    },
+    "dlg_a1_t1_no1": {
+      "hash": "4a050859af69a4add74ba15bc997d7681d073737c52ad580d87d88e27a4ecbf6",
+      "text": "Disculpa, ¿dónde está el baño?",
+      "voice": "adult",
+      "audioUrl": "audio/dlg_a1_t1_no1.mp3",
+      "bytes": 13836,
+      "characterCost": 15,
+      "requestId": "XH4Dvi16HTAdxvhvtl0v",
+      "slowUrl": "audio/dlg_a1_t1_no1_slow.mp3"
+    },
+    "dlg_a1_t1_no2": {
+      "hash": "e64c7bd989d704ef8ea6b259009ef89b58c6c0528bbc298bba2fc1fbbee044d5",
+      "text": "Hasta mañana, muchas gracias.",
+      "voice": "adult",
+      "audioUrl": "audio/dlg_a1_t1_no2.mp3",
+      "bytes": 13627,
+      "characterCost": 15,
+      "requestId": "UaWs0MeamqeEJnWQAZtI",
+      "slowUrl": "audio/dlg_a1_t1_no2_slow.mp3"
+    },
+    "dlg_a1_t2_ok": {
+      "hash": "4ce685b91b3f726a3fcdcc6fd35f5b5a30cec865a784bf2419006a98c2c9b63a",
+      "text": "Con hielo y sin azúcar, por favor.",
+      "voice": "adult",
+      "audioUrl": "audio/dlg_a1_t2_ok.mp3",
+      "bytes": 16135,
+      "characterCost": 17,
+      "requestId": "sbQw11NzxhaHQvK9wPYx",
+      "slowUrl": "audio/dlg_a1_t2_ok_slow.mp3"
+    },
+    "dlg_a1_t2_no1": {
+      "hash": "53b4742d327ef8108a8303c556bf20fd30cfa7f3589cd007791cc26ed45da43e",
+      "text": "Lo siento, pero no entiendo nada.",
+      "voice": "adult",
+      "audioUrl": "audio/dlg_a1_t2_no1.mp3",
+      "bytes": 14672,
+      "characterCost": 17,
+      "requestId": "OhHuuJm9K91JeGCWLkQt",
+      "slowUrl": "audio/dlg_a1_t2_no1_slow.mp3"
+    },
+    "dlg_a1_t2_no2": {
+      "hash": "dc65d4864860dc5ad91da7685bbe1cd1622394bf0dfeaf9979f21b0869eb30f1",
+      "text": "Perdona, pero tengo una reserva.",
+      "voice": "adult",
+      "audioUrl": "audio/dlg_a1_t2_no2.mp3",
+      "bytes": 15717,
+      "characterCost": 16,
+      "requestId": "dWNLVy5z7jXSD6fQhz8Q",
+      "slowUrl": "audio/dlg_a1_t2_no2_slow.mp3"
+    },
+    "dlg_a1_t3_ok": {
+      "hash": "92e15ea30070e566f9b0865f8a7a17848a843b397d37b865a47adc162c7a2a4f",
+      "text": "Para llevar, por favor. ¿Cuánto cuesta?",
+      "voice": "adult",
+      "audioUrl": "audio/dlg_a1_t3_ok.mp3",
+      "bytes": 17598,
+      "characterCost": 20,
+      "requestId": "QGgFviGrYYF9R0pu3i0S",
+      "slowUrl": "audio/dlg_a1_t3_ok_slow.mp3"
+    },
+    "dlg_a1_t3_no1": {
+      "hash": "71684ab6c949aa406f3f2fbebe7ec99d811c949867f7382753c62af8216a2cd7",
+      "text": "Muy bien, gracias. ¿Y cómo estás tú?",
+      "voice": "adult",
+      "audioUrl": "audio/dlg_a1_t3_no1.mp3",
+      "bytes": 16135,
+      "characterCost": 18,
+      "requestId": "kCJeFl1UoPRFJHwbb0tP",
+      "slowUrl": "audio/dlg_a1_t3_no1_slow.mp3"
+    },
+    "dlg_a1_t3_no2": {
+      "hash": "a2fa9499119d201338fd7dd8d802ee1006d9baf24b7a555c7869fda52c236551",
+      "text": "¡Qué buen día hace hoy en la ciudad!",
+      "voice": "adult",
+      "audioUrl": "audio/dlg_a1_t3_no2.mp3",
+      "bytes": 15717,
+      "characterCost": 18,
+      "requestId": "rgWe9r4jRiYP2HZFppCC",
+      "slowUrl": "audio/dlg_a1_t3_no2_slow.mp3"
+    },
+    "dlg_a1_t4_ok": {
+      "hash": "7e356be9c082afa71c8e01c983bceac5ab4eb2c7e1cb202fd65d47fa8fe61719",
+      "text": "Con tarjeta, por favor. Aquí tienes.",
+      "voice": "adult",
+      "audioUrl": "audio/dlg_a1_t4_ok.mp3",
+      "bytes": 18016,
+      "characterCost": 18,
+      "requestId": "nvP7ZRd11QknxFnzjfSb",
+      "slowUrl": "audio/dlg_a1_t4_ok_slow.mp3"
+    },
+    "dlg_a1_t4_no1": {
+      "hash": "219c81d41f2243a6a53ccb1aa91e49aca4846e020e78a988b2eb4ce218b36c30",
+      "text": "No, gracias. Prefiero solo agua.",
+      "voice": "adult",
+      "audioUrl": "audio/dlg_a1_t4_no1.mp3",
+      "bytes": 15717,
+      "characterCost": 16,
+      "requestId": "lAXe4ndBuc5Cm81T0b3W",
+      "slowUrl": "audio/dlg_a1_t4_no1_slow.mp3"
+    },
+    "dlg_a1_t4_no2": {
+      "hash": "6ca587e1bdb5060ea7a0ca9c26ebf6f0e75e0f16afc8656327b5cf5171229d40",
+      "text": "Disculpa, ¿a qué hora abre hoy?",
+      "voice": "adult",
+      "audioUrl": "audio/dlg_a1_t4_no2.mp3",
+      "bytes": 12791,
+      "characterCost": 16,
+      "requestId": "JzJs4Yvy5UB3ys2hN8Ti",
+      "slowUrl": "audio/dlg_a1_t4_no2_slow.mp3"
+    },
+    "dlg_a1_t5_ok": {
+      "hash": "8dd3c262060c0b873ccce94ca50612aa0d4700d2ba2813fd042c8a4694c7d1f0",
+      "text": "¡Muchas gracias! ¡Que tengas buen día!",
+      "voice": "adult",
+      "audioUrl": "audio/dlg_a1_t5_ok.mp3",
+      "bytes": 17598,
+      "characterCost": 19,
+      "requestId": "bCWxsv5Qh4K3dpVje2Rx",
+      "slowUrl": "audio/dlg_a1_t5_ok_slow.mp3"
+    },
+    "dlg_a1_t5_no1": {
+      "hash": "5928c06cf0e91b3bf54c21d8602f4214c0ca2942c8ad6ede45390449e7de81be",
+      "text": "Disculpa, ¿a qué hora abre mañana?",
+      "voice": "adult",
+      "audioUrl": "audio/dlg_a1_t5_no1.mp3",
+      "bytes": 16971,
+      "characterCost": 17,
+      "requestId": "h3GDYMRB7vw9TeNGetlH",
+      "slowUrl": "audio/dlg_a1_t5_no1_slow.mp3"
+    },
+    "dlg_a1_t5_no2": {
+      "hash": "804d352a6daf442b9efcbd6fbae36eb0734973cd91db848d0a846e9190d0eb02",
+      "text": "Lo siento, pero tengo una reserva.",
+      "voice": "adult",
+      "audioUrl": "audio/dlg_a1_t5_no2.mp3",
+      "bytes": 16971,
+      "characterCost": 17,
+      "requestId": "sHQ9BCjdxQXkthqaNv8C",
+      "slowUrl": "audio/dlg_a1_t5_no2_slow.mp3"
+    },
+    "dlg_a1_t1_reply": {
+      "hash": "5f741dd6ea40307689817e8d130383cdaa6547f988f86d289c8c91e1bbc3d7ba",
+      "text": "¡Vale! ¿Caliente o con hielo?",
+      "voice": "barista",
+      "audioUrl": "audio/dlg_a1_t1_reply.mp3",
+      "bytes": 11746,
+      "characterCost": 15,
+      "requestId": "V31Y9egKNOOtO3k6IJoL",
+      "slowUrl": "audio/dlg_a1_t1_reply_slow.mp3"
+    },
+    "dlg_a1_t2_reply": {
+      "hash": "b86171cedf9cb9d21febe09f81496407914137cfdbe66ff165cd2c00c5ecc526",
+      "text": "¡Vale, perfecto! ¿Para tomar aquí o para llevar?",
+      "voice": "barista",
+      "audioUrl": "audio/dlg_a1_t2_reply.mp3",
+      "bytes": 20524,
+      "characterCost": 24,
+      "requestId": "ZQpPIv2gpQ2ZI2QjFI4O",
+      "slowUrl": "audio/dlg_a1_t2_reply_slow.mp3"
+    },
+    "dlg_a1_t3_reply": {
+      "hash": "7d9378fe27e07901ac62ace9e8984d95d851866500795452b1be97e28a266411",
+      "text": "Son tres euros con cincuenta. ¿Con tarjeta o en efectivo?",
+      "voice": "barista",
+      "audioUrl": "audio/dlg_a1_t3_reply.mp3",
+      "bytes": 28047,
+      "characterCost": 29,
+      "requestId": "9IUq2oIlGPu7Q9WMthiV",
+      "slowUrl": "audio/dlg_a1_t3_reply_slow.mp3"
+    },
+    "dlg_a1_t4_reply": {
+      "hash": "19ef1880d6db987a737ec506ff8d43230f8ccb1b1cb04758288151e99727dbf5",
+      "text": "¡Claro que sí! Un momento, por favor.",
+      "voice": "barista",
+      "audioUrl": "audio/dlg_a1_t4_reply.mp3",
+      "bytes": 16553,
+      "characterCost": 19,
+      "requestId": "Ih1OCELOZN0pJOj72ObC",
+      "slowUrl": "audio/dlg_a1_t4_reply_slow.mp3"
+    },
+    "dlg_a1_t5_reply": {
+      "hash": "ff578801ae94c986d073834823187ef8b4a127503204ede9c73f201fe133e077",
+      "text": "¡De nada! ¡Que lo disfrutes!",
+      "voice": "barista",
+      "audioUrl": "audio/dlg_a1_t5_reply.mp3",
+      "bytes": 13209,
+      "characterCost": 15,
+      "requestId": "j2uCDyS7cfVJglq6HgCn",
+      "slowUrl": "audio/dlg_a1_t5_reply_slow.mp3"
+    },
+    "ph_a": {
+      "hash": "cc8ae1ed50b01509cb1ecb798e85067012bdd207a02a0b2e7f13ea25cf322402",
+      "text": "a, agua, casa",
+      "voice": "adult",
+      "audioUrl": "audio/ph_a.mp3",
+      "bytes": 12791,
+      "characterCost": 8,
+      "requestId": "nLzgQGm4CWWZkUkHzjkY",
+      "slowUrl": "audio/ph_a_slow.mp3"
+    },
+    "ph_e": {
+      "hash": "2047a43180fbfbc6d92966759e7dd95d846b4040ffa476117669b795a190669d",
+      "text": "e, leche, mesa",
+      "voice": "adult",
+      "audioUrl": "audio/ph_e.mp3",
+      "bytes": 13627,
+      "characterCost": 8,
+      "requestId": "M0ii4zsjUZnSAWnjRa8t",
+      "slowUrl": "audio/ph_e_slow.mp3"
+    },
+    "ph_i": {
+      "hash": "bfa909048d6f356a62e4b4270de8c853c1fbe3b47a1f0441bb024fa2f16f1a2a",
+      "text": "i, sí, piña",
+      "voice": "adult",
+      "audioUrl": "audio/ph_i.mp3",
+      "bytes": 8612,
+      "characterCost": 6,
+      "requestId": "SJoGWsMTtcXnkq3fTokD",
+      "slowUrl": "audio/ph_i_slow.mp3"
+    },
+    "ph_o": {
+      "hash": "2a195ee41fa62ea9e6cd6b08df1a7ca6a169ac862c8af908b5a59cdebbec77e6",
+      "text": "o, hola, sol",
+      "voice": "adult",
+      "audioUrl": "audio/ph_o.mp3",
+      "bytes": 11328,
+      "characterCost": 7,
+      "requestId": "xL8F06NiXxEV0iR41j7E",
+      "slowUrl": "audio/ph_o_slow.mp3"
+    },
+    "ph_u": {
+      "hash": "9edaf24684203fdfe79c40085da64d01bd6f191edc1aea1810e8f0fb4584f5f1",
+      "text": "u, uno, luna",
+      "voice": "adult",
+      "audioUrl": "audio/ph_u.mp3",
+      "bytes": 10910,
+      "characterCost": 7,
+      "requestId": "e0negmIqJxFPtvIyAUE1",
+      "slowUrl": "audio/ph_u_slow.mp3"
+    },
+    "ph_enie": {
+      "hash": "fc3c333ab03dfd964d0fc704b849241af2ebcc9f7467d4b5d20b2ad01486bb12",
+      "text": "eñe, niño, mañana",
+      "voice": "adult",
+      "audioUrl": "audio/ph_enie.mp3",
+      "bytes": 16135,
+      "characterCost": 9,
+      "requestId": "2VvEkRD0sZ6jMXZsDkvp",
+      "slowUrl": "audio/ph_enie_slow.mp3"
+    },
+    "ph_ll": {
+      "hash": "b5bcbecde8cdec0e0e61406a72d83ac3d3ecd3b312c2acc85f7d62272f9c96c2",
+      "text": "elle, lluvia, me llamo",
+      "voice": "adult",
+      "audioUrl": "audio/ph_ll.mp3",
+      "bytes": 15508,
+      "characterCost": 12,
+      "requestId": "P1XCQFAyq8npnTyBD82l",
+      "slowUrl": "audio/ph_ll_slow.mp3"
+    },
+    "ph_rr": {
+      "hash": "1dc08da0db47280b72fc05f5d86f4ca1e1e0cb54867eb690c01ab047ac5e8fe6",
+      "text": "erre, perro, correr",
+      "voice": "adult",
+      "audioUrl": "audio/ph_rr.mp3",
+      "bytes": 15508,
+      "characterCost": 10,
+      "requestId": "QiedrVEgpJSv9X66NeKI",
+      "slowUrl": "audio/ph_rr_slow.mp3"
+    },
+    "ph_j": {
+      "hash": "edaea950f87cb7b3370e5e6bc76b0a6d2e9b5a823b8a85d1ee66e48736c22ba8",
+      "text": "jota, rojo, jardín",
+      "voice": "adult",
+      "audioUrl": "audio/ph_j.mp3",
+      "bytes": 14254,
+      "characterCost": 10,
+      "requestId": "Kdj4kH0HpyspfsElgcvL",
+      "slowUrl": "audio/ph_j_slow.mp3"
+    },
+    "ph_h": {
+      "hash": "d6e45e3a87d02bce96e430594346ac19e94e25ea75fb48c53aac568dd304c417",
+      "text": "hache, hola, helado",
+      "voice": "adult",
+      "audioUrl": "audio/ph_h.mp3",
+      "bytes": 14254,
+      "characterCost": 10,
+      "requestId": "QiedrVEgpJSv9X66NeKI",
+      "slowUrl": "audio/ph_h_slow.mp3"
+    },
+    "ph_c": {
+      "hash": "21c81acc71b5d47b76fbf90f6a78fe491822ccdd47c51957ed806972584d9c20",
+      "text": "ce, café, cielo",
+      "voice": "adult",
+      "audioUrl": "audio/ph_c.mp3",
+      "bytes": 12791,
+      "characterCost": 8,
+      "requestId": "24XxsHHIsKqWKI83n8oS",
+      "slowUrl": "audio/ph_c_slow.mp3"
+    },
+    "ph_g": {
+      "hash": "cc6c986725a7fbf5001609cc9a21b04b9161cd9c6f41e063a13c7c479ec80915",
+      "text": "ge, gato, gente, pingüino",
+      "voice": "adult",
+      "audioUrl": "audio/ph_g.mp3",
+      "bytes": 17180,
+      "characterCost": 13,
+      "requestId": "VNUYOSTdR4SwVHRvxvnz",
+      "slowUrl": "audio/ph_g_slow.mp3"
+    },
+    "ph_qu": {
+      "hash": "7e41a93c939fe26846fda17a4214c8c89f7327f850895e534177d7b32988f619",
+      "text": "cu, queso, aquí",
+      "voice": "adult",
+      "audioUrl": "audio/ph_qu.mp3",
+      "bytes": 12791,
+      "characterCost": 8,
+      "requestId": "uaDorqwSo3yQ03ZGGfI5",
+      "slowUrl": "audio/ph_qu_slow.mp3"
+    },
+    "ph_z": {
+      "hash": "2504e53e35dd24e763ca1550f3348c234935e4c26871b86f7fa14d4b24504826",
+      "text": "zeta, zumo, azul, azúcar",
+      "voice": "adult",
+      "audioUrl": "audio/ph_z.mp3",
+      "bytes": 22822,
+      "characterCost": 12,
+      "requestId": "wvjdoDpC1Y1Esg5IdErm",
+      "slowUrl": "audio/ph_z_slow.mp3"
+    },
+    "mp_pero": {
+      "hash": "5449d3c71a1010fad04bbd218905ab1d63cfc0acea2be0e99f6987ef6d2d2929",
+      "text": "pero",
+      "voice": "adult",
+      "audioUrl": "audio/mp_pero.mp3",
+      "bytes": 6104,
+      "characterCost": 2,
+      "requestId": "TCw4l7Gy3PEZ0ejuz8N2",
+      "slowUrl": "audio/mp_pero_slow.mp3"
+    },
+    "mp_perro": {
+      "hash": "d8525f60770b7dd82392a9c71b29870794f1a414a22ef1de0e4798d54bc1f58a",
+      "text": "perro",
+      "voice": "adult",
+      "audioUrl": "audio/mp_perro.mp3",
+      "bytes": 7567,
+      "characterCost": 3,
+      "requestId": "JSb5lnttmxDl0Rr0aeh1",
+      "slowUrl": "audio/mp_perro_slow.mp3"
+    },
+    "mp_caro": {
+      "hash": "88b888de5d4e94e80077c2026de2585c559b7a528f5b50a603e3e1e80093ff81",
+      "text": "caro",
+      "voice": "adult",
+      "audioUrl": "audio/mp_caro.mp3",
+      "bytes": 6522,
+      "characterCost": 2,
+      "requestId": "soPi1dr9n6iGI1ctA2Kd",
+      "slowUrl": "audio/mp_caro_slow.mp3"
+    },
+    "mp_carro": {
+      "hash": "04f2645704649d055e7760b3b7564c2b19b8df4464ddda2be1fe27f0d378044e",
+      "text": "carro",
+      "voice": "adult",
+      "audioUrl": "audio/mp_carro.mp3",
+      "bytes": 7149,
+      "characterCost": 3,
+      "requestId": "2ZiQ4Zsug0vSrgANnKMz",
+      "slowUrl": "audio/mp_carro_slow.mp3"
+    },
+    "mp_casa": {
+      "hash": "2ad417dda20018e01805cbe34e0c925cb121b77dafb260396b8f6751e406706d",
+      "text": "casa",
+      "voice": "adult",
+      "audioUrl": "audio/mp_casa.mp3",
+      "bytes": 6940,
+      "characterCost": 2,
+      "requestId": "tPei1RbwcLZ7RSt6oGsg",
+      "slowUrl": "audio/mp_casa_slow.mp3"
+    },
+    "mp_caza": {
+      "hash": "9ca02c632eb8fc594164778a9ad30d6c2cc30b4996ef7cbc9ea6861f7a37cc3a",
+      "text": "caza",
+      "voice": "adult",
+      "audioUrl": "audio/mp_caza.mp3",
+      "bytes": 6104,
+      "characterCost": 2,
+      "requestId": "jQCMZJYng9LZCl0Gxdtk",
+      "slowUrl": "audio/mp_caza_slow.mp3"
+    },
+    "mp_tasa": {
+      "hash": "6f8809073cbd0281d80a92b1359b827eeb6e207ea907bb946a9ac7e65e780a59",
+      "text": "tasa",
+      "voice": "adult",
+      "audioUrl": "audio/mp_tasa.mp3",
+      "bytes": 6940,
+      "characterCost": 2,
+      "requestId": "h3X9Q6O5OOTJt3r9Ap44",
+      "slowUrl": "audio/mp_tasa_slow.mp3"
+    },
+    "mp_taza": {
+      "hash": "5cb013bb9801b26c75b48722283fc2a0d8e20f35f582746f2f7391e08f6055d3",
+      "text": "taza",
+      "voice": "adult",
+      "audioUrl": "audio/mp_taza.mp3",
+      "bytes": 5686,
+      "characterCost": 2,
+      "requestId": "jQCMZJYng9LZCl0Gxdtk",
+      "slowUrl": "audio/mp_taza_slow.mp3"
+    },
+    "mp_siento": {
+      "hash": "c1166cb741348c8f48a1b16c95dc59abdd095207fd2c7f99ac9d95ed76d6a1b6",
+      "text": "siento",
+      "voice": "adult",
+      "audioUrl": "audio/mp_siento.mp3",
+      "bytes": 7567,
+      "characterCost": 3,
+      "requestId": "pVCJmhMRSPsxJAB2rmU8",
+      "slowUrl": "audio/mp_siento_slow.mp3"
+    },
+    "mp_ciento": {
+      "hash": "52eb1e88ca99e4d826851cd68a3a1f89639b472ed91afb01c7f68715daeae288",
+      "text": "ciento",
+      "voice": "adult",
+      "audioUrl": "audio/mp_ciento.mp3",
+      "bytes": 7567,
+      "characterCost": 3,
+      "requestId": "kA8TCB7mZxdIfrKqpubW",
+      "slowUrl": "audio/mp_ciento_slow.mp3"
+    },
+    "mp_si_if": {
+      "hash": "de68ae8381b099bbcf2c69e5364cc521b8806ddef2c4e05cc7659d4682326a3e",
+      "text": "si",
+      "voice": "adult",
+      "audioUrl": "audio/mp_si_if.mp3",
+      "bytes": 5686,
+      "characterCost": 1,
+      "requestId": "PS2mnw9a7S7vH7CWyrr4",
+      "slowUrl": "audio/mp_si_if_slow.mp3"
+    },
+    "mp_si_yes": {
+      "hash": "4275412b2e096b97da4e6e61f0a1d5bb40d703795264631c595a9d6266ed0db9",
+      "text": "sí",
+      "voice": "adult",
+      "audioUrl": "audio/mp_si_yes.mp3",
+      "bytes": 5477,
+      "characterCost": 1,
+      "requestId": "w0TRZSKTWcscNeNwEc8N",
+      "slowUrl": "audio/mp_si_yes_slow.mp3"
+    },
+    "mp_hola": {
+      "hash": "b29df3dca087d03fc7e132270171ec8acf2b76d97767a98c53cddd9d540accd2",
+      "text": "hola",
+      "voice": "adult",
+      "audioUrl": "audio/mp_hola.mp3",
+      "bytes": 5686,
+      "characterCost": 2,
+      "requestId": "cAxtNOTfZXbDq8oGbkEW",
+      "slowUrl": "audio/mp_hola_slow.mp3"
+    },
+    "mp_ola": {
+      "hash": "475fe148c9df7042c76343092afa6c297ba5b0494fc795fed05b2cc72ba5cdc4",
+      "text": "ola",
+      "voice": "adult",
+      "audioUrl": "audio/mp_ola.mp3",
+      "bytes": 6940,
+      "characterCost": 2,
+      "requestId": "b0BW9zY4aDEAeeOutT2e",
+      "slowUrl": "audio/mp_ola_slow.mp3"
+    },
+    "mp_esta_this": {
+      "hash": "4542b47cef019c4302a3edd08694c7da22daf57c2860b05f1fb316059564b32b",
+      "text": "esta",
+      "voice": "adult",
+      "audioUrl": "audio/mp_esta_this.mp3",
+      "bytes": 6522,
+      "characterCost": 2,
+      "requestId": "AQAlqwzokBDLTTHIm1nZ",
+      "slowUrl": "audio/mp_esta_this_slow.mp3"
+    },
+    "mp_esta_is": {
+      "hash": "67d0fd4d7ab75e5ac7ae38daf8d95ec66da33466fed49888c9d68879c2da2ea8",
+      "text": "está",
+      "voice": "adult",
+      "audioUrl": "audio/mp_esta_is.mp3",
+      "bytes": 6940,
+      "characterCost": 2,
+      "requestId": "TY5Ui7CGXlGuxkNhoWKA",
+      "slowUrl": "audio/mp_esta_is_slow.mp3"
+    },
+    "mp_el_the": {
+      "hash": "658ea78930399cc8b2f4b1f519f99091c166837cfca80c4ea7b9e9f6b9971c92",
+      "text": "el",
+      "voice": "adult",
+      "audioUrl": "audio/mp_el_the.mp3",
+      "bytes": 5477,
+      "characterCost": 1,
+      "requestId": "GHTmNjxREk1TUyNHlqLU",
+      "slowUrl": "audio/mp_el_the_slow.mp3"
+    },
+    "mp_el_he": {
+      "hash": "43f86017e2a731bdc0d847a14b363b28a3c0792045c3866d01990f2b956245e4",
+      "text": "él",
+      "voice": "adult",
+      "audioUrl": "audio/mp_el_he.mp3",
+      "bytes": 5477,
+      "characterCost": 1,
+      "requestId": "b3TB9koEE2LA6kwdzCut",
+      "slowUrl": "audio/mp_el_he_slow.mp3"
+    },
+    "c4_la_manzana": {
+      "hash": "4739137fb26db4b0e4a191b7cc1f6f7713cf957fc01cbb9e2de9a02c9772dcd0",
+      "text": "la manzana",
+      "voice": "child",
+      "audioUrl": "audio/c4_la_manzana.mp3",
+      "bytes": 8403,
+      "characterCost": 6,
+      "requestId": "1zvtmCVSeO76oC3plXtG",
+      "slowUrl": "audio/c4_la_manzana_slow.mp3"
+    },
+    "c4_el_platano": {
+      "hash": "98e1c4d2d1a95a027f056cea1bf7f17ebe6f5b605acc7188c3804302fcfb51cd",
+      "text": "el plátano",
+      "voice": "child",
+      "audioUrl": "audio/c4_el_platano.mp3",
+      "bytes": 8403,
+      "characterCost": 5,
+      "requestId": "05DG7lmzgZTF2IbQw8bl",
+      "slowUrl": "audio/c4_el_platano_slow.mp3"
+    },
+    "c4_la_pina": {
+      "hash": "5ac80041140636ba5a9bd27fc71f951ae2222989d5a6b7f5960abe4c5187eb62",
+      "text": "la piña",
+      "voice": "child",
+      "audioUrl": "audio/c4_la_pina.mp3",
+      "bytes": 7567,
+      "characterCost": 4,
+      "requestId": "aiZ7xzTnChri9vCXRcCk",
+      "slowUrl": "audio/c4_la_pina_slow.mp3"
+    },
+    "c4_la_fresa": {
+      "hash": "5fdde46612744692318e620f1e421b0e3f9dc111ee4d30108c28376fd5e0213f",
+      "text": "la fresa",
+      "voice": "child",
+      "audioUrl": "audio/c4_la_fresa.mp3",
+      "bytes": 7985,
+      "characterCost": 4,
+      "requestId": "wS1S7yLgmn0FCzj8DoTs",
+      "slowUrl": "audio/c4_la_fresa_slow.mp3"
+    },
+    "c4_el_pan": {
+      "hash": "9d9d0f5af278bab82211edcd44e9b9c25bb39fd5c0071297d9ba5176e5f34682",
+      "text": "el pan",
+      "voice": "child",
+      "audioUrl": "audio/c4_el_pan.mp3",
+      "bytes": 6940,
+      "characterCost": 3,
+      "requestId": "GbVKStO7e6qcfBnPZ1I7",
+      "slowUrl": "audio/c4_el_pan_slow.mp3"
+    },
+    "c4_la_leche": {
+      "hash": "997387fc32199cb3ed5eafa028d41229159453294b597cd6b998e40e58b8036b",
+      "text": "la leche",
+      "voice": "child",
+      "audioUrl": "audio/c4_la_leche.mp3",
+      "bytes": 7567,
+      "characterCost": 4,
+      "requestId": "gBjsm2L2VAXZGcCBc2XZ",
+      "slowUrl": "audio/c4_la_leche_slow.mp3"
+    },
+    "c4_el_agua": {
+      "hash": "04f2803e8487faf1faf25c5bf83d608a68f7e7e2edad06d1e4784b7403be6022",
+      "text": "el agua",
+      "voice": "child",
+      "audioUrl": "audio/c4_el_agua.mp3",
+      "bytes": 7149,
+      "characterCost": 4,
+      "requestId": "NqDZ4Cx5NeUSuDXx1xXY",
+      "slowUrl": "audio/c4_el_agua_slow.mp3"
+    },
+    "c4_el_queso": {
+      "hash": "9eac918d9907cdac43ecc80cffe53ed12fa9ead5fb2720a6a72aa6e452a92393",
+      "text": "el queso",
+      "voice": "child",
+      "audioUrl": "audio/c4_el_queso.mp3",
+      "bytes": 7985,
+      "characterCost": 4,
+      "requestId": "5p3HssLLOUq2B9a2O10d",
+      "slowUrl": "audio/c4_el_queso_slow.mp3"
+    },
+    "c4_el_helado": {
+      "hash": "f27e385242059e57da68699cc03056dc8616a455390818ef58edc8689ba8df25",
+      "text": "el helado",
+      "voice": "child",
+      "audioUrl": "audio/c4_el_helado.mp3",
+      "bytes": 7985,
+      "characterCost": 5,
+      "requestId": "ATBxQO1c3dn1Ygy3C0wR",
+      "slowUrl": "audio/c4_el_helado_slow.mp3"
+    },
+    "c4_me_gusta_el_helado": {
+      "hash": "53054e1cef550fc80cee17e5cb2f3236980cdb2a5930cff88453f95fe0ee3961",
+      "text": "Me gusta el helado",
+      "voice": "child",
+      "audioUrl": "audio/c4_me_gusta_el_helado.mp3",
+      "bytes": 10910,
+      "characterCost": 9,
+      "requestId": "ADabROQiW6jeyQyR1ova",
+      "slowUrl": "audio/c4_me_gusta_el_helado_slow.mp3"
+    },
+    "phr_c4_me_gusta_helado": {
+      "hash": "00feb7b9d93446cb5eadf2f4f2f8a4d22ffe1ea6133d0b7294e0e8af6757737b",
+      "text": "Me gusta el helado.",
+      "voice": "child",
+      "audioUrl": "audio/phr_c4_me_gusta_helado.mp3",
+      "bytes": 10284,
+      "characterCost": 10,
+      "requestId": "8YTDFkqpsmm4TWelFZd4",
+      "slowUrl": "audio/phr_c4_me_gusta_helado_slow.mp3"
+    },
+    "phr_c4_manzana_zumo": {
+      "hash": "e206893648094b3bb6c5f2633c9a5b12bedb2fa3503aa1a8badb7694006bba13",
+      "text": "La manzana y el zumo, por favor.",
+      "voice": "child",
+      "audioUrl": "audio/phr_c4_manzana_zumo.mp3",
+      "bytes": 15299,
+      "characterCost": 16,
+      "requestId": "VpuKRV9f57MGhW8jlChr",
+      "slowUrl": "audio/phr_c4_manzana_zumo_slow.mp3"
+    },
+    "dlg_c4_t1": {
+      "hash": "7c9ac6c6c752f856987544f8d7129786464e777f2f931fea5f2b8e7dacfa92c7",
+      "text": "¿Qué fruta quieres hoy?",
+      "voice": "adult",
+      "audioUrl": "audio/dlg_c4_t1.mp3",
+      "bytes": 11746,
+      "characterCost": 12,
+      "requestId": "cj2gqtumVw62fXKViDAV",
+      "slowUrl": "audio/dlg_c4_t1_slow.mp3"
+    },
+    "dlg_c4_t2": {
+      "hash": "5efede6f5313ca23d14e13d609ecb8c787adb7e57dd0845e56b19e1ce348858b",
+      "text": "¿Quieres leche o zumo?",
+      "voice": "adult",
+      "audioUrl": "audio/dlg_c4_t2.mp3",
+      "bytes": 12373,
+      "characterCost": 11,
+      "requestId": "XZyifKhUk6VhXhYLaFZJ",
+      "slowUrl": "audio/dlg_c4_t2_slow.mp3"
+    },
+    "dlg_c4_t3": {
+      "hash": "737e662320201387f31a8a95ec520db254d16c661b2c89d93d2b37775a040e95",
+      "text": "¿Y de postre? ¿Helado?",
+      "voice": "adult",
+      "audioUrl": "audio/dlg_c4_t3.mp3",
+      "bytes": 12373,
+      "characterCost": 11,
+      "requestId": "eIqu4zTMsaojfFZFgCEw",
+      "slowUrl": "audio/dlg_c4_t3_slow.mp3"
+    },
+    "dlg_c4_t1_ok": {
+      "hash": "d0b660083656bd84e8f9a6cddc4365ad87a6a57a02b2c1c6a1489999ca03042d",
+      "text": "La manzana, por favor.",
+      "voice": "child",
+      "audioUrl": "audio/dlg_c4_t1_ok.mp3",
+      "bytes": 11746,
+      "characterCost": 11,
+      "requestId": "aPlemOhDGoPMHE9Z2LF1",
+      "slowUrl": "audio/dlg_c4_t1_ok_slow.mp3"
+    },
+    "dlg_c4_t1_no1": {
+      "hash": "a32c49810b12777d43ca3c2386283bb2f860a04a569c4e9c9003806a59609418",
+      "text": "No, tengo mucho sueño.",
+      "voice": "child",
+      "audioUrl": "audio/dlg_c4_t1_no1.mp3",
+      "bytes": 11328,
+      "characterCost": 11,
+      "requestId": "MV457B7JdKWDdrftOcSA",
+      "slowUrl": "audio/dlg_c4_t1_no1_slow.mp3"
+    },
+    "dlg_c4_t1_no2": {
+      "hash": "500697ebed6f28d0ee721dfcbc592b498aa0424be217af6aebe9cb0d7b38c6af",
+      "text": "El león del zoológico.",
+      "voice": "child",
+      "audioUrl": "audio/dlg_c4_t1_no2.mp3",
+      "bytes": 12373,
+      "characterCost": 11,
+      "requestId": "VpuKRV9f57MGhW8jlChr",
+      "slowUrl": "audio/dlg_c4_t1_no2_slow.mp3"
+    },
+    "dlg_c4_t2_ok": {
+      "hash": "22f7adf3cf07c851c3035f2cad3dfb8f541d544b88cabf74a7393341880dedd9",
+      "text": "Un zumo de naranja, por favor.",
+      "voice": "child",
+      "audioUrl": "audio/dlg_c4_t2_ok.mp3",
+      "bytes": 16344,
+      "characterCost": 15,
+      "requestId": "LmQF0KvzrbFo4bVvhx06",
+      "slowUrl": "audio/dlg_c4_t2_ok_slow.mp3"
+    },
+    "dlg_c4_t2_no1": {
+      "hash": "70d74899d582cda52ecaee00293fda852a58b66f343e05a8b3a067c94b0dbdd1",
+      "text": "Un poco de queso, por favor.",
+      "voice": "child",
+      "audioUrl": "audio/dlg_c4_t2_no1.mp3",
+      "bytes": 12791,
+      "characterCost": 15,
+      "requestId": "e4hrWIckCsHTgh1jdNRl",
+      "slowUrl": "audio/dlg_c4_t2_no1_slow.mp3"
+    },
+    "dlg_c4_t2_no2": {
+      "hash": "ec11665b5935445bb8ad805252002b2509e0578becc762ad686fb2112484df5c",
+      "text": "Un poco de pan, por favor.",
+      "voice": "child",
+      "audioUrl": "audio/dlg_c4_t2_no2.mp3",
+      "bytes": 12373,
+      "characterCost": 13,
+      "requestId": "bUkOASbukdZ5AVSiU32q",
+      "slowUrl": "audio/dlg_c4_t2_no2_slow.mp3"
+    },
+    "dlg_c4_t3_ok": {
+      "hash": "84e03b1ee7236dd21ed870ccc33f9edd27f805b6902d015eebed9c58d5d54b8c",
+      "text": "¡Sí! Me gusta el helado. ¡Gracias!",
+      "voice": "child",
+      "audioUrl": "audio/dlg_c4_t3_ok.mp3",
+      "bytes": 16135,
+      "characterCost": 17,
+      "requestId": "DXKQJIOjGi2xVb4OdrII",
+      "slowUrl": "audio/dlg_c4_t3_ok_slow.mp3"
+    },
+    "dlg_c4_t3_no1": {
+      "hash": "1b224c9bca11c19d16c16694afd52764aac12c8953f43f4ca97cab0a6ded4017",
+      "text": "¡No, gracias! ¡Adiós, hasta luego!",
+      "voice": "child",
+      "audioUrl": "audio/dlg_c4_t3_no1.mp3",
+      "bytes": 16971,
+      "characterCost": 17,
+      "requestId": "A9CkqKRrNfAouO1PKNDr",
+      "slowUrl": "audio/dlg_c4_t3_no1_slow.mp3"
+    },
+    "dlg_c4_t3_no2": {
+      "hash": "b9ea78a84b09991200c48b185c3e05b39e4ef8e13901405f0f5d51865d588ff3",
+      "text": "¡Quiero una piña grande, mamá!",
+      "voice": "child",
+      "audioUrl": "audio/dlg_c4_t3_no2.mp3",
+      "bytes": 13209,
+      "characterCost": 15,
+      "requestId": "o1efjIGYMsyD0vmIDV7F",
+      "slowUrl": "audio/dlg_c4_t3_no2_slow.mp3"
+    },
+    "dlg_c4_t1_reply": {
+      "hash": "f00f2dab40141c281397843d5c83fb222cd3a5f9621f93d8183d1ee98768a6f1",
+      "text": "¡Qué rica! Aquí tienes una manzana roja.",
+      "voice": "adult",
+      "audioUrl": "audio/dlg_c4_t1_reply.mp3",
+      "bytes": 17598,
+      "characterCost": 20,
+      "requestId": "OlGhgjLUMae2wDOAWNWc",
+      "slowUrl": "audio/dlg_c4_t1_reply_slow.mp3"
+    },
+    "dlg_c4_t2_reply": {
+      "hash": "b101ae48dedd906fe7ec2edf7b4cf4a2bbe3ca9eaefbd16a5f47286ef8b34821",
+      "text": "¡Vale! Zumo fresquito para ti.",
+      "voice": "adult",
+      "audioUrl": "audio/dlg_c4_t2_reply.mp3",
+      "bytes": 13627,
+      "characterCost": 15,
+      "requestId": "DYkoOQXqVgVFZO0czGWX",
+      "slowUrl": "audio/dlg_c4_t2_reply_slow.mp3"
+    },
+    "dlg_c4_t3_reply": {
+      "hash": "0a19bbceb9f95659b688625acc65673580a9a341cb51bf72b47172934f9b6033",
+      "text": "¡Buen provecho!",
+      "voice": "adult",
+      "audioUrl": "audio/dlg_c4_t3_reply.mp3",
+      "bytes": 9030,
+      "characterCost": 8,
+      "requestId": "UhLIneCMEuY7SOCpww9E",
+      "slowUrl": "audio/dlg_c4_t3_reply_slow.mp3"
+    },
+    "c2_rojo": {
+      "hash": "10cc46918861791f25c7a737b9ed3af5e04def4ffe52fd77063deb9ddf08657a",
+      "text": "rojo",
+      "voice": "child",
+      "audioUrl": "audio/c2_rojo.mp3",
+      "bytes": 6940,
+      "characterCost": 2,
+      "requestId": "mRGucB6AAGjdH4RcqXff",
+      "slowUrl": "audio/c2_rojo_slow.mp3"
+    },
+    "c2_azul": {
+      "hash": "d8476e94b8a331c0d71a3a0ff3109e2f59863e86fb2dfb43438adbaeaea34010",
+      "text": "azul",
+      "voice": "child",
+      "audioUrl": "audio/c2_azul.mp3",
+      "bytes": 6104,
+      "characterCost": 2,
+      "requestId": "eMDSgcg1MH3l4Sw3KoFX",
+      "slowUrl": "audio/c2_azul_slow.mp3"
+    },
+    "c2_amarillo": {
+      "hash": "ff6aed8bf9745a8bb27b33e524f12bcbea88d6cfbd1c997c00a64f4cde49ce7c",
+      "text": "amarillo",
+      "voice": "child",
+      "audioUrl": "audio/c2_amarillo.mp3",
+      "bytes": 7985,
+      "characterCost": 4,
+      "requestId": "FHfidd2TuIfqRwGkhHZf",
+      "slowUrl": "audio/c2_amarillo_slow.mp3"
+    },
+    "c2_verde": {
+      "hash": "fa8c1999637de1a38bf68a7e7a4b6e6e7bb39f00616cefd3036965b00849d711",
+      "text": "verde",
+      "voice": "child",
+      "audioUrl": "audio/c2_verde.mp3",
+      "bytes": 8403,
+      "characterCost": 3,
+      "requestId": "XBIwGmoQJw3SXgi5kkK0",
+      "slowUrl": "audio/c2_verde_slow.mp3"
+    },
+    "c2_naranja": {
+      "hash": "ce60d638df7720cb06adb78e6e6317cde9f9c10af27aba82a9149fd7f93a0ba4",
+      "text": "naranja",
+      "voice": "child",
+      "audioUrl": "audio/c2_naranja.mp3",
+      "bytes": 8403,
+      "characterCost": 4,
+      "requestId": "pyv1LXwKUePVcpyX49YV",
+      "slowUrl": "audio/c2_naranja_slow.mp3"
+    },
+    "c2_morado": {
+      "hash": "8e21e9c99037ddb04035c4ef5a040476c94453d51acfbd3990e9fb71690f3254",
+      "text": "morado",
+      "voice": "child",
+      "audioUrl": "audio/c2_morado.mp3",
+      "bytes": 6940,
+      "characterCost": 3,
+      "requestId": "AsVmtdYN38LtmXbWERmq",
+      "slowUrl": "audio/c2_morado_slow.mp3"
+    },
+    "c2_rosa": {
+      "hash": "b6f6c7d2a62bb2d6210f10ed7231d298671280ebf152330d441b9879d5779c69",
+      "text": "rosa",
+      "voice": "child",
+      "audioUrl": "audio/c2_rosa.mp3",
+      "bytes": 6940,
+      "characterCost": 2,
+      "requestId": "ZlhOh90qxBDyZf7xhxTS",
+      "slowUrl": "audio/c2_rosa_slow.mp3"
+    },
+    "c2_marron": {
+      "hash": "2b915d80e0e596374277ebed2e6d26d5166edc1419a75b3486dad96aa35c5194",
+      "text": "marrón",
+      "voice": "child",
+      "audioUrl": "audio/c2_marron.mp3",
+      "bytes": 7985,
+      "characterCost": 3,
+      "requestId": "nGSzutXtyDrhMLoWAcSJ",
+      "slowUrl": "audio/c2_marron_slow.mp3"
+    },
+    "c2_blanco": {
+      "hash": "169b41862ec7c7345900ec27e625c8e2b8b645db43b9f9aae562d2125ffd65b7",
+      "text": "blanco",
+      "voice": "child",
+      "audioUrl": "audio/c2_blanco.mp3",
+      "bytes": 6940,
+      "characterCost": 3,
+      "requestId": "I49bHMeUIXVruPgTiDKW",
+      "slowUrl": "audio/c2_blanco_slow.mp3"
+    },
+    "c2_negro": {
+      "hash": "50200c8c669b1261e1e60bad86b7a8f514d16bfe0cb3799efbcf3b1141a81627",
+      "text": "negro",
+      "voice": "child",
+      "audioUrl": "audio/c2_negro.mp3",
+      "bytes": 6940,
+      "characterCost": 3,
+      "requestId": "9ypT9xq0pbx4QHl1eRtp",
+      "slowUrl": "audio/c2_negro_slow.mp3"
+    },
+    "phr_c2_gato_marron": {
+      "hash": "14d08d42adc45ff7cc6ec73dfd38068199978e4ee7925db1b7b8e0686a9e793d",
+      "text": "El gato es marrón y blanco.",
+      "voice": "child",
+      "audioUrl": "audio/phr_c2_gato_marron.mp3",
+      "bytes": 13627,
+      "characterCost": 14,
+      "requestId": "9CCP6x0ZW6xm9c74COem",
+      "slowUrl": "audio/phr_c2_gato_marron_slow.mp3"
+    },
+    "c3_el_perro": {
+      "hash": "726f31dfe599088a455d53994a23a0f2c841f959350b6676d6bd08488df2fac2",
+      "text": "el perro",
+      "voice": "child",
+      "audioUrl": "audio/c3_el_perro.mp3",
+      "bytes": 7149,
+      "characterCost": 4,
+      "requestId": "PLAgFLr6nXWaeM4DF3Mj",
+      "slowUrl": "audio/c3_el_perro_slow.mp3"
+    },
+    "c3_el_gato": {
+      "hash": "8015866f8a086358bdda8eec4bf618a973029f1def165fae835050d2d5e18ae6",
+      "text": "el gato",
+      "voice": "child",
+      "audioUrl": "audio/c3_el_gato.mp3",
+      "bytes": 7149,
+      "characterCost": 4,
+      "requestId": "XEyDIKQLbW1TBfQCbuve",
+      "slowUrl": "audio/c3_el_gato_slow.mp3"
+    },
+    "c3_el_leon": {
+      "hash": "954d63ffce2a575ce197710bbbe4817411f851a2970cb338cfeabe826df80344",
+      "text": "el león",
+      "voice": "child",
+      "audioUrl": "audio/c3_el_leon.mp3",
+      "bytes": 8403,
+      "characterCost": 4,
+      "requestId": "EKxzvmFxpzhgAVpJR7Jv",
+      "slowUrl": "audio/c3_el_leon_slow.mp3"
+    },
+    "c3_el_oso": {
+      "hash": "8b309e3ca1df53cd9c3c7cc89a37b79ec0821390f3c950122a757278ec088f28",
+      "text": "el oso",
+      "voice": "child",
+      "audioUrl": "audio/c3_el_oso.mp3",
+      "bytes": 6940,
+      "characterCost": 3,
+      "requestId": "wQZkO7wOF9QhtV8C3WJA",
+      "slowUrl": "audio/c3_el_oso_slow.mp3"
+    },
+    "c3_el_pajaro": {
+      "hash": "d251ee3106c9bbda9965133ac287a292ab1d58f71ebad3526207d2d64571c257",
+      "text": "el pájaro",
+      "voice": "child",
+      "audioUrl": "audio/c3_el_pajaro.mp3",
+      "bytes": 8403,
+      "characterCost": 5,
+      "requestId": "kE3qGTu98KWZGwqs8rwU",
+      "slowUrl": "audio/c3_el_pajaro_slow.mp3"
+    },
+    "c3_el_pez": {
+      "hash": "d97f6afa0449a44ce1024b8bec854f916c837678101478df4ba6d8e8dfa33cae",
+      "text": "el pez",
+      "voice": "child",
+      "audioUrl": "audio/c3_el_pez.mp3",
+      "bytes": 7149,
+      "characterCost": 3,
+      "requestId": "FkeQIVlHLMjkzfYvkDIp",
+      "slowUrl": "audio/c3_el_pez_slow.mp3"
+    },
+    "c3_la_rana": {
+      "hash": "1c692e23e96a38afdcc32786acef44b955cc01c0116d23bdcac1b1fa84b71963",
+      "text": "la rana",
+      "voice": "child",
+      "audioUrl": "audio/c3_la_rana.mp3",
+      "bytes": 7149,
+      "characterCost": 4,
+      "requestId": "G6NkO5n1wBwOp3a4oHdB",
+      "slowUrl": "audio/c3_la_rana_slow.mp3"
+    },
+    "c3_el_mono": {
+      "hash": "54862d5880ddec47df6429b82542798fd1f1bc06f259846bd423eeb74cb07ab9",
+      "text": "el mono",
+      "voice": "child",
+      "audioUrl": "audio/c3_el_mono.mp3",
+      "bytes": 7149,
+      "characterCost": 4,
+      "requestId": "e8ZY2A2TTWyV6VR8d7Ob",
+      "slowUrl": "audio/c3_el_mono_slow.mp3"
+    },
+    "c3_el_delfin": {
+      "hash": "76d99fdcc00dd449efe32a91a90b7134ee164378db809948d44896b2d95757a0",
+      "text": "el delfín",
+      "voice": "child",
+      "audioUrl": "audio/c3_el_delfin.mp3",
+      "bytes": 9030,
+      "characterCost": 5,
+      "requestId": "8vH5nFSjY5dgQ5sOt10H",
+      "slowUrl": "audio/c3_el_delfin_slow.mp3"
+    },
+    "c3_el_pinguino": {
+      "hash": "e95b21365b153396ad62a0561372c5b1e6c51a36f43da04350a5718ab55b93ff",
+      "text": "el pingüino",
+      "voice": "child",
+      "audioUrl": "audio/c3_el_pinguino.mp3",
+      "bytes": 9030,
+      "characterCost": 6,
+      "requestId": "2AV0gG47MmpCnlmBsYwI",
+      "slowUrl": "audio/c3_el_pinguino_slow.mp3"
+    },
+    "phr_c3_rana_verde": {
+      "hash": "dc56abc2808dc564d49fec2e26da3b430e03fbe9235363f54f5dffd35e83fcd4",
+      "text": "La rana es verde.",
+      "voice": "child",
+      "audioUrl": "audio/phr_c3_rana_verde.mp3",
+      "bytes": 10284,
+      "characterCost": 9,
+      "requestId": "bTJh8LTGXKnSrnMdzgLR",
+      "slowUrl": "audio/phr_c3_rana_verde_slow.mp3"
+    },
+    "phr_c3_pinguino_azul": {
+      "hash": "9148bd42d303177f2ceeec8fb6f29f7963eb1d5c7d2f1a37c87b9d9ca3f9ea56",
+      "text": "Veo al delfín y al pingüino.",
+      "voice": "child",
+      "audioUrl": "audio/phr_c3_pinguino_azul.mp3",
+      "bytes": 13627,
+      "characterCost": 15,
+      "requestId": "fBgbwsesGAqOEz17hAMx",
+      "slowUrl": "audio/phr_c3_pinguino_azul_slow.mp3"
+    },
+    "dlg_c3_t1": {
+      "hash": "beb6fa0802b964a44b0f80d10149393cc5194c8433fe206212423f4f9d31f453",
+      "text": "¡Mira! ¿Qué animal es amarillo y ruge?",
+      "voice": "adult",
+      "audioUrl": "audio/dlg_c3_t1.mp3",
+      "bytes": 18016,
+      "characterCost": 19,
+      "requestId": "9Ly2zKqoiTE1oQvSspjy",
+      "slowUrl": "audio/dlg_c3_t1_slow.mp3"
+    },
+    "dlg_c3_t2": {
+      "hash": "1932bf48912e17702d3f2d6ae2fd47bdf046826c397355fe0f01d11f73e63d93",
+      "text": "¿Quién es verde y salta junto al agua?",
+      "voice": "adult",
+      "audioUrl": "audio/dlg_c3_t2.mp3",
+      "bytes": 18016,
+      "characterCost": 19,
+      "requestId": "VDKq7xUHNsWC0jFKN6JM",
+      "slowUrl": "audio/dlg_c3_t2_slow.mp3"
+    },
+    "dlg_c3_t3": {
+      "hash": "a9cb2f231e72a5abef2dd52a4c174beaf7722bc174e2cb38254eaa2c3e09ea80",
+      "text": "¿Cuál es blanco y negro y camina sobre el hielo?",
+      "voice": "adult",
+      "audioUrl": "audio/dlg_c3_t3.mp3",
+      "bytes": 21777,
+      "characterCost": 24,
+      "requestId": "dx2R4KHoaqsq1eNTSqbj",
+      "slowUrl": "audio/dlg_c3_t3_slow.mp3"
+    },
+    "dlg_c3_t4": {
+      "hash": "04e4c851a6e2b694b09006e179e22c73303340aeca229a8766da9290fce22fcb",
+      "text": "¿Qué animal dice guau guau?",
+      "voice": "adult",
+      "audioUrl": "audio/dlg_c3_t4.mp3",
+      "bytes": 12791,
+      "characterCost": 14,
+      "requestId": "KfAcDDGuqVUqv0oKoTrL",
+      "slowUrl": "audio/dlg_c3_t4_slow.mp3"
+    },
+    "dlg_c3_t1_ok": {
+      "hash": "0a0e7f38be880ac8cf04cd0b02da7f514a992cb027a0630b33288a624459c2c9",
+      "text": "El león.",
+      "voice": "child",
+      "audioUrl": "audio/dlg_c3_t1_ok.mp3",
+      "bytes": 7149,
+      "characterCost": 4,
+      "requestId": "lYoPdaZjJsyc0EOmaGM6",
+      "slowUrl": "audio/dlg_c3_t1_ok_slow.mp3"
+    },
+    "dlg_c3_t1_no1": {
+      "hash": "4a7d61c93cffa18eaaa522054fdcb4799ead7387b05c4cc0c46d179c8d00683e",
+      "text": "El pez.",
+      "voice": "child",
+      "audioUrl": "audio/dlg_c3_t1_no1.mp3",
+      "bytes": 6940,
+      "characterCost": 4,
+      "requestId": "ZYYAsjcuOxxTDQihCG7j",
+      "slowUrl": "audio/dlg_c3_t1_no1_slow.mp3"
+    },
+    "dlg_c3_t1_no2": {
+      "hash": "6ad47a3f5d06f70b5a55b95fc4ae83d7fea644e71ad35211a2533028e9f3b2c0",
+      "text": "La rana.",
+      "voice": "child",
+      "audioUrl": "audio/dlg_c3_t1_no2.mp3",
+      "bytes": 6940,
+      "characterCost": 4,
+      "requestId": "DpiKGzFWebTCbjIEo6Il",
+      "slowUrl": "audio/dlg_c3_t1_no2_slow.mp3"
+    },
+    "dlg_c3_t2_ok": {
+      "hash": "6ad47a3f5d06f70b5a55b95fc4ae83d7fea644e71ad35211a2533028e9f3b2c0",
+      "text": "La rana.",
+      "voice": "child",
+      "audioUrl": "audio/dlg_c3_t2_ok.mp3",
+      "bytes": 6940,
+      "characterCost": 0,
+      "requestId": "DpiKGzFWebTCbjIEo6Il",
+      "slowUrl": "audio/dlg_c3_t2_ok_slow.mp3"
+    },
+    "dlg_c3_t2_no1": {
+      "hash": "b80b2b25964ac5cbb1e1b6bf91ed70877f51afce7b7dc3cdf17ede11626cdcb3",
+      "text": "El oso.",
+      "voice": "child",
+      "audioUrl": "audio/dlg_c3_t2_no1.mp3",
+      "bytes": 6940,
+      "characterCost": 4,
+      "requestId": "oA9ZqduIJBzVUBap8TaI",
+      "slowUrl": "audio/dlg_c3_t2_no1_slow.mp3"
+    },
+    "dlg_c3_t2_no2": {
+      "hash": "13349d6e7be7d30940ea32566b280a03dbc75cbda93592b19b5dffc9890ad91d",
+      "text": "El gato.",
+      "voice": "child",
+      "audioUrl": "audio/dlg_c3_t2_no2.mp3",
+      "bytes": 6940,
+      "characterCost": 4,
+      "requestId": "fnKgOgWwE0WUVwx3SWWO",
+      "slowUrl": "audio/dlg_c3_t2_no2_slow.mp3"
+    },
+    "dlg_c3_t3_ok": {
+      "hash": "c8164039c51ea53ca89772dc201d9cc3218e869ec17bad91dc37f7f0d6322429",
+      "text": "El pingüino.",
+      "voice": "child",
+      "audioUrl": "audio/dlg_c3_t3_ok.mp3",
+      "bytes": 8821,
+      "characterCost": 6,
+      "requestId": "uMCrznEsI1etzJaa58GX",
+      "slowUrl": "audio/dlg_c3_t3_ok_slow.mp3"
+    },
+    "dlg_c3_t3_no1": {
+      "hash": "2c6125d144645c946398312dda3d7c83e93c3133eb6fe6cdb7198ae98e348ee4",
+      "text": "El delfín.",
+      "voice": "child",
+      "audioUrl": "audio/dlg_c3_t3_no1.mp3",
+      "bytes": 7985,
+      "characterCost": 5,
+      "requestId": "r3rVIUcRBIYRKsNXR23b",
+      "slowUrl": "audio/dlg_c3_t3_no1_slow.mp3"
+    },
+    "dlg_c3_t3_no2": {
+      "hash": "4fa6ef91785ee49f77468de685855b561b2b4aaee82cb17b14948e3ee5241ff8",
+      "text": "El perro.",
+      "voice": "child",
+      "audioUrl": "audio/dlg_c3_t3_no2.mp3",
+      "bytes": 7149,
+      "characterCost": 5,
+      "requestId": "bRdzBBikkIUPM00JqLP3",
+      "slowUrl": "audio/dlg_c3_t3_no2_slow.mp3"
+    },
+    "dlg_c3_t4_ok": {
+      "hash": "4fa6ef91785ee49f77468de685855b561b2b4aaee82cb17b14948e3ee5241ff8",
+      "text": "El perro.",
+      "voice": "child",
+      "audioUrl": "audio/dlg_c3_t4_ok.mp3",
+      "bytes": 7149,
+      "characterCost": 0,
+      "requestId": "bRdzBBikkIUPM00JqLP3",
+      "slowUrl": "audio/dlg_c3_t4_ok_slow.mp3"
+    },
+    "dlg_c3_t4_no1": {
+      "hash": "5421b70b830a328195a7ff03870995bd07598753d7ecae28f146654c5d671bad",
+      "text": "El pájaro.",
+      "voice": "child",
+      "audioUrl": "audio/dlg_c3_t4_no1.mp3",
+      "bytes": 7567,
+      "characterCost": 5,
+      "requestId": "FqUkjVu7J0ZGw3m5ZPja",
+      "slowUrl": "audio/dlg_c3_t4_no1_slow.mp3"
+    },
+    "dlg_c3_t4_no2": {
+      "hash": "2c6125d144645c946398312dda3d7c83e93c3133eb6fe6cdb7198ae98e348ee4",
+      "text": "El delfín.",
+      "voice": "child",
+      "audioUrl": "audio/dlg_c3_t4_no2.mp3",
+      "bytes": 7985,
+      "characterCost": 0,
+      "requestId": "r3rVIUcRBIYRKsNXR23b",
+      "slowUrl": "audio/dlg_c3_t4_no2_slow.mp3"
+    },
+    "dlg_c3_t1_reply": {
+      "hash": "65915f18f0e310b2392c5755fd3c726ec47d44f5b1aefec499d9f838c80b9385",
+      "text": "¡Sí! ¡El león es grande!",
+      "voice": "adult",
+      "audioUrl": "audio/dlg_c3_t1_reply.mp3",
+      "bytes": 13836,
+      "characterCost": 12,
+      "requestId": "5yRVWI2DJW9amdzjJEpG",
+      "slowUrl": "audio/dlg_c3_t1_reply_slow.mp3"
+    },
+    "dlg_c3_t2_reply": {
+      "hash": "75be5f2cce49cdd37d75bd6ebe1c841c0c416bbc925f7368df1ce352157f8a9d",
+      "text": "¡Genial! La rana verde.",
+      "voice": "adult",
+      "audioUrl": "audio/dlg_c3_t2_reply.mp3",
+      "bytes": 12373,
+      "characterCost": 12,
+      "requestId": "gkBDe8EtMtx1H1yeFZ68",
+      "slowUrl": "audio/dlg_c3_t2_reply_slow.mp3"
+    },
+    "dlg_c3_t3_reply": {
+      "hash": "6c00e297eb0f0fb330169f6bb1d18868d2210f6e11460cd93e26cd9c01543b87",
+      "text": "¡Sí! El pingüino nada muy rápido.",
+      "voice": "adult",
+      "audioUrl": "audio/dlg_c3_t3_reply.mp3",
+      "bytes": 19061,
+      "characterCost": 17,
+      "requestId": "bySqrMscGBlMUc31yHQt",
+      "slowUrl": "audio/dlg_c3_t3_reply_slow.mp3"
+    },
+    "dlg_c3_t4_reply": {
+      "hash": "27e9895c9ee6ef2a82c364931c380b0cd1166e5d267ebd277a802f5ba2d94da9",
+      "text": "¡Muy bien! El perro feliz.",
+      "voice": "adult",
+      "audioUrl": "audio/dlg_c3_t4_reply.mp3",
+      "bytes": 11746,
+      "characterCost": 13,
+      "requestId": "ZCKM7ZxTPqTXiGgNyA4G",
+      "slowUrl": "audio/dlg_c3_t4_reply_slow.mp3"
+    },
+    "a2_hola_como_estas": {
+      "hash": "2f4c170f3bbbf2f64d68926d5a46a629b62cb671d66850b30eb6b1557268e76c",
+      "text": "¡Hola! ¿Cómo estás?",
+      "voice": "adult",
+      "audioUrl": "audio/a2_hola_como_estas.mp3",
+      "bytes": 10910,
+      "characterCost": 10,
+      "requestId": "zMukcG5Ir7ub0Dj7Mpxw",
+      "slowUrl": "audio/a2_hola_como_estas_slow.mp3"
+    },
+    "a2_muy_bien_gracias": {
+      "hash": "a6e140a64d4e8583e8b065285073dc160f4bd5e1a5e19875c126f8168e120719",
+      "text": "Muy bien, gracias",
+      "voice": "adult",
+      "audioUrl": "audio/a2_muy_bien_gracias.mp3",
+      "bytes": 11328,
+      "characterCost": 9,
+      "requestId": "uAQZxAtu7CUn5KTXgnto",
+      "slowUrl": "audio/a2_muy_bien_gracias_slow.mp3"
+    },
+    "a2_mucho_gusto": {
+      "hash": "ac3e6b0cee5b62383507b71468cc18249a72c49a18f2957857043def03703ec3",
+      "text": "Mucho gusto",
+      "voice": "adult",
+      "audioUrl": "audio/a2_mucho_gusto.mp3",
+      "bytes": 9866,
+      "characterCost": 6,
+      "requestId": "o9EDX0P13OCoefJFSPcP",
+      "slowUrl": "audio/a2_mucho_gusto_slow.mp3"
+    },
+    "a2_me_llamo": {
+      "hash": "a5ed8bfa836529ca4a7e9a86f4818437a542e66320102eaa7b5689710f1f93e6",
+      "text": "Me llamo",
+      "voice": "adult",
+      "audioUrl": "audio/a2_me_llamo.mp3",
+      "bytes": 8403,
+      "characterCost": 4,
+      "requestId": "pIltoeMrOx8P9nQiybGy",
+      "slowUrl": "audio/a2_me_llamo_slow.mp3"
+    },
+    "a2_de_donde_eres": {
+      "hash": "db1a7f2a34d0b6c717361ed6cbf2ce46c3a45ec317f91f44a564e5f4a2904595",
+      "text": "¿De dónde eres?",
+      "voice": "adult",
+      "audioUrl": "audio/a2_de_donde_eres.mp3",
+      "bytes": 9030,
+      "characterCost": 8,
+      "requestId": "vofKer2YLF2ViG4t2uXC",
+      "slowUrl": "audio/a2_de_donde_eres_slow.mp3"
+    },
+    "a2_hasta_manana": {
+      "hash": "cf76f436112ff0d6d9e52e9965661b24c884b6d7ff3b05f342ad6aecda59e8c3",
+      "text": "Hasta mañana",
+      "voice": "adult",
+      "audioUrl": "audio/a2_hasta_manana.mp3",
+      "bytes": 9448,
+      "characterCost": 6,
+      "requestId": "zZhLe9wSD3SWBufU8kgW",
+      "slowUrl": "audio/a2_hasta_manana_slow.mp3"
+    },
+    "a2_hasta_luego": {
+      "hash": "3252a907d451b1ebf8c21509dab7eeb4997946d5015d0b9d310556f8f03c0659",
+      "text": "Hasta luego",
+      "voice": "adult",
+      "audioUrl": "audio/a2_hasta_luego.mp3",
+      "bytes": 9030,
+      "characterCost": 6,
+      "requestId": "aeg0YnOS7elCcomEEyFI",
+      "slowUrl": "audio/a2_hasta_luego_slow.mp3"
+    },
+    "a2_disculpa": {
+      "hash": "69ad10e5aff5319d4b784c8a7323dc4d989e2801b52cae47930f431fe8bd88d6",
+      "text": "Disculpa",
+      "voice": "adult",
+      "audioUrl": "audio/a2_disculpa.mp3",
+      "bytes": 8403,
+      "characterCost": 4,
+      "requestId": "UYw5sUoDV519OAJ7DtF5",
+      "slowUrl": "audio/a2_disculpa_slow.mp3"
+    },
+    "a2_perdon": {
+      "hash": "a32a316160db5f57d4d8a37a9724053375eff20e33e851a801247ee7a91c027b",
+      "text": "Perdón",
+      "voice": "adult",
+      "audioUrl": "audio/a2_perdon.mp3",
+      "bytes": 7567,
+      "characterCost": 3,
+      "requestId": "pJKpoM2EZoMELNvZnNdf",
+      "slowUrl": "audio/a2_perdon_slow.mp3"
+    },
+    "a2_que_buen_dia": {
+      "hash": "c68c44d6db3a793d61b0b7a9554150e09d59ff602660afd7fb85aa2c2319ccd7",
+      "text": "¡Qué buen día!",
+      "voice": "adult",
+      "audioUrl": "audio/a2_que_buen_dia.mp3",
+      "bytes": 9030,
+      "characterCost": 8,
+      "requestId": "A9FsNTa6DXCCAFhDFrSB",
+      "slowUrl": "audio/a2_que_buen_dia_slow.mp3"
+    },
+    "phr_a2_hola_bien": {
+      "hash": "d64bbdb20fa6088277a1608214828d10974817531fa2d41562bf3f4fe3ca7797",
+      "text": "¡Hola! ¿Cómo estás? Muy bien, gracias.",
+      "voice": "adult",
+      "audioUrl": "audio/phr_a2_hola_bien.mp3",
+      "bytes": 17180,
+      "characterCost": 19,
+      "requestId": "x5gIyZSpY38yZ3YkArzC",
+      "slowUrl": "audio/phr_a2_hola_bien_slow.mp3"
+    },
+    "phr_a2_mucho_gusto": {
+      "hash": "966e2837ece32a710f8f98aa5b6cf5909d26c0d95c2e5a3fc661303639a0830f",
+      "text": "Mucho gusto. ¡Qué buen día!",
+      "voice": "adult",
+      "audioUrl": "audio/phr_a2_mucho_gusto.mp3",
+      "bytes": 13209,
+      "characterCost": 14,
+      "requestId": "VZVlZNUw5R87WUUbLL2K",
+      "slowUrl": "audio/phr_a2_mucho_gusto_slow.mp3"
+    },
+    "dlg_a2_t1": {
+      "hash": "2f4c170f3bbbf2f64d68926d5a46a629b62cb671d66850b30eb6b1557268e76c",
+      "text": "¡Hola! ¿Cómo estás?",
+      "voice": "adult",
+      "audioUrl": "audio/dlg_a2_t1.mp3",
+      "bytes": 10910,
+      "characterCost": 0,
+      "requestId": "zMukcG5Ir7ub0Dj7Mpxw",
+      "slowUrl": "audio/dlg_a2_t1_slow.mp3"
+    },
+    "dlg_a2_t2": {
+      "hash": "2159cf68b7687b3d1327d6d94f57edd96f66b9db814be8ea86285a0904dcf9af",
+      "text": "Me llamo Lucía. ¿Cómo te llamas?",
+      "voice": "adult",
+      "audioUrl": "audio/dlg_a2_t2.mp3",
+      "bytes": 20733,
+      "characterCost": 16,
+      "requestId": "E5AMRbRKY4Bgcd2GLXAQ",
+      "slowUrl": "audio/dlg_a2_t2_slow.mp3"
+    },
+    "dlg_a2_t3": {
+      "hash": "db1a7f2a34d0b6c717361ed6cbf2ce46c3a45ec317f91f44a564e5f4a2904595",
+      "text": "¿De dónde eres?",
+      "voice": "adult",
+      "audioUrl": "audio/dlg_a2_t3.mp3",
+      "bytes": 9030,
+      "characterCost": 0,
+      "requestId": "vofKer2YLF2ViG4t2uXC",
+      "slowUrl": "audio/dlg_a2_t3_slow.mp3"
+    },
+    "dlg_a2_t4": {
+      "hash": "3959ef66bb83cb0f8de3be7b5e7ff4b2c01ebe13bd3c2499d5fb74e4722c9f8a",
+      "text": "Bueno, me voy. ¡Nos vemos!",
+      "voice": "adult",
+      "audioUrl": "audio/dlg_a2_t4.mp3",
+      "bytes": 11746,
+      "characterCost": 13,
+      "requestId": "o36GhOEEjR7xRj10YRaH",
+      "slowUrl": "audio/dlg_a2_t4_slow.mp3"
+    },
+    "dlg_a2_t1_ok": {
+      "hash": "df96c2afa699b7737e4e9f82b9718484e75f0ee2a98c6fe56044e30fd4fb86fd",
+      "text": "Muy bien, gracias. ¿Y tú?",
+      "voice": "adult",
+      "audioUrl": "audio/dlg_a2_t1_ok.mp3",
+      "bytes": 11328,
+      "characterCost": 13,
+      "requestId": "GpigW7pYWhh8qSGglENh",
+      "slowUrl": "audio/dlg_a2_t1_ok_slow.mp3"
+    },
+    "dlg_a2_t1_no1": {
+      "hash": "9743ef3610aaf0fa6a29535750bf4447c7d3f1df5fabc03f25a4ab077a9b031c",
+      "text": "La cuenta, por favor.",
+      "voice": "adult",
+      "audioUrl": "audio/dlg_a2_t1_no1.mp3",
+      "bytes": 10910,
+      "characterCost": 11,
+      "requestId": "P9fxgcFBoCI9WxGImbjw",
+      "slowUrl": "audio/dlg_a2_t1_no1_slow.mp3"
+    },
+    "dlg_a2_t1_no2": {
+      "hash": "9c78c0d386b243b1303d396f89adc7649cff77e86b14aa7f661d79659473d901",
+      "text": "Con hielo y sin azúcar.",
+      "voice": "adult",
+      "audioUrl": "audio/dlg_a2_t1_no2.mp3",
+      "bytes": 12373,
+      "characterCost": 12,
+      "requestId": "TwGZayXZbgHJ4HFo1ruh",
+      "slowUrl": "audio/dlg_a2_t1_no2_slow.mp3"
+    },
+    "dlg_a2_t2_ok": {
+      "hash": "484494cfdd55737c64e7da27bfedfe3c3322a12a4b25fe599e2ee71b5f45a8f7",
+      "text": "Me llamo Alex. Mucho gusto.",
+      "voice": "adult",
+      "audioUrl": "audio/dlg_a2_t2_ok.mp3",
+      "bytes": 13836,
+      "characterCost": 14,
+      "requestId": "Qej6cd6VAAl7ewmdNyAo",
+      "slowUrl": "audio/dlg_a2_t2_ok_slow.mp3"
+    },
+    "dlg_a2_t2_no1": {
+      "hash": "67768e7be08482b0a01e76f99fad2b27758116e8e2cfa943d39b871226db71e3",
+      "text": "Perdona, sigue todo recto.",
+      "voice": "adult",
+      "audioUrl": "audio/dlg_a2_t2_no1.mp3",
+      "bytes": 12373,
+      "characterCost": 13,
+      "requestId": "izgmPAuwixFn3lPBRHnA",
+      "slowUrl": "audio/dlg_a2_t2_no1_slow.mp3"
+    },
+    "dlg_a2_t2_no2": {
+      "hash": "264a3618616c0fe7318977c319e7daa92db0dcac60eed5035a83bad1fb9e94b4",
+      "text": "¡Hasta luego! Buen viaje.",
+      "voice": "adult",
+      "audioUrl": "audio/dlg_a2_t2_no2.mp3",
+      "bytes": 12164,
+      "characterCost": 13,
+      "requestId": "7GSsstZFo8WPh9MLDWdq",
+      "slowUrl": "audio/dlg_a2_t2_no2_slow.mp3"
+    },
+    "dlg_a2_t3_ok": {
+      "hash": "c293671db9367c7daac7d89e48727fb44e67af5781c3422eb737e1c42603ba5b",
+      "text": "Soy de fuera y estoy aprendiendo.",
+      "voice": "adult",
+      "audioUrl": "audio/dlg_a2_t3_ok.mp3",
+      "bytes": 17598,
+      "characterCost": 17,
+      "requestId": "VwDws8Ej4n1NYKMO5rWt",
+      "slowUrl": "audio/dlg_a2_t3_ok_slow.mp3"
+    },
+    "dlg_a2_t3_no1": {
+      "hash": "0155ba7a5c59e1e138b78347cc11e87717cbcce2fbb6864a69e710f40e68c7c1",
+      "text": "Prefiero pagar todo en efectivo.",
+      "voice": "adult",
+      "audioUrl": "audio/dlg_a2_t3_no1.mp3",
+      "bytes": 16135,
+      "characterCost": 16,
+      "requestId": "02hnLYiPLIGAmK765j4m",
+      "slowUrl": "audio/dlg_a2_t3_no1_slow.mp3"
+    },
+    "dlg_a2_t3_no2": {
+      "hash": "df13f15e7d8c6ec56cff0770757a510ae13a77e6624e990d00575e0126ff18f7",
+      "text": "Quiero un café solo sin azúcar.",
+      "voice": "adult",
+      "audioUrl": "audio/dlg_a2_t3_no2.mp3",
+      "bytes": 15717,
+      "characterCost": 16,
+      "requestId": "sJ5wi9x22N0okXgezyCO",
+      "slowUrl": "audio/dlg_a2_t3_no2_slow.mp3"
+    },
+    "dlg_a2_t4_ok": {
+      "hash": "1537023f016bb478f0c5fc54c60e65f88c1ae8bda3408b6c7d7c8d9f6779d93a",
+      "text": "¡Hasta luego! ¡Que tengas buen día!",
+      "voice": "adult",
+      "audioUrl": "audio/dlg_a2_t4_ok.mp3",
+      "bytes": 14672,
+      "characterCost": 18,
+      "requestId": "hBta1QZAiGVJ7w2pT1BH",
+      "slowUrl": "audio/dlg_a2_t4_ok_slow.mp3"
+    },
+    "dlg_a2_t4_no1": {
+      "hash": "7cefefd85858d27ce115c62a48117ce540aeb2a258585d4e6e4cc148be5a56c1",
+      "text": "Perdona, ¿cuánto cuesta este café?",
+      "voice": "adult",
+      "audioUrl": "audio/dlg_a2_t4_no1.mp3",
+      "bytes": 16553,
+      "characterCost": 17,
+      "requestId": "3y4c1CW53kXWZ4Wqyg0B",
+      "slowUrl": "audio/dlg_a2_t4_no1_slow.mp3"
+    },
+    "dlg_a2_t4_no2": {
+      "hash": "4a050859af69a4add74ba15bc997d7681d073737c52ad580d87d88e27a4ecbf6",
+      "text": "Disculpa, ¿dónde está el baño?",
+      "voice": "adult",
+      "audioUrl": "audio/dlg_a2_t4_no2.mp3",
+      "bytes": 13836,
+      "characterCost": 0,
+      "requestId": "XH4Dvi16HTAdxvhvtl0v",
+      "slowUrl": "audio/dlg_a2_t4_no2_slow.mp3"
+    },
+    "dlg_a2_t1_reply": {
+      "hash": "35597b7c6f8294af39d44dfdd0332d3b798cc7e0ae1e887313a1272b593f08d0",
+      "text": "Muy bien también. Me llamo Lucía.",
+      "voice": "adult",
+      "audioUrl": "audio/dlg_a2_t1_reply.mp3",
+      "bytes": 19688,
+      "characterCost": 17,
+      "requestId": "E5AMRbRKY4Bgcd2GLXAQ",
+      "slowUrl": "audio/dlg_a2_t1_reply_slow.mp3"
+    },
+    "dlg_a2_t2_reply": {
+      "hash": "11f3104c7bcf0d61cd72bc804bbcc76b07aaeaacb9adf24b5cb23365eb77d0f3",
+      "text": "¡Encantada, Alex! ¿De dónde eres?",
+      "voice": "adult",
+      "audioUrl": "audio/dlg_a2_t2_reply.mp3",
+      "bytes": 16553,
+      "characterCost": 17,
+      "requestId": "gj8tOic0bFIKCsa76bnY",
+      "slowUrl": "audio/dlg_a2_t2_reply_slow.mp3"
+    },
+    "dlg_a2_t3_reply": {
+      "hash": "439b932cbfe91bd5d0209cc6661e3266aab6d6fb73164ead7c13065a038dd446",
+      "text": "¡Qué bien! Hablas muy bien.",
+      "voice": "adult",
+      "audioUrl": "audio/dlg_a2_t3_reply.mp3",
+      "bytes": 12373,
+      "characterCost": 14,
+      "requestId": "Eurtt5eeT2BO94BMZV2e",
+      "slowUrl": "audio/dlg_a2_t3_reply_slow.mp3"
+    },
+    "dlg_a2_t4_reply": {
+      "hash": "8eddd80cf88ea84b46058f5b46ef53bce3cecc94bd48fb243bb920633e6a4b57",
+      "text": "¡Vale, hasta mañana!",
+      "voice": "adult",
+      "audioUrl": "audio/dlg_a2_t4_reply.mp3",
+      "bytes": 11328,
+      "characterCost": 10,
+      "requestId": "ysuwJiTpKdwefq7PBlSD",
+      "slowUrl": "audio/dlg_a2_t4_reply_slow.mp3"
+    },
+    "a3_no_entiendo": {
+      "hash": "2910f6a7482217a86d416a821b5ca0551b8f051758df8cb15effed971ddcaf99",
+      "text": "No entiendo",
+      "voice": "adult",
+      "audioUrl": "audio/a3_no_entiendo.mp3",
+      "bytes": 8403,
+      "characterCost": 6,
+      "requestId": "EaIyUEo6OutkLCkppJfA",
+      "slowUrl": "audio/a3_no_entiendo_slow.mp3"
+    },
+    "a3_mas_despacio": {
+      "hash": "d21e6dc3bfd953b0d97dc7723975cd2925a394cebae84d1583c8f4775c3ea452",
+      "text": "Más despacio, por favor",
+      "voice": "adult",
+      "audioUrl": "audio/a3_mas_despacio.mp3",
+      "bytes": 13209,
+      "characterCost": 12,
+      "requestId": "K67d5OYJ5we4xcI5eTV1",
+      "slowUrl": "audio/a3_mas_despacio_slow.mp3"
+    },
+    "a3_puede_repetir": {
+      "hash": "f2d29aed5bf756913e5d2997303c1d7b0ca58ecc39a43bd5d29f4b41f2a9e321",
+      "text": "¿Puede repetir?",
+      "voice": "adult",
+      "audioUrl": "audio/a3_puede_repetir.mp3",
+      "bytes": 9448,
+      "characterCost": 8,
+      "requestId": "1RhAivh9uSJnULr1lqgf",
+      "slowUrl": "audio/a3_puede_repetir_slow.mp3"
+    },
+    "a3_como_se_dice": {
+      "hash": "a9d5f0e39961f584cb94f3522ffe4b47481c2e5834806fcce88716894b693114",
+      "text": "¿Cómo se dice?",
+      "voice": "adult",
+      "audioUrl": "audio/a3_como_se_dice.mp3",
+      "bytes": 10284,
+      "characterCost": 8,
+      "requestId": "VX2N2qSRde5QYGFYI9Xe",
+      "slowUrl": "audio/a3_como_se_dice_slow.mp3"
+    },
+    "a3_donde_esta_el_bano": {
+      "hash": "cd8b712a8cb5bba534310788fdfee9845138ba82aa1211a5bb9b04e75e27e5d4",
+      "text": "¿Dónde está el baño?",
+      "voice": "adult",
+      "audioUrl": "audio/a3_donde_esta_el_bano.mp3",
+      "bytes": 11328,
+      "characterCost": 10,
+      "requestId": "m15iU0Xubd8gpmnZvG55",
+      "slowUrl": "audio/a3_donde_esta_el_bano_slow.mp3"
+    },
+    "a3_necesito_ayuda": {
+      "hash": "7b68e64d7f257475e46f678716c85d19af5d23b31e47089ff54e928843faaa2d",
+      "text": "Necesito ayuda",
+      "voice": "adult",
+      "audioUrl": "audio/a3_necesito_ayuda.mp3",
+      "bytes": 10910,
+      "characterCost": 8,
+      "requestId": "PZZktedXYUso1rU0TMOo",
+      "slowUrl": "audio/a3_necesito_ayuda_slow.mp3"
+    },
+    "a3_un_momento": {
+      "hash": "4ab734ef2bfd24bc6e4aa7e9dc511a981dee1d36bc038f195455c8d5f8f64645",
+      "text": "Un momento, por favor",
+      "voice": "adult",
+      "audioUrl": "audio/a3_un_momento.mp3",
+      "bytes": 12791,
+      "characterCost": 11,
+      "requestId": "tBDERiJWfmWOGfpsOVgZ",
+      "slowUrl": "audio/a3_un_momento_slow.mp3"
+    },
+    "a3_esta_bien": {
+      "hash": "3327b4ab94fe3e55a4fbd640eb03bd55164efbd7e3987aa8450e514081fcb86d",
+      "text": "Vale, está bien",
+      "voice": "adult",
+      "audioUrl": "audio/a3_esta_bien.mp3",
+      "bytes": 9448,
+      "characterCost": 8,
+      "requestId": "KKVj27WohVvirOAU6Jkw",
+      "slowUrl": "audio/a3_esta_bien_slow.mp3"
+    },
+    "a3_lo_siento": {
+      "hash": "ec3cab9ae49d1c2dc320f8f6ad2f8f7ba37428025694eb3ea1224f96b91c00a9",
+      "text": "Lo siento",
+      "voice": "adult",
+      "audioUrl": "audio/a3_lo_siento.mp3",
+      "bytes": 7985,
+      "characterCost": 5,
+      "requestId": "Ah03FwwovSEk3qPjq42N",
+      "slowUrl": "audio/a3_lo_siento_slow.mp3"
+    },
+    "a3_claro_que_si": {
+      "hash": "9cc8771794cd15fc402bf67184fe520c89105fc310b4d096a125dbd4d30ee5fd",
+      "text": "¡Claro que sí!",
+      "voice": "adult",
+      "audioUrl": "audio/a3_claro_que_si.mp3",
+      "bytes": 9448,
+      "characterCost": 8,
+      "requestId": "C6mNue7FlQRio6tzTIWB",
+      "slowUrl": "audio/a3_claro_que_si_slow.mp3"
+    },
+    "phr_a3_despacio": {
+      "hash": "b1ba18f0389bb93238428f8966d5f679a9e24f45f6ceff2a35cbdcb446a19aff",
+      "text": "Vale, está bien. Más despacio, por favor.",
+      "voice": "adult",
+      "audioUrl": "audio/phr_a3_despacio.mp3",
+      "bytes": 17180,
+      "characterCost": 21,
+      "requestId": "bUP5VCz18T9cnm2yFTVM",
+      "slowUrl": "audio/phr_a3_despacio_slow.mp3"
+    },
+    "phr_a3_bano": {
+      "hash": "4a050859af69a4add74ba15bc997d7681d073737c52ad580d87d88e27a4ecbf6",
+      "text": "Disculpa, ¿dónde está el baño?",
+      "voice": "adult",
+      "audioUrl": "audio/phr_a3_bano.mp3",
+      "bytes": 13836,
+      "characterCost": 0,
+      "requestId": "XH4Dvi16HTAdxvhvtl0v",
+      "slowUrl": "audio/phr_a3_bano_slow.mp3"
+    },
+    "dlg_a3_t1": {
+      "hash": "0887757d1dbce7c7e64f91e2bb6b98661315e3d612f9fc253339af6814fb823c",
+      "text": "Hola, ¿necesitáis ayuda?",
+      "voice": "adult",
+      "audioUrl": "audio/dlg_a3_t1.mp3",
+      "bytes": 12791,
+      "characterCost": 12,
+      "requestId": "wnyyUAG1zHk5Yr4eDu1c",
+      "slowUrl": "audio/dlg_a3_t1_slow.mp3"
+    },
+    "dlg_a3_t2": {
+      "hash": "c140625203ca5e7ffea036bdcbe89f03c1b91356da7c22db72fc3f91a013eb2e",
+      "text": "Seguid todo recto y girad a la derecha junto al parque.",
+      "voice": "adult",
+      "audioUrl": "audio/dlg_a3_t2.mp3",
+      "bytes": 24703,
+      "characterCost": 28,
+      "requestId": "fMY0fyFCnEEyYaWflMjQ",
+      "slowUrl": "audio/dlg_a3_t2_slow.mp3"
+    },
+    "dlg_a3_t3": {
+      "hash": "a5806ede216a3fe29d94b5016b7e5c1549903e887a597c0310ac6f7b1ae9966e",
+      "text": "Todo recto, y luego a la derecha. ¿Vale?",
+      "voice": "adult",
+      "audioUrl": "audio/dlg_a3_t3.mp3",
+      "bytes": 16553,
+      "characterCost": 20,
+      "requestId": "r1DUO2jxF78fcoUl2Cxf",
+      "slowUrl": "audio/dlg_a3_t3_slow.mp3"
+    },
+    "dlg_a3_t4": {
+      "hash": "8d396330aef2c02fb424dd01534aee7ddb8d93f9b6524ad01d0d20b9351287c5",
+      "text": "¡Que tengáis buen viaje!",
+      "voice": "adult",
+      "audioUrl": "audio/dlg_a3_t4.mp3",
+      "bytes": 11746,
+      "characterCost": 12,
+      "requestId": "RWq8g2UHg5N6O6DIxgbK",
+      "slowUrl": "audio/dlg_a3_t4_slow.mp3"
+    },
+    "dlg_a3_t1_ok": {
+      "hash": "f0e3edbcb54a21732fd95e279d597b0ed33793c43e81bb0422a909d843cc4584",
+      "text": "Sí, por favor. ¿Dónde está la estación?",
+      "voice": "adult",
+      "audioUrl": "audio/dlg_a3_t1_ok.mp3",
+      "bytes": 18852,
+      "characterCost": 20,
+      "requestId": "bFJqGFe4GfUhI3UrT02K",
+      "slowUrl": "audio/dlg_a3_t1_ok_slow.mp3"
+    },
+    "dlg_a3_t1_no1": {
+      "hash": "182dda433ea22d784628edf949e686501ed2f108b52d8db1920f174c646c8a38",
+      "text": "Un café con leche para llevar, gracias.",
+      "voice": "adult",
+      "audioUrl": "audio/dlg_a3_t1_no1.mp3",
+      "bytes": 17180,
+      "characterCost": 20,
+      "requestId": "C1yRPMvkeaUW6uvJwa3s",
+      "slowUrl": "audio/dlg_a3_t1_no1_slow.mp3"
+    },
+    "dlg_a3_t1_no2": {
+      "hash": "e1ff03213360a9c85b5d7273bed5ff9c765980dc94ec2a93528208b973eda2be",
+      "text": "Buenas noches, que descanses mucho.",
+      "voice": "adult",
+      "audioUrl": "audio/dlg_a3_t1_no2.mp3",
+      "bytes": 18852,
+      "characterCost": 18,
+      "requestId": "9mo7qAMFOXaQWZn5ChRN",
+      "slowUrl": "audio/dlg_a3_t1_no2_slow.mp3"
+    },
+    "dlg_a3_t2_ok": {
+      "hash": "3b6bc1ac12413bdcf70707cc15ca5e8764676e238b29af14e0e239531f85e499",
+      "text": "No entiendo. Más despacio, por favor.",
+      "voice": "adult",
+      "audioUrl": "audio/dlg_a3_t2_ok.mp3",
+      "bytes": 17598,
+      "characterCost": 19,
+      "requestId": "X7gWGdEApLyxLaaF66HT",
+      "slowUrl": "audio/dlg_a3_t2_ok_slow.mp3"
+    },
+    "dlg_a3_t2_no1": {
+      "hash": "87ee5af992e2c2ca71c7c01455fdea8a168788f532f80cc52ffa3e43887eab9a",
+      "text": "Me gusta mucho el zumo de naranja.",
+      "voice": "adult",
+      "audioUrl": "audio/dlg_a3_t2_no1.mp3",
+      "bytes": 17598,
+      "characterCost": 17,
+      "requestId": "aGohgFV2O5u5cxoxg3GV",
+      "slowUrl": "audio/dlg_a3_t2_no1_slow.mp3"
+    },
+    "dlg_a3_t2_no2": {
+      "hash": "f30b75a604b244827dab9bfcfc04c0cddee43f5b287ac3700e9ae6c29938c343",
+      "text": "Perdona, ¿se puede pagar con tarjeta?",
+      "voice": "adult",
+      "audioUrl": "audio/dlg_a3_t2_no2.mp3",
+      "bytes": 17180,
+      "characterCost": 19,
+      "requestId": "v2v1ROXS9iU3HbWAe71w",
+      "slowUrl": "audio/dlg_a3_t2_no2_slow.mp3"
+    },
+    "dlg_a3_t3_ok": {
+      "hash": "1124fa54bc362534c31f003236ad474a0c45e073f003befd82bf35bb27aa1881",
+      "text": "Vale, está bien. Muchas gracias.",
+      "voice": "adult",
+      "audioUrl": "audio/dlg_a3_t3_ok.mp3",
+      "bytes": 16553,
+      "characterCost": 16,
+      "requestId": "P3UEGzn5KwYW9BljJ7Un",
+      "slowUrl": "audio/dlg_a3_t3_ok_slow.mp3"
+    },
+    "dlg_a3_t3_no1": {
+      "hash": "7ecfd376d57f63336e51f550f529492f3e2cb87f69b438b2d267cadf5056d3e2",
+      "text": "Un momento, por favor. Ahora voy.",
+      "voice": "adult",
+      "audioUrl": "audio/dlg_a3_t3_no1.mp3",
+      "bytes": 16553,
+      "characterCost": 17,
+      "requestId": "qch3S0lStTdGezqVVRsG",
+      "slowUrl": "audio/dlg_a3_t3_no1_slow.mp3"
+    },
+    "dlg_a3_t3_no2": {
+      "hash": "7f3219e5fdc92b5b678b2b64e4efaa80499600930acfd7fa071a4b68dbedd0c0",
+      "text": "Quisiera comprar esto, por favor.",
+      "voice": "adult",
+      "audioUrl": "audio/dlg_a3_t3_no2.mp3",
+      "bytes": 16135,
+      "characterCost": 17,
+      "requestId": "8pjDriBtsiaxSmMzrwrO",
+      "slowUrl": "audio/dlg_a3_t3_no2_slow.mp3"
+    },
+    "dlg_a3_t4_ok": {
+      "hash": "11447562263f6daf2a14a871e5e4a9998ad3b3c77c511a660abfbd779963edf1",
+      "text": "¡Gracias! Hasta luego.",
+      "voice": "adult",
+      "audioUrl": "audio/dlg_a3_t4_ok.mp3",
+      "bytes": 12373,
+      "characterCost": 11,
+      "requestId": "5kzDWAZqzBCS0bChje67",
+      "slowUrl": "audio/dlg_a3_t4_ok_slow.mp3"
+    },
+    "dlg_a3_t4_no1": {
+      "hash": "3d91d904ec23420d161efe6207d4c5d770ef4a9a951f111670721cd1ccb46e91",
+      "text": "Lo siento, no entiendo.",
+      "voice": "adult",
+      "audioUrl": "audio/dlg_a3_t4_no1.mp3",
+      "bytes": 11746,
+      "characterCost": 12,
+      "requestId": "vRkjtVnqcUVHGSa5pE5l",
+      "slowUrl": "audio/dlg_a3_t4_no1_slow.mp3"
+    },
+    "dlg_a3_t4_no2": {
+      "hash": "2c5438f08becf71b7566e385f8160e0c33dcfa1ed1cec92ceaa135413b1188bf",
+      "text": "¿Cómo se dice agua?",
+      "voice": "adult",
+      "audioUrl": "audio/dlg_a3_t4_no2.mp3",
+      "bytes": 11328,
+      "characterCost": 10,
+      "requestId": "PBG5nqI5WunyK7aMy4ok",
+      "slowUrl": "audio/dlg_a3_t4_no2_slow.mp3"
+    },
+    "dlg_a3_t1_reply": {
+      "hash": "e269c89c3a55b6f5ccc31fb2c77da482b3ef1b6c3dabfce3a5a5be917d01acaf",
+      "text": "Seguid todo recto y girad a la derecha.",
+      "voice": "adult",
+      "audioUrl": "audio/dlg_a3_t1_reply.mp3",
+      "bytes": 19061,
+      "characterCost": 20,
+      "requestId": "QEhsdvA2S0fSDVSwUgJG",
+      "slowUrl": "audio/dlg_a3_t1_reply_slow.mp3"
+    },
+    "dlg_a3_t2_reply": {
+      "hash": "93bc669cd9c4dd73bc29eda3a193c4046fefc7d72935f541bb90f79ee7c3e492",
+      "text": "Perdonad. Todo recto, y luego a la derecha.",
+      "voice": "adult",
+      "audioUrl": "audio/dlg_a3_t2_reply.mp3",
+      "bytes": 19479,
+      "characterCost": 22,
+      "requestId": "OSOrxRlS3trTG6LGTRwi",
+      "slowUrl": "audio/dlg_a3_t2_reply_slow.mp3"
+    },
+    "dlg_a3_t3_reply": {
+      "hash": "7093f56217f287ba82528eb2cdd5b17e28e6ae99e34ef5f00d2de19e6aaa0a23",
+      "text": "De nada. ¡Está muy cerca!",
+      "voice": "adult",
+      "audioUrl": "audio/dlg_a3_t3_reply.mp3",
+      "bytes": 13209,
+      "characterCost": 13,
+      "requestId": "4pMuZYJ6ah7KQDbRdxxS",
+      "slowUrl": "audio/dlg_a3_t3_reply_slow.mp3"
+    },
+    "dlg_a3_t4_reply": {
+      "hash": "59ac3c8ed43e564c821cf9a77735d3f5443725c178663d2346097f4a6a06e827",
+      "text": "¡Adiós, cuidaos mucho!",
+      "voice": "adult",
+      "audioUrl": "audio/dlg_a3_t4_reply.mp3",
+      "bytes": 11746,
+      "characterCost": 11,
+      "requestId": "nfoWY6coid30cZW2mgUY",
+      "slowUrl": "audio/dlg_a3_t4_reply_slow.mp3"
+    },
+    "c5_uno": {
+      "hash": "42461a8ac4034798f02c5faf84c940f6754f93dfd9bb28a41384c47657171073",
+      "text": "uno",
+      "voice": "child",
+      "audioUrl": "audio/c5_uno.mp3",
+      "bytes": 6522,
+      "characterCost": 2,
+      "requestId": "ZobTV7P2eri0BTiKhzJy",
+      "slowUrl": "audio/c5_uno_slow.mp3"
+    },
+    "c5_dos": {
+      "hash": "32fbae89dd16a524eaa2bba0a617fa11388bc3ce93252c070f56ad744959e826",
+      "text": "dos",
+      "voice": "child",
+      "audioUrl": "audio/c5_dos.mp3",
+      "bytes": 6104,
+      "characterCost": 2,
+      "requestId": "AjOL5MOSD4TjGtYU7WmV",
+      "slowUrl": "audio/c5_dos_slow.mp3"
+    },
+    "c5_tres": {
+      "hash": "4724e485f44ca3f1951581fc6872a97f76efe3796b8ff2f40a4527920a9a905d",
+      "text": "tres",
+      "voice": "child",
+      "audioUrl": "audio/c5_tres.mp3",
+      "bytes": 7149,
+      "characterCost": 2,
+      "requestId": "kBdQEtnEb7UWUjiwUk14",
+      "slowUrl": "audio/c5_tres_slow.mp3"
+    },
+    "c5_cuatro": {
+      "hash": "f3d6379ee13f68db3dd799258ce7a796352434cff4192edd07ec0f43b9f76ce8",
+      "text": "cuatro",
+      "voice": "child",
+      "audioUrl": "audio/c5_cuatro.mp3",
+      "bytes": 7149,
+      "characterCost": 3,
+      "requestId": "14ZYCwHGdKgT9SVu4ozY",
+      "slowUrl": "audio/c5_cuatro_slow.mp3"
+    },
+    "c5_cinco": {
+      "hash": "657b6b164bade87c7d0668c7662d10e5c266beb81a648560a53a513fe2cbd2a9",
+      "text": "cinco",
+      "voice": "child",
+      "audioUrl": "audio/c5_cinco.mp3",
+      "bytes": 6313,
+      "characterCost": 3,
+      "requestId": "VpuKRV9f57MGhW8jlChr",
+      "slowUrl": "audio/c5_cinco_slow.mp3"
+    },
+    "c5_seis": {
+      "hash": "0d646d92177dc3e3b1d24995b8e92da9238497386ba7daa575bd1fd0ad185c86",
+      "text": "seis",
+      "voice": "child",
+      "audioUrl": "audio/c5_seis.mp3",
+      "bytes": 6940,
+      "characterCost": 2,
+      "requestId": "jvsSnLoC09YO6u738exq",
+      "slowUrl": "audio/c5_seis_slow.mp3"
+    },
+    "c5_siete": {
+      "hash": "adb346959d659087e49fc4a1f4c307d47e4e2b59325c5746dfb24b4ab470e72c",
+      "text": "siete",
+      "voice": "child",
+      "audioUrl": "audio/c5_siete.mp3",
+      "bytes": 7567,
+      "characterCost": 3,
+      "requestId": "IoTUiqBEasLaOVuRnU5h",
+      "slowUrl": "audio/c5_siete_slow.mp3"
+    },
+    "c5_ocho": {
+      "hash": "d95302aa8d0b77d74d6c995f8b70a68113125b6840858ec99dc7d034f2721915",
+      "text": "ocho",
+      "voice": "child",
+      "audioUrl": "audio/c5_ocho.mp3",
+      "bytes": 6522,
+      "characterCost": 2,
+      "requestId": "GAAUuZxfynuUmwkFeA83",
+      "slowUrl": "audio/c5_ocho_slow.mp3"
+    },
+    "c5_nueve": {
+      "hash": "c7893277e50520403f9eb3008077c5710ca488096b0a05cdb53eeb71d8b4d89d",
+      "text": "nueve",
+      "voice": "child",
+      "audioUrl": "audio/c5_nueve.mp3",
+      "bytes": 6522,
+      "characterCost": 3,
+      "requestId": "WvjJt5r3E40PSjQ2PtIN",
+      "slowUrl": "audio/c5_nueve_slow.mp3"
+    },
+    "c5_diez": {
+      "hash": "b5bf302506705990a3fe41cc0e80e388954dac2a4fcd4bece9d8f2fa8296f438",
+      "text": "diez",
+      "voice": "child",
+      "audioUrl": "audio/c5_diez.mp3",
+      "bytes": 6104,
+      "characterCost": 2,
+      "requestId": "qwo4ENt1lIbTbyOPHfbp",
+      "slowUrl": "audio/c5_diez_slow.mp3"
+    },
+    "c5_la_mama": {
+      "hash": "05dbda68f0ecd3d12dbbf4c213845357154827fc4c04095f392e198a23d6ac86",
+      "text": "la mamá",
+      "voice": "child",
+      "audioUrl": "audio/c5_la_mama.mp3",
+      "bytes": 7149,
+      "characterCost": 4,
+      "requestId": "3FPPxOkAlabDMMcUg5l6",
+      "slowUrl": "audio/c5_la_mama_slow.mp3"
+    },
+    "c5_el_papa": {
+      "hash": "45229b3af7e2370fbc1d18c69d5286ba864f8ce546f5ab3b4d135e9662d8862f",
+      "text": "el papá",
+      "voice": "child",
+      "audioUrl": "audio/c5_el_papa.mp3",
+      "bytes": 7149,
+      "characterCost": 4,
+      "requestId": "HjFES8q5i9mEoY3rnOik",
+      "slowUrl": "audio/c5_el_papa_slow.mp3"
+    },
+    "c5_el_hermano": {
+      "hash": "c8a8085d9932ffb1207b3d50df5e9a08c2e54e86fe24a82b4d422e8793d99d92",
+      "text": "el hermano",
+      "voice": "child",
+      "audioUrl": "audio/c5_el_hermano.mp3",
+      "bytes": 8821,
+      "characterCost": 5,
+      "requestId": "x0xOMLEXn2JGNxs0fA59",
+      "slowUrl": "audio/c5_el_hermano_slow.mp3"
+    },
+    "c5_la_hermana": {
+      "hash": "38bdac322ba6149f50f2064d77ebcca0091a2645394baed945bee8cc9f17f2d6",
+      "text": "la hermana",
+      "voice": "child",
+      "audioUrl": "audio/c5_la_hermana.mp3",
+      "bytes": 7985,
+      "characterCost": 5,
+      "requestId": "xXDO7DnAUKfo8x64avAS",
+      "slowUrl": "audio/c5_la_hermana_slow.mp3"
+    },
+    "c5_la_abuela": {
+      "hash": "fe8809b049250b1cfe371dd140869d80d766a7caa86581c9634646b59c84e598",
+      "text": "la abuela",
+      "voice": "child",
+      "audioUrl": "audio/c5_la_abuela.mp3",
+      "bytes": 7985,
+      "characterCost": 5,
+      "requestId": "jEeWwgjdzvniQ0qWYtxL",
+      "slowUrl": "audio/c5_la_abuela_slow.mp3"
+    },
+    "c5_el_abuelo": {
+      "hash": "cce26f03ec5153f51a0cb67ed052885c4201978e943ad1646a96e6eb11b8b3a1",
+      "text": "el abuelo",
+      "voice": "child",
+      "audioUrl": "audio/c5_el_abuelo.mp3",
+      "bytes": 7985,
+      "characterCost": 5,
+      "requestId": "7RuydWJFMZ1bp7U1jzVA",
+      "slowUrl": "audio/c5_el_abuelo_slow.mp3"
+    },
+    "phr_c5_cinco_flores": {
+      "hash": "7af69cf58ebd1eb90f1e4425567bd798800caaff969bc8d60f4f29ea253a877d",
+      "text": "La abuela tiene cinco flores.",
+      "voice": "child",
+      "audioUrl": "audio/phr_c5_cinco_flores.mp3",
+      "bytes": 13836,
+      "characterCost": 15,
+      "requestId": "6nDJsctcThKLgacf2AKm",
+      "slowUrl": "audio/phr_c5_cinco_flores_slow.mp3"
+    },
+    "c6_la_mano": {
+      "hash": "f5f73c4d460f77dfc72baf71fa05b9fda80ebea1512c0fc40288b85f3aa86628",
+      "text": "la mano",
+      "voice": "child",
+      "audioUrl": "audio/c6_la_mano.mp3",
+      "bytes": 6940,
+      "characterCost": 4,
+      "requestId": "GphcdpRDMCC2QihYXlEc",
+      "slowUrl": "audio/c6_la_mano_slow.mp3"
+    },
+    "c6_el_pie": {
+      "hash": "f0c64b763305fde6b8ce03e0ce9e29d4a4079b734ec9aa655c68f564e9ccf903",
+      "text": "el pie",
+      "voice": "child",
+      "audioUrl": "audio/c6_el_pie.mp3",
+      "bytes": 7149,
+      "characterCost": 3,
+      "requestId": "a2niYOWppCg2Rst10PdA",
+      "slowUrl": "audio/c6_el_pie_slow.mp3"
+    },
+    "c6_el_ojo": {
+      "hash": "722b35b49a00b88bbaa5eb7c0b561b7dde5c0f5385e2af63b958c4af80652c51",
+      "text": "el ojo",
+      "voice": "child",
+      "audioUrl": "audio/c6_el_ojo.mp3",
+      "bytes": 7149,
+      "characterCost": 3,
+      "requestId": "1ZQLxFCl5oI4fdC3Anlj",
+      "slowUrl": "audio/c6_el_ojo_slow.mp3"
+    },
+    "c6_la_boca": {
+      "hash": "c3e97075d28f02e220e04b041a2c56149b02288ce1eb6d54172363e111b99ae7",
+      "text": "la boca",
+      "voice": "child",
+      "audioUrl": "audio/c6_la_boca.mp3",
+      "bytes": 7149,
+      "characterCost": 4,
+      "requestId": "1U2REp3J3ex9iVsSiQtG",
+      "slowUrl": "audio/c6_la_boca_slow.mp3"
+    },
+    "c6_el_sol": {
+      "hash": "11aa72e4069d8e0d6dc8eecc31d2c95ac9dd82883b0cb11aedb513c7eece9227",
+      "text": "el sol",
+      "voice": "child",
+      "audioUrl": "audio/c6_el_sol.mp3",
+      "bytes": 8403,
+      "characterCost": 3,
+      "requestId": "W7skeqhb07ubluyTf5kr",
+      "slowUrl": "audio/c6_el_sol_slow.mp3"
+    },
+    "c6_la_luna": {
+      "hash": "c551023c93e88a7eca7c6acec10f395c6881fd3eeb053a6fe74090e5dabc9632",
+      "text": "la luna",
+      "voice": "child",
+      "audioUrl": "audio/c6_la_luna.mp3",
+      "bytes": 7149,
+      "characterCost": 4,
+      "requestId": "YGUuIgG4hQXGWVQIeni6",
+      "slowUrl": "audio/c6_la_luna_slow.mp3"
+    },
+    "c6_la_estrella": {
+      "hash": "7ea8037a2ba478e92e64f9a8b951b5e9c123ff41d75b1085802dacd68baec2b8",
+      "text": "la estrella",
+      "voice": "child",
+      "audioUrl": "audio/c6_la_estrella.mp3",
+      "bytes": 8821,
+      "characterCost": 6,
+      "requestId": "qhYSx9ra7MyPz9i7rfrt",
+      "slowUrl": "audio/c6_la_estrella_slow.mp3"
+    },
+    "c6_el_arbol": {
+      "hash": "3a1357d66d3ab10bd04d603bc5e8edb0370517fc8fb97f08cf4302a6b25e530d",
+      "text": "el árbol",
+      "voice": "child",
+      "audioUrl": "audio/c6_el_arbol.mp3",
+      "bytes": 8403,
+      "characterCost": 4,
+      "requestId": "ccU1f6OPHyZlv7aQpe2j",
+      "slowUrl": "audio/c6_el_arbol_slow.mp3"
+    },
+    "c6_la_flor": {
+      "hash": "7e96ea8c408d7b8746785222cb4fa850f949ac5de4a0fb3b4e6faa7ce26c98ee",
+      "text": "la flor",
+      "voice": "child",
+      "audioUrl": "audio/c6_la_flor.mp3",
+      "bytes": 7567,
+      "characterCost": 4,
+      "requestId": "pVveKTrYYTQJFgDDC5MD",
+      "slowUrl": "audio/c6_la_flor_slow.mp3"
+    },
+    "c6_vamos": {
+      "hash": "002af68f8366266ed06a684c3cb4461591825aa3eac486ab790089b5b25e09f6",
+      "text": "¡Vamos!",
+      "voice": "child",
+      "audioUrl": "audio/c6_vamos.mp3",
+      "bytes": 7567,
+      "characterCost": 4,
+      "requestId": "VwTa2n2hp5rCN2dgSHN2",
+      "slowUrl": "audio/c6_vamos_slow.mp3"
+    },
+    "phr_c6_sol_vamos": {
+      "hash": "82045b944ea87c739c5c5dfbfe0405470837e1ec278c6c76a809803feaa4c74d",
+      "text": "¡Mira el sol! ¡Vamos!",
+      "voice": "child",
+      "audioUrl": "audio/phr_c6_sol_vamos.mp3",
+      "bytes": 10910,
+      "characterCost": 11,
+      "requestId": "FNFMUzQemgtIEGISjcUu",
+      "slowUrl": "audio/phr_c6_sol_vamos_slow.mp3"
+    },
+    "a4_veinte": {
+      "hash": "8eee40c568b0bbd21fec28d38685f1be0790f1e7a8979360a75a1020369e5533",
+      "text": "veinte",
+      "voice": "adult",
+      "audioUrl": "audio/a4_veinte.mp3",
+      "bytes": 7985,
+      "characterCost": 3,
+      "requestId": "yWMK1ZmLOi2yqTkk69Gd",
+      "slowUrl": "audio/a4_veinte_slow.mp3"
+    },
+    "a4_cincuenta": {
+      "hash": "b94f4c5d176e3dc0253ef6079a818620d52f531b4b1d4788fcd6598012899e1a",
+      "text": "cincuenta",
+      "voice": "adult",
+      "audioUrl": "audio/a4_cincuenta.mp3",
+      "bytes": 9030,
+      "characterCost": 5,
+      "requestId": "LJn5GlGYV98VvHmrQ5vW",
+      "slowUrl": "audio/a4_cincuenta_slow.mp3"
+    },
+    "a4_cien": {
+      "hash": "a27f593938b937b2bdd309c6ca12265aec757ee27b96332c85107d98b5ecf78f",
+      "text": "cien",
+      "voice": "adult",
+      "audioUrl": "audio/a4_cien.mp3",
+      "bytes": 4641,
+      "characterCost": 2,
+      "requestId": "jQCMZJYng9LZCl0Gxdtk",
+      "slowUrl": "audio/a4_cien_slow.mp3"
+    },
+    "a4_a_que_hora_abre": {
+      "hash": "f9ab0e30fc36a04469f8ecf30f0f1953a09c66c46be2355253b92598551b8d7e",
+      "text": "¿A qué hora abre?",
+      "voice": "adult",
+      "audioUrl": "audio/a4_a_que_hora_abre.mp3",
+      "bytes": 9866,
+      "characterCost": 9,
+      "requestId": "LUh1RlD7FK4DLSKhfvc7",
+      "slowUrl": "audio/a4_a_que_hora_abre_slow.mp3"
+    },
+    "a4_hoy": {
+      "hash": "6e8b2e952ec68b533726b9725e84a6f402d4786992e03789c29c11df13aadb9f",
+      "text": "hoy",
+      "voice": "adult",
+      "audioUrl": "audio/a4_hoy.mp3",
+      "bytes": 5477,
+      "characterCost": 2,
+      "requestId": "yebtpRTrwq4gigs1IvVT",
+      "slowUrl": "audio/a4_hoy_slow.mp3"
+    },
+    "a4_manana": {
+      "hash": "ddc2fecc6e75bc4fcb5ca2d7650876a4099337cc420b7f6aa255b5874d6d99d7",
+      "text": "mañana",
+      "voice": "adult",
+      "audioUrl": "audio/a4_manana.mp3",
+      "bytes": 7985,
+      "characterCost": 3,
+      "requestId": "eczfQrbRJCFOaJvqerRi",
+      "slowUrl": "audio/a4_manana_slow.mp3"
+    },
+    "a4_aceptan_tarjeta": {
+      "hash": "601c42326442fd9549f821869c3026513570ff5acdd916774580e868c045728e",
+      "text": "¿Aceptan tarjeta?",
+      "voice": "adult",
+      "audioUrl": "audio/a4_aceptan_tarjeta.mp3",
+      "bytes": 12164,
+      "characterCost": 9,
+      "requestId": "JnSfyhNHM68zDYi2Nc6R",
+      "slowUrl": "audio/a4_aceptan_tarjeta_slow.mp3"
+    },
+    "a4_en_efectivo": {
+      "hash": "f149b50436c27015bc27240cfb2dd5610afd34684b29cd1b025f2f749c734265",
+      "text": "en efectivo",
+      "voice": "adult",
+      "audioUrl": "audio/a4_en_efectivo.mp3",
+      "bytes": 9030,
+      "characterCost": 6,
+      "requestId": "3xvGzsnTsglP8XriJ8OK",
+      "slowUrl": "audio/a4_en_efectivo_slow.mp3"
+    },
+    "a4_tiene_mas_grande": {
+      "hash": "5473a5e6847b99ee3044ee5a15f1b5f77f654c3261eda5f4c94b228f1b7c1317",
+      "text": "¿Tiene más grande?",
+      "voice": "adult",
+      "audioUrl": "audio/a4_tiene_mas_grande.mp3",
+      "bytes": 10493,
+      "characterCost": 9,
+      "requestId": "Apu9fUU3LhCYiR19epI2",
+      "slowUrl": "audio/a4_tiene_mas_grande_slow.mp3"
+    },
+    "a4_quisiera_comprar_esto": {
+      "hash": "052bdca72ca8fc8c9d7ee7540fef3b79407611d215e65cae375a110f4cb9c1b2",
+      "text": "Quisiera comprar esto",
+      "voice": "adult",
+      "audioUrl": "audio/a4_quisiera_comprar_esto.mp3",
+      "bytes": 11746,
+      "characterCost": 11,
+      "requestId": "xHksWPeYSY03lizPdX1E",
+      "slowUrl": "audio/a4_quisiera_comprar_esto_slow.mp3"
+    },
+    "phr_a4_tarjeta": {
+      "hash": "cc647b1c97d1dced248b588c8bc9f730173db15106571b7924dd710d78150cac",
+      "text": "Quisiera comprar esto. ¿Aceptan tarjeta?",
+      "voice": "adult",
+      "audioUrl": "audio/phr_a4_tarjeta.mp3",
+      "bytes": 19061,
+      "characterCost": 20,
+      "requestId": "YzKJyJUcU5VaupqqYGPI",
+      "slowUrl": "audio/phr_a4_tarjeta_slow.mp3"
+    },
+    "a5_la_estacion": {
+      "hash": "818057d0bf4d8f25477dc71a9dd1bdf15c1d027b1c4406ad5ff4744ca624cd28",
+      "text": "la estación",
+      "voice": "adult",
+      "audioUrl": "audio/a5_la_estacion.mp3",
+      "bytes": 8821,
+      "characterCost": 6,
+      "requestId": "ZIH0lJbHeSp0xj1PUr5n",
+      "slowUrl": "audio/a5_la_estacion_slow.mp3"
+    },
+    "a5_el_aeropuerto": {
+      "hash": "325465110f28ff7d3e99cdb36cc99ae828eb3e83a768e180bb56783b0c897c27",
+      "text": "el aeropuerto",
+      "voice": "adult",
+      "audioUrl": "audio/a5_el_aeropuerto.mp3",
+      "bytes": 10284,
+      "characterCost": 7,
+      "requestId": "fjuNBl8MsN1DVPRB2K8z",
+      "slowUrl": "audio/a5_el_aeropuerto_slow.mp3"
+    },
+    "a5_el_autobus": {
+      "hash": "c8d9686d00ff942b27e97921fb475e7b59fe510216efe6afbeb41dcdaea6edc7",
+      "text": "el autobús",
+      "voice": "adult",
+      "audioUrl": "audio/a5_el_autobus.mp3",
+      "bytes": 9030,
+      "characterCost": 5,
+      "requestId": "YgO1b0CiIC809q82GLe8",
+      "slowUrl": "audio/a5_el_autobus_slow.mp3"
+    },
+    "a5_el_mapa": {
+      "hash": "446b5011e16ec9edd94f3100bf7a51a58cb4b2aa7b70ff860592f8c1662ec4db",
+      "text": "el mapa",
+      "voice": "adult",
+      "audioUrl": "audio/a5_el_mapa.mp3",
+      "bytes": 7985,
+      "characterCost": 4,
+      "requestId": "1Agk5BB9oS0twcuCpGpa",
+      "slowUrl": "audio/a5_el_mapa_slow.mp3"
+    },
+    "a5_a_la_derecha": {
+      "hash": "30495a651d6af2763e4ae7b6ded4d5921ed2b4b8d9e6bf4746c3c7d50620d661",
+      "text": "a la derecha",
+      "voice": "adult",
+      "audioUrl": "audio/a5_a_la_derecha.mp3",
+      "bytes": 9030,
+      "characterCost": 6,
+      "requestId": "ZPmNEvzyJ7EHlHDq4YIf",
+      "slowUrl": "audio/a5_a_la_derecha_slow.mp3"
+    },
+    "a5_a_la_izquierda": {
+      "hash": "d47596dbfbd9708e6fd2c5a44921fe44e57a906341a8e57dd6ab45dc0b512a69",
+      "text": "a la izquierda",
+      "voice": "adult",
+      "audioUrl": "audio/a5_a_la_izquierda.mp3",
+      "bytes": 9448,
+      "characterCost": 8,
+      "requestId": "PpaSzzeWIVJOrcc2F1GF",
+      "slowUrl": "audio/a5_a_la_izquierda_slow.mp3"
+    },
+    "a5_todo_recto": {
+      "hash": "bdd0457140de909832f2f3827732abe61745d658e4202f476985938f915eb6cf",
+      "text": "todo recto",
+      "voice": "adult",
+      "audioUrl": "audio/a5_todo_recto.mp3",
+      "bytes": 9030,
+      "characterCost": 5,
+      "requestId": "BzJ8jqfVaFeDcerQ1AYF",
+      "slowUrl": "audio/a5_todo_recto_slow.mp3"
+    },
+    "a5_esta_cerca": {
+      "hash": "cc71aa4fb114984a125ed40609cf258c6f5c35091296fbdea8f996cb3c03c396",
+      "text": "¿Está cerca?",
+      "voice": "adult",
+      "audioUrl": "audio/a5_esta_cerca.mp3",
+      "bytes": 9448,
+      "characterCost": 6,
+      "requestId": "NXlDtKqVlXnnVCOnMy94",
+      "slowUrl": "audio/a5_esta_cerca_slow.mp3"
+    },
+    "a5_tengo_una_reserva": {
+      "hash": "b24fa45c228f3cf5d08703acb2530037c79519c10cf12e78fd2e915007306517",
+      "text": "Tengo una reserva",
+      "voice": "adult",
+      "audioUrl": "audio/a5_tengo_una_reserva.mp3",
+      "bytes": 10910,
+      "characterCost": 9,
+      "requestId": "A3L5v679WtvYAXas23Fm",
+      "slowUrl": "audio/a5_tengo_una_reserva_slow.mp3"
+    },
+    "a5_el_medico": {
+      "hash": "113d80835ce8f5108c0d26dc5ff27a3c6d350296032f9ea8ae584b8fb5165ab0",
+      "text": "el médico",
+      "voice": "adult",
+      "audioUrl": "audio/a5_el_medico.mp3",
+      "bytes": 9030,
+      "characterCost": 5,
+      "requestId": "4lWONwVMi8n26SL9CMQa",
+      "slowUrl": "audio/a5_el_medico_slow.mp3"
+    },
+    "phr_a5_estacion": {
+      "hash": "60d9487291d553c78be84d1f6ec9b9f694202eb5c94784940616ebe29ed80db6",
+      "text": "La estación está todo recto, a la derecha.",
+      "voice": "adult",
+      "audioUrl": "audio/phr_a5_estacion.mp3",
+      "bytes": 19061,
+      "characterCost": 22,
+      "requestId": "PAF2Dh0BsblrHv2SjWRg",
+      "slowUrl": "audio/phr_a5_estacion_slow.mp3"
+    },
+    "a6_quiero": {
+      "hash": "13d934a3c5e1a1b9abdff0a315eb645aebeef26b0757be8a1084b0895081775b",
+      "text": "quiero",
+      "voice": "adult",
+      "audioUrl": "audio/a6_quiero.mp3",
+      "bytes": 6940,
+      "characterCost": 3,
+      "requestId": "Uh11dyBXXkDmQpRb9pK3",
+      "slowUrl": "audio/a6_quiero_slow.mp3"
+    },
+    "a6_tengo": {
+      "hash": "f86de42b335ba63066b787cfe0bf930279febb50f27193fe3d318934b9a71708",
+      "text": "tengo",
+      "voice": "adult",
+      "audioUrl": "audio/a6_tengo.mp3",
+      "bytes": 6940,
+      "characterCost": 3,
+      "requestId": "u4TYUjKklBkjP1R9m2a1",
+      "slowUrl": "audio/a6_tengo_slow.mp3"
+    },
+    "a6_voy_a": {
+      "hash": "8b2c646af60ee642f52e4f58a1d158a2dbe6c655bb87e972160a8b9fae86ac3c",
+      "text": "voy a",
+      "voice": "adult",
+      "audioUrl": "audio/a6_voy_a.mp3",
+      "bytes": 7567,
+      "characterCost": 3,
+      "requestId": "HHjcMR5v9u75jZP64Zaw",
+      "slowUrl": "audio/a6_voy_a_slow.mp3"
+    },
+    "a6_puedo": {
+      "hash": "38fcbcab6f1165353e0975713c2148ff19516686e51ae7be0d8140ed4a4f7be6",
+      "text": "puedo",
+      "voice": "adult",
+      "audioUrl": "audio/a6_puedo.mp3",
+      "bytes": 6940,
+      "characterCost": 3,
+      "requestId": "lZsXEvu237tKW9CWHOpG",
+      "slowUrl": "audio/a6_puedo_slow.mp3"
+    },
+    "a6_la_nacion": {
+      "hash": "8285d6b57ca65244dfce7a42a167a813334dfb4db8ec26b692fd45a22180d363",
+      "text": "la nación",
+      "voice": "adult",
+      "audioUrl": "audio/a6_la_nacion.mp3",
+      "bytes": 8403,
+      "characterCost": 5,
+      "requestId": "DsM0qH2LRTJR2cuHMwZI",
+      "slowUrl": "audio/a6_la_nacion_slow.mp3"
+    },
+    "a6_la_ciudad": {
+      "hash": "5113ede12db8f2310e36115eeab865a3648e1171067e797ddbf3ecb238646426",
+      "text": "la ciudad",
+      "voice": "adult",
+      "audioUrl": "audio/a6_la_ciudad.mp3",
+      "bytes": 8821,
+      "characterCost": 5,
+      "requestId": "l1MmAqRx2Jp1aXorxXOK",
+      "slowUrl": "audio/a6_la_ciudad_slow.mp3"
+    },
+    "a6_la_musica": {
+      "hash": "0e56ee7e656e0b28d19c7cc003ed70e70a4388c2a9f15f4721bcb2c70bc5295f",
+      "text": "la música",
+      "voice": "adult",
+      "audioUrl": "audio/a6_la_musica.mp3",
+      "bytes": 8821,
+      "characterCost": 5,
+      "requestId": "cyNMOA0sgt76WW3BAHbz",
+      "slowUrl": "audio/a6_la_musica_slow.mp3"
+    },
+    "a6_el_telefono": {
+      "hash": "99bf869fbc0c64c458cfbef412ab0881ce6fcc3e5a83ca51d60837c04d1572d0",
+      "text": "el teléfono",
+      "voice": "adult",
+      "audioUrl": "audio/a6_el_telefono.mp3",
+      "bytes": 8821,
+      "characterCost": 6,
+      "requestId": "iafdLCl8hnjPDqtMuQCA",
+      "slowUrl": "audio/a6_el_telefono_slow.mp3"
+    },
+    "a6_el_problema": {
+      "hash": "a5f723cda577db0fd66357f17a849faeeae4dfbb4b9897b0f039edc4346fc3a6",
+      "text": "el problema",
+      "voice": "adult",
+      "audioUrl": "audio/a6_el_problema.mp3",
+      "bytes": 9030,
+      "characterCost": 6,
+      "requestId": "num5A307C8g3DS937ndh",
+      "slowUrl": "audio/a6_el_problema_slow.mp3"
+    },
+    "a6_perfectamente": {
+      "hash": "9c4b2c987ef7ba52f5bf3d043cc35ead4eece6e1ee65ce20bd0c66b29efa64d8",
+      "text": "perfectamente",
+      "voice": "adult",
+      "audioUrl": "audio/a6_perfectamente.mp3",
+      "bytes": 9866,
+      "characterCost": 7,
+      "requestId": "UpOmxXUxHs2XbIwMCA7L",
+      "slowUrl": "audio/a6_perfectamente_slow.mp3"
+    },
+    "phr_a6_power_verbs": {
+      "hash": "4c645e09e1d22a2d23b921386b26043b6c4cbd06ae6fce586aa1b460d0c94cff",
+      "text": "Voy a tomar un café con leche hoy.",
+      "voice": "adult",
+      "audioUrl": "audio/phr_a6_power_verbs.mp3",
+      "bytes": 17180,
+      "characterCost": 17,
+      "requestId": "Z7k0btI7oBsh70ANZKl0",
+      "slowUrl": "audio/phr_a6_power_verbs_slow.mp3"
+    }
+  }
 }
