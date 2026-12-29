@@ -308,7 +308,7 @@ def t2_f12_04(env: TestEnv) -> None:
     goto_route(page, env.base_url, PAGE_CHECK)
     expect(page.locator("h1, h2").first).to_be_visible()
 
-    back = page.locator("a[href*='index.html'], a[href='./'], a[href^='#']").or_(
+    back = page.locator("a[href*='index.html'], a[href='./'], a[href^='#']:not(.skip-link)").or_(
         page.get_by_role("link", name=RE_BACK_APP)
     ).first
     expect(back).to_be_visible()

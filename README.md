@@ -23,7 +23,9 @@ npm run serve
 python3 -m http.server 8124
 ```
 
-Open `http://localhost:8124/` in a modern browser. Use `check.html` for progress summaries, audio QA playback, microphone testing, `LATTE1.` backup/restore, and per-door reset.
+Open `http://localhost:8124/` in a modern browser. Use `check.html` for progress summaries, playing and flagging any of the 291 clips, microphone testing, `LATTE1.` backup/restore, and per-door reset. From the app, press and hold **Grown-ups & audio** for about a second (or focus it and press Enter).
+
+Keyboard: arrow keys change card, Space or Enter replays, `S` plays slowly, and `1` to `4` pick an answer.
 
 Check your local environment safely (read-only, prints `SET`/`UNSET` only for optional API keys):
 
@@ -38,19 +40,18 @@ npm test
 npm run build
 ```
 
-`npm test` runs Node's built-in test runner over `tests/*.test.js` (added across M2 and M5). `npm run build` runs `python3 tools/build.py` (added in M4) to generate the SHA-256 versioned `sw.js` and verify relative paths, copy hygiene, and zero leaked secrets.
+`npm test` runs Node's built-in test runner over `tests/*.test.js`. `python3 tests/tools_test.py` checks the Python tools, and `python3 tests/e2e/run_e2e.py` runs the browser tests (see `TEST_READY.md`). Run `npm run build` after changing any app file: it runs `python3 tools/build.py` to generate the SHA-256 versioned `sw.js` and verify relative paths, copy hygiene, and zero leaked secrets.
 
 ## Optional ElevenLabs audio and Gemini Nano Banana art
 
-API keys are **optional**. Run `bash scripts/setup_env.sh` to see live `[SET]`/`[UNSET]` status without revealing any values. Out of the box, Spanish Latte runs smoothly using:
-- **Browser speech (`speechSynthesis`)** in `es-ES` -> `es-MX` -> `es-419` -> `es-US` -> `es` order (with a `0.72` slow mode).
+API keys are **optional**. Run `bash scripts/setup_env.sh` to see live `[SET]`/`[UNSET]` status without revealing any values. Spanish Latte ships with recorded Spain Spanish voices for all 291 lines, each at normal and slow speed (`audio/`, about 8 MB). Without any keys it uses:
+- **Recorded clips** first. A clip is saved on the device the first time it plays, so it also works offline afterwards. A line not yet played falls back to the browser voice when offline.
+- **Browser speech (`speechSynthesis`)** in `es-ES` -> `es-MX` -> `es-419` -> `es-US` -> `es` order (with a `0.72` slow mode), only when a recording is missing or cannot load.
 - **Built-in inline SVGs** for every card, unit cover, dialogue scene, phonics tile, and exact countable number (1 to 10).
 
 If you want to generate optional assets offline later, copy `.env.example` to `.env` (gitignored) and supply your own keys:
-- `ELEVENLABS_API_KEY` ([ElevenLabs API keys](https://elevenlabs.io/app/api/api-keys)) for `tools/generate_audio.py`, selecting Castilian (`es-ES`) Spanish voices and saving `1.0x` MP3s with SHA-256 caching. Slow mode (`0.75x`) stays pitch-preserved at runtime.
+- `ELEVENLABS_API_KEY` ([ElevenLabs API keys](https://elevenlabs.io/app/api/api-keys)) for `tools/generate_audio.py`, selecting Castilian (`es-ES`) Spanish voices and saving `1.0x` MP3s with SHA-256 caching. Add `--generate-slow` for `0.75x` clips and `--normalize` to even out loudness (both need `ffmpeg`).
 - `GEMINI_API_KEY` ([Google AI Studio API keys](https://aistudio.google.com/apikey), Paid Tier recommended) for `tools/generate_images.py` (Gemini Nano Banana 3 transparent PNGs).
-
-When built in Antigravity, hero or unit-cover illustrations may also be generated optionally with the built-in `generate_image` tool while keeping 100% inline SVG fallback coverage.
 
 Never commit `.env` or place API keys inside browser code (`js/`).
 
@@ -76,6 +77,10 @@ Spanish Latte is ready for GitHub Pages from branch `main`, root `/`:
 | `style.css` | Warm Spanish Latte design system and responsive layout |
 | `fonts/` | Self-hosted `Andika` WOFF2 files and SIL OFL 1.1 licence |
 | `js/words.js` | Castilian (`es-ES`) curriculum, phonics, minimal pairs, phrases, dialogues, pattern notes, `TOO_ALIKE` |
+| `js/session.js`, `js/app.js`, `js/check.js` | Progress and lesson logic, app screens, grown-ups page |
+| `js/audio.js`, `js/record.js`, `js/art.js` | Sound playback, on-device microphone echo, drawings |
+| `audio/` | Recorded clips and `manifest.json` |
+| `tools/`, `tests/` | Build and asset tools, unit and browser tests |
 | `docs/PLAN.md` | Product, pedagogy, architecture, and milestone plan |
 | `docs/LEARNINGS.md` | Reusable patterns, font/WCAG findings, and media API gotchas |
 | `scripts/setup_env.sh` | Idempotent read-only environment checker |

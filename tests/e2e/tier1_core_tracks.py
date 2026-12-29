@@ -68,7 +68,8 @@ from tests.e2e.selectors import (
 
 def _find_unit_card(page: Page, unit_id: str):
     pat = UNIT_TITLE_PATTERNS[unit_id]
-    cards = page.locator(f"main a, main button, main article, main section, main [data-unit='{unit_id}']")
+    # Links and buttons only: a wrapping <section> also contains the title and would match first.
+    cards = page.locator(f"main a, main button, main [data-unit='{unit_id}']")
     return cards.filter(has_text=pat).first
 
 

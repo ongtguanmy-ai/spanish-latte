@@ -347,6 +347,12 @@ pre,
   font-size: var(--text-sm);
 }
 
+.site-footer a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--target-min);
+}
+
 .site-footer p {
   max-inline-size: 62ch;
 }
@@ -469,6 +475,9 @@ pre,
 
 /* Press-and-hold grown-ups link (also directly clickable & keyboard accessible) */
 .hold-link {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
   background-image: linear-gradient(var(--caramel-fill), var(--caramel-fill));
   background-position: 0 0;
   background-size: 0% 100%;
@@ -1568,6 +1577,30 @@ pre,
   gap: var(--space-2);
 }
 
+.dialogue-choice {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.dialogue-choice [data-action="dlg-choose"] {
+  flex: 1;
+}
+
+.build-art {
+  max-inline-size: 8rem;
+  margin-inline: auto;
+}
+
+#dlg-choices,
+#dlg-log,
+#stage {
+  margin-block: var(--space-3);
+}
+
+.mode-bar {
+  margin-block-start: var(--space-2);
+}
+
 /* Pattern, Cognate & Power Verb Unlock Cards (flat tinted bands, zero nested cages) */
 .pattern-grid {
   display: grid;
@@ -1823,6 +1856,14 @@ pre,
 }
 
 @media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+
   .view-enter {
     animation: none;
   }

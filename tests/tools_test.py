@@ -10,6 +10,8 @@ import io
 import json
 import os
 from pathlib import Path
+import re
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -324,6 +326,34 @@ class TestGenerateAudio(unittest.TestCase):
         self.assertFalse(info["atempo"])
         self.assertFalse(info["loudnorm"])
         self.assertFalse(generate_audio.make_slow_clip(Path("a.mp3"), Path("b.mp3"), info))
+        self.assertFalse(generate_audio.normalize_clip(Path("a.mp3"), info))
+
+    def test_normalize_raises_quiet_clip_and_keeps_original_on_failure(self):
+        info = generate_audio.detect_ffmpeg_audio_filters()
+        if not info["loudnorm"]:
+            self.skipTest("ffmpeg with loudnorm not installed")
+
+        def mean_volume(path):
+            out = subprocess.run(
+                [info["path"], "-hide_banner", "-i", str(path), "-af", "volumedetect", "-f", "null", "-"],
+                capture_output=True, text=True, check=True,
+            ).stderr
+            return float(re.search(r"mean_volume: (-?[\d.]+) dB", out).group(1))
+
+        with tempfile.TemporaryDirectory() as tmp:
+            clip = Path(tmp) / "quiet.mp3"
+            subprocess.run(
+                [info["path"], "-loglevel", "error", "-f", "lavfi", "-i", "sine=frequency=440:duration=2",
+                 "-af", "volume=-25dB", "-b:a", "64k", str(clip)], check=True,
+            )
+            before = mean_volume(clip)
+            self.assertTrue(generate_audio.normalize_clip(clip, info))
+            self.assertGreater(mean_volume(clip), before + 6)
+
+            broken = Path(tmp) / "broken.mp3"
+            broken.write_bytes(b"not audio")
+            self.assertFalse(generate_audio.normalize_clip(broken, info))
+            self.assertEqual(broken.read_bytes(), b"not audio")
 
 
 class TestGenerateImages(unittest.TestCase):

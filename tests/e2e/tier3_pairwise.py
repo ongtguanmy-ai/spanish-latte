@@ -31,6 +31,7 @@ from tests.e2e.helpers import (
     goto_route,
     inject_json,
     inject_status,
+    install_audio_context_spy,
     install_media_recorder_spy,
     install_speech_spy,
     install_upload_recorder,
@@ -622,3 +623,64 @@ def t3_20(env: TestEnv) -> None:
         assert_no_horizontal_overflow(page, label=f"t3-20 {route}")
         assert_min_touch_targets(page, allow_inline_prose_links=(route == PAGE_CHECK))
     assert not env.tracker.blocked_leaks()
+
+
+# ---------------------------------------------------------------------------
+# Recorded voice (the shipped MP3 clips). Every other test uses the browser-voice fallback.
+# ---------------------------------------------------------------------------
+
+_CLIPS_STARTED = "n => window.__audioSpy.buffersStarted >= n"
+
+
+@test("T3-21", 3, ("F4", "F13"), "Recorded clips play at normal and slow speed without the browser voice")
+def t3_21(env: TestEnv) -> None:
+    _, page = env.open_page(recorded_audio=True, service_workers="block")
+    install_audio_context_spy(page)
+    install_speech_spy(page)
+    requested: list[str] = []
+    page.on("request", lambda r: requested.append(r.url) if r.url.endswith(".mp3") else None)
+
+    goto_route(page, env.base_url, "#/adult/a1/discover")
+    page.get_by_role("button", name=re.compile(r"hear it", re.I)).first.click()
+    page.wait_for_function(_CLIPS_STARTED, arg=1)
+    started = int(page.evaluate("() => window.__audioSpy.buffersStarted"))
+    page.get_by_role("button", name=RE_SLOW).first.click()
+    page.wait_for_function(_CLIPS_STARTED, arg=started + 1)
+
+    assert [u.rsplit("/", 1)[1] for u in requested] == ["a1_cafe_con_leche.mp3", "a1_cafe_con_leche_slow.mp3"], requested
+    assert get_speech_log(page) == [], "Browser voice spoke although recordings exist"
+
+
+@test("T3-22", 3, ("F13", "F16"), "Offline: a clip heard before still plays, an unheard one uses the browser voice")
+def t3_22(env: TestEnv) -> None:
+    ctx, page = env.open_page(recorded_audio=True, service_workers="allow")
+    install_audio_context_spy(page)
+    install_speech_spy(page)
+    wait_for_sw_ready_and_controlled(page, env.base_url)
+    goto_route(page, env.base_url, "#/adult/a3/discover")
+    hear = page.get_by_role("button", name=re.compile(r"hear it", re.I)).first
+    hear.click()  # browsers need a tap before they allow sound
+    page.wait_for_function(_CLIPS_STARTED, arg=1)
+
+    ctx.set_offline(True)
+    reload_offline(page)
+    hear.click()
+    page.wait_for_function(_CLIPS_STARTED, arg=1)
+    assert get_speech_log(page) == []
+
+    env.tracker.allow_request_failed(".mp3")
+    env.tracker.allow_console("Failed to load resource")
+    page.get_by_role("button", name=RE_NEXT).first.click()
+    page.wait_for_function("() => window.__speechLog.length >= 1")
+
+
+@test("T3-23", 3, ("F9", "F13"), "Dialogue partner replies are shown and spoken before the next question")
+def t3_23(env: TestEnv) -> None:
+    _, page = env.open_page()
+    install_speech_spy(page)
+    goto_route(page, env.base_url, "#/child/c3/dialogue")
+    page.locator("main button").filter(has_text=re.compile("león", re.I)).first.click()
+    expect(page.get_by_text("¡Sí! ¡El león es grande!")).to_be_visible()
+    expect(page.get_by_text("¿Quién es verde y salta junto al agua?")).to_be_visible(timeout=6000)
+    spoken = [e["text"] for e in get_speech_log(page)]
+    assert "¡Sí! ¡El león es grande!" in spoken, spoken
