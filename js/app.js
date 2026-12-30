@@ -20,6 +20,13 @@ const MODE_LABEL = {
   build: 'Build the Phrase', dialogue: 'Mini-Dialogue', patterns: 'Patterns',
 };
 
+// Phones show the short part only; the rest stays in the accessible name.
+const rest = (t) => `<span class="mode-rest">${t}</span>`;
+const MODE_TAB = {
+  ...MODE_LABEL, listen: `Listen${rest(' &amp; Tap')}`, match: `Match${rest(' Pairs')}`,
+  build: `Build${rest(' the Phrase')}`, dialogue: `${rest('Mini-')}Dialogue`,
+};
+
 const states = { child: loadTrackState('child'), adult: loadTrackState('adult') };
 let prefs = loadPrefs();
 let ctx = null; // per-view mutable state
@@ -149,6 +156,7 @@ function route() {
   ctx = { route: r };
   const track = r.track || null;
   root.dataset.track = track || '';
+  root.dataset.view = r.view === 'unit' || r.view === 'sound' ? 'lesson' : 'browse'; // lessons fit one phone screen
   app.dataset.track = track || '';
   if (track && prefs.lastDoor !== track) setPrefs({ ...prefs, lastDoor: track });
   renderHeaderControls(track);
@@ -235,14 +243,15 @@ function modesFor(unit) {
   return modes;
 }
 function modeBar(track, unitId, modes, current) {
+  if (!modes.length) return '';
   return `<nav class="mode-bar" aria-label="Modes">${modes.map((m, i) =>
-    `<a class="mode-tab" href="#/${track}/${unitId}/${m}" ${m === current ? 'aria-current="page"' : ''}><span class="visually-hidden">Mode ${i + 1}: </span>${MODE_LABEL[m]}</a>`).join('')}</nav>`;
+    `<a class="mode-tab" href="#/${track}/${unitId}/${m}" ${m === current ? 'aria-current="page"' : ''}><span class="visually-hidden">Mode ${i + 1}: </span><span>${MODE_TAB[m]}</span></a>`).join('')}</nav>`;
 }
 function shell(track, unitId, title, modes, current, inner) {
   app.innerHTML = `
-    <section>
-      <p><a class="nav-link" href="#/${track}">← ${TRACK_LABEL[track]} units</a></p>
-      <h1>${esc(title)}</h1>
+    <section class="lesson">
+      <div class="lesson-top"><p><a class="nav-link" href="#/${track}">← ${TRACK_LABEL[track]} units</a></p>
+      <h1>${esc(title)}</h1></div>
       ${modeBar(track, unitId, modes, current)}
       <div id="stage" class="stage-wrap">${inner}</div>
       <div id="app-status" class="visually-hidden" role="status" aria-live="polite"></div>
@@ -310,7 +319,7 @@ function drawDiscover(track, unitId) {
         ${masteryHtml(card, track)}
       </div>
     </article>
-    <div class="seg-group" style="margin-block-start:var(--space-3)">
+    <div class="seg-group card-options">
       <button type="button" class="seg-item btn-toggle" data-action="toggle-syl" aria-pressed="${syl}">Syllable colours</button>
       <button type="button" class="seg-item btn-toggle" data-action="toggle-en" aria-pressed="${showEn}">English</button>
     </div>
@@ -408,7 +417,7 @@ function startMatch(track, unitId) {
   stage().innerHTML = `
     <p class="listen-prompt">${track === 'adult' ? 'Match each picture to its Spanish.' : 'Tap a picture, then tap the sound that matches.'}</p>
     <div class="match-grid" id="mg-pics">${pics}</div>
-    <hr style="border:0;border-block-start:2px dashed var(--border-ui);margin-block:var(--space-4)">
+    <hr class="match-divider">
     <div class="match-grid" id="mg-words">${words}</div>
     <p class="feedback-line" id="fb"></p>`;
   attachArtFallbacks(stage());
@@ -467,7 +476,7 @@ function paintBuild(track, unitId) {
   stage().innerHTML = `
     <div class="build-art">${art(p.artId)}</div>
     <p class="build-prompt">${esc(p.en)}</p>
-    <p class="tabular">${ctx.step + 1} of ${ctx.plan.length}</p>
+    <p class="tabular build-count">${ctx.step + 1} of ${ctx.plan.length}</p>
     <div class="build-tray" aria-label="Your phrase">${tray || '<span class="field-hint">Tap the blocks in order.</span>'}</div>
     <div class="build-bank" aria-label="Blocks">${bank}</div>
     <div class="build-actions">
@@ -503,8 +512,8 @@ function startDialogue(track, unitId) {
   ctx.dlg = planDialogueRound(unit.dialogueId);
   ctx.turn = 0;
   stage().innerHTML = `
-    <div class="dialogue-scene">${art(ctx.dlg.sceneArtId, { decorative: false, alt: ctx.dlg.titleEn })}</div>
-    <h2>${esc(ctx.dlg.titleEn)} <span lang="es" class="unit-es">${esc(ctx.dlg.titleEs)}</span></h2>
+    <div class="dialogue-head"><div class="dialogue-scene">${art(ctx.dlg.sceneArtId, { decorative: false, alt: ctx.dlg.titleEn })}</div>
+    <h2>${esc(ctx.dlg.titleEn)} <span lang="es" class="unit-es">${esc(ctx.dlg.titleEs)}</span></h2></div>
     <div class="dialogue-log" id="dlg-log" aria-live="polite"></div>
     <div class="audio-controls">
       ${btn('dlg-hear', `${ICON_SPEAKER} Hear it`, 'btn-primary')}
@@ -519,8 +528,13 @@ function bubble(kind, speaker, es, en) {
   const showEn = prefs.showEnglish[ctx.route.track];
   return `<div class="bubble bubble--${kind}"><span class="bubble-speaker">${esc(speaker)}</span><p class="bubble-es" lang="es">${esc(es)}</p>${showEn && en ? `<p class="bubble-en">${esc(en)}</p>` : ''}</div>`;
 }
+function addBubble(html) {
+  const log = document.getElementById('dlg-log');
+  log.insertAdjacentHTML('beforeend', html);
+  log.scrollTop = log.scrollHeight; // on phones the log scrolls inside its own box
+}
 function partnerSays(speaker, es, en, audioId) {
-  document.getElementById('dlg-log').insertAdjacentHTML('beforeend', bubble('partner', speaker, es, en));
+  addBubble(bubble('partner', speaker, es, en));
   ctx.heard = { id: audioId, es };
   return say(audioId, es);
 }
@@ -542,6 +556,8 @@ function showTurn(track, reply = null) {
     ${track === 'child' ? `<button type="button" class="btn btn-quiet" data-action="hear-raw" data-id="${c.audioId}" data-text="${esc(c.textEs)}" aria-label="Hear answer ${i + 1}">${ICON_SPEAKER}</button>` : ''}
     <button type="button" class="btn btn-quiet" data-action="dlg-choose" data-id="${c.id}"><span lang="es">${esc(c.textEs)}</span></button></div>`).join('');
   // The conversation grows downwards, so keep the new answers on screen.
+  const log = document.getElementById('dlg-log');
+  log.scrollTop = log.scrollHeight;
   if (ctx.turn > 0) document.getElementById('dlg-choices').scrollIntoView({ block: 'nearest' });
 }
 function chooseDialogue(el) {
@@ -557,8 +573,7 @@ function chooseDialogue(el) {
     return;
   }
   sfx('chime');
-  const log = document.getElementById('dlg-log');
-  log.insertAdjacentHTML('beforeend', bubble('learner', 'You', c.textEs, c.textEn));
+  addBubble(bubble('learner', 'You', c.textEs, c.textEn));
   document.getElementById('dlg-choices').innerHTML = '';
   const last = ctx.turn === ctx.dlg.turns.length - 1;
   const reply = () => partnerSays(turn.speakerName, c.replyEs, c.replyEn, c.replyAudioId);
@@ -585,12 +600,26 @@ function startPatterns(track, unitId) {
   const unit = UNIT_BY_ID[unitId];
   const notes = unit.patternNoteIds.map((id) => PATTERN_NOTES.find((n) => n.id === id)).filter(Boolean);
   const ex = (e) => `<p class="pattern-pair"><span class="pattern-es" lang="es">${esc(e.es)}</span> <span class="pattern-en">${esc(e.en)}</span></p>`;
-  stage().innerHTML = `<div class="pattern-grid">${notes.map((n) => `
+  const verbs = (n) => `<section class="pattern-card pattern-card--verbs"><h2>${esc(n.titleEn)}: endings</h2>
+    ${n.tileGroups.map((g) => `<p><strong>${esc(g.label)}</strong></p><div class="verb-grid">${g.endings.map((e) =>
+      `<span class="verb-tile"><span class="pattern-en">${esc(e.tag)}</span> <span lang="es">${esc(e.full)}</span></span>`).join('')}</div>`).join('')}</section>`;
+  stage().innerHTML = `<div class="pattern-grid" id="pages">${notes.map((n) => `
     <section class="pattern-card"><h2>${esc(n.titleEn)}</h2><p>${esc(n.summaryEn)}</p>
     ${(n.examples || []).map(ex).join('')}
-    ${(n.tileGroups || []).map((g) => `<p><strong>${esc(g.label)}</strong></p><div class="verb-grid">${g.endings.map((e) =>
-      `<span class="verb-tile"><span class="pattern-en">${esc(e.tag)}</span> <span lang="es">${esc(e.full)}</span></span>`).join('')}</div>`).join('')}
-    ${n.tipEn ? `<p class="word-note">${esc(n.tipEn)}</p>` : ''}</section>`).join('')}</div>`;
+    ${n.tipEn ? `<p class="word-note">${esc(n.tipEn)}</p>` : ''}</section>${n.tileGroups ? verbs(n) : ''}`).join('')}</div>${PAGER}`;
+  turnPage(0);
+}
+
+/* Phones show one #pages item at a time with Back and Next; wider screens show them all. */
+const PAGER = `<div class="stage-nav pager">${btn('page-prev', '← Back')}<span class="tabular" id="page-count" aria-live="polite"></span>${btn('page-next', 'Next →', 'btn-sage')}</div>`;
+function turnPage(step) {
+  const items = [...document.getElementById('pages').children];
+  app.querySelector('.pager').hidden = items.length < 2;
+  ctx.page = Math.min(items.length - 1, Math.max(0, (ctx.page || 0) + step));
+  items.forEach((el, i) => el.classList.toggle('is-current', i === ctx.page));
+  document.getElementById('page-count').textContent = `${ctx.page + 1} of ${items.length}`;
+  app.querySelector('[data-action="page-prev"]').disabled = ctx.page === 0;
+  app.querySelector('[data-action="page-next"]').disabled = ctx.page === items.length - 1;
 }
 
 /* ---------- Sound Lab ---------- */
@@ -606,16 +635,23 @@ function renderSoundLab(track) {
     <button type="button" class="btn btn-quiet" data-action="hear-raw" data-id="${m.audioIdB}" data-text="${esc(m.b)}"><span class="pair-side" lang="es">${esc(m.b)}</span></button>
     <p class="field-hint">${esc(m.aEn)} vs ${esc(m.bEn)}. ${esc(m.hintEn)}</p></div>`).join('');
   app.innerHTML = `
-    <section>
-      <p><a class="nav-link" href="#/${track}">← ${TRACK_LABEL[track]} units</a></p>
-      <h1>Sound Lab</h1>
-      <p class="field-hint">Tap a letter to hear it. Spanish vowels are always short and pure. In Spain, z and c before e or i is a soft th.</p>
+    <section class="lesson sound-lab" data-pane="letters">
+      <div class="lesson-top"><p><a class="nav-link" href="#/${track}">← ${TRACK_LABEL[track]} units</a></p>
+      <h1>Sound Lab</h1></div>
+      <div class="mode-bar lab-tabs">
+        <button type="button" class="mode-tab" data-action="lab-pane" data-pane-to="letters" aria-pressed="true">Letters</button>
+        <button type="button" class="mode-tab" data-action="lab-pane" data-pane-to="pairs" aria-pressed="false">Spot the difference</button>
+      </div>
+      <div class="lab-letters">
+      <p class="field-hint" id="lab-hint">Tap a letter to hear it. Spanish vowels are always short and pure. In Spain, z and c before e or i is a soft th.</p>
       <div class="phonics-grid">${tiles}</div>
-      <article class="flashcard" id="phon-detail" style="margin-block-start:var(--space-4)" hidden></article>
-      <h2>Spot the difference</h2>${pairs}
-      <p><a class="btn btn-sage" href="#/${track}/sound/match">Match the sounds →</a></p>
+      <article class="flashcard" id="phon-detail" hidden></article>
+      </div>
+      <div class="lab-pairs"><h2>Spot the difference</h2><div id="pages">${pairs}</div>${PAGER}</div>
+      <p class="lab-match"><a class="btn btn-sage" href="#/${track}/sound/match">Match the sounds →</a></p>
       <div id="app-status" class="visually-hidden" role="status" aria-live="polite"></div>
     </section>`;
+  turnPage(0);
 }
 function showPhonic(el) {
   const track = ctx.route.track;
@@ -626,6 +662,7 @@ function showPhonic(el) {
   app.querySelectorAll('.phonics-tile').forEach((t) => t.setAttribute('aria-pressed', String(t === el)));
   const d = document.getElementById('phon-detail');
   d.hidden = false;
+  document.getElementById('lab-hint').classList.add('is-read');
   d.innerHTML = `<div class="flashcard-art">${art(c.artId, { decorative: false, alt: c.en })}</div>
     <div class="flashcard-body"><p class="word-es" lang="es">${esc(c.es)}</p><p class="phonetic-guide">${esc(c.phonetic)}</p>
     ${(c.ttsText || c.es) !== c.es ? `<p class="unit-es" lang="es">${esc(c.ttsText)}</p>` : ''}
@@ -700,6 +737,12 @@ app.addEventListener('click', (e) => {
     case 'again': route(); break;
     case 'dlg-choose': chooseDialogue(el); break;
     case 'phon': showPhonic(el); break;
+    case 'page-prev': turnPage(-1); break;
+    case 'page-next': turnPage(1); break;
+    case 'lab-pane':
+      app.querySelector('.sound-lab').dataset.pane = el.dataset.paneTo;
+      app.querySelectorAll('.lab-tabs button').forEach((b) => b.setAttribute('aria-pressed', String(b === el)));
+      break;
     default: break;
   }
 });

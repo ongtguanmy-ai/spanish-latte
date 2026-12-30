@@ -684,3 +684,46 @@ def t3_23(env: TestEnv) -> None:
     expect(page.get_by_text("¿Quién es verde y salta junto al agua?")).to_be_visible(timeout=6000)
     spoken = [e["text"] for e in get_speech_log(page)]
     assert "¡Sí! ¡El león es grande!" in spoken, spoken
+
+
+_SMALL_PHONES = ({"width": 375, "height": 553}, {"width": 390, "height": 664})  # visible area in Safari
+
+
+def _assert_one_screen(page, label: str) -> None:
+    over = page.evaluate("() => document.scrollingElement.scrollHeight - window.innerHeight")
+    assert over <= 0, f"{label} needs {over}px of scrolling"
+
+
+@test("T3-24", 3, ("F5", "F14"), "Every Discover card fits one phone screen with Next in view")
+def t3_24(env: TestEnv) -> None:
+    for vp in _SMALL_PHONES:
+        _, page = env.open_page(viewport=vp, has_touch=True, is_mobile=True)
+        for unit in ("child/c1", "child/c4", "adult/a1", "adult/a3", "adult/a4"):
+            goto_route(page, env.base_url, f"#/{unit}/discover")
+            nxt = page.locator('[data-action="next"]')
+            for n in range(1, 11):
+                _assert_one_screen(page, f"{unit} card {n} at {vp}")
+                if n < 10:
+                    expect(nxt).to_be_in_viewport(ratio=1)
+                    nxt.click()
+
+
+@test("T3-25", 3, ("F6", "F7", "F8", "F9", "F14"), "Games, dialogues, patterns and Sound Lab each fit one phone screen")
+def t3_25(env: TestEnv) -> None:
+    for vp in _SMALL_PHONES:
+        _, page = env.open_page(viewport=vp, has_touch=True, is_mobile=True)
+        for unit in ("child/c1", "adult/a1"):
+            for mode in ("listen", "match", "build", "dialogue"):
+                goto_route(page, env.base_url, f"#/{unit}/{mode}")
+                _assert_one_screen(page, f"{unit} {mode} at {vp}")
+        goto_route(page, env.base_url, "#/adult/a6/patterns")
+        page.locator('[data-action="page-next"]').click()
+        _assert_one_screen(page, f"verb endings at {vp}")
+        goto_route(page, env.base_url, "#/adult/sound")
+        for tile in page.locator(".phonics-tile").all():
+            tile.click()
+            _assert_one_screen(page, f"Sound Lab letter at {vp}")
+        page.get_by_role("button", name="Spot the difference").click()
+        page.locator('[data-action="page-next"]').click()
+        expect(page.locator(".minimal-pair:visible")).to_have_count(1)
+        _assert_one_screen(page, f"Sound Lab pairs at {vp}")
