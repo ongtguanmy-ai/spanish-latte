@@ -945,7 +945,8 @@ pre,
   color: var(--ink);
 }
 
-.mode-tab[aria-current="page"] {
+.mode-tab[aria-current="page"],
+.mode-tab[aria-pressed="true"] {
   background-color: var(--cinnamon);
   color: #ffffff;
 }
@@ -1835,6 +1836,454 @@ pre,
   font-size: var(--text-sm);
   font-weight: 700;
   color: var(--sage-deep);
+}
+
+/* Lesson pieces that only change on phones */
+.card-options {
+  margin-block-start: var(--space-3);
+}
+
+.match-divider {
+  margin-block: var(--space-4);
+  border: 0;
+  border-block-start: 2px dashed var(--border-ui);
+}
+
+#phon-detail {
+  margin-block-start: var(--space-4);
+}
+
+.lab-tabs,
+.pager {
+  display: none;
+}
+
+/* Phones, upright: each lesson fits one screen. The header and footer step aside, one part of each
+ * lesson (picture, choices or conversation) takes the spare height, and everything else keeps its size.
+ * Nothing is clipped: if text is enlarged past the screen, the page scrolls and Next stays in view. */
+@media (width <= 40rem) and (height > 28rem) {
+  [data-view="lesson"] body {
+    block-size: 100vh;
+    block-size: 100svh;
+    min-block-size: 0;
+  }
+
+  [data-view="lesson"] :is(.site-header, .site-footer) {
+    display: none;
+  }
+
+  [data-view="lesson"] .site-main {
+    padding-block: max(var(--space-1), env(safe-area-inset-top, 0px)) max(var(--space-2), env(safe-area-inset-bottom, 0px));
+  }
+
+  [data-view="lesson"] :is(.site-main, .app-root, .lesson, .stage-wrap),
+  .lab-letters,
+  .lab-pairs {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    inline-size: 100%;
+  }
+
+  .lesson,
+  .lesson .stage-wrap,
+  .lab-letters,
+  .lab-pairs {
+    gap: var(--space-2);
+  }
+
+  .lesson #stage,
+  .lesson #stage > *,
+  .lesson .mode-bar,
+  .lesson #phon-detail {
+    margin-block: 0;
+  }
+
+  .lesson-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+  }
+
+  .lesson-top p {
+    flex: none;
+  }
+
+  .lesson-top .nav-link {
+    padding-inline: 0;
+  }
+
+  .lesson-top h1 {
+    font-size: 1.125rem;
+    text-align: end;
+  }
+
+  .lesson .mode-bar {
+    flex-wrap: nowrap;
+  }
+
+  .lesson .mode-tab {
+    padding: 0 1px;
+    font-size: 0.8125rem;
+  }
+
+  .mode-rest {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .lesson .stage-nav {
+    position: sticky;
+    inset-block-end: 0;
+    z-index: 5;
+    flex-wrap: nowrap;
+    background-color: var(--bg);
+  }
+
+  /* The games keep this line so tiles do not move when a message appears */
+  .lesson :is(.stage-nav, .build-actions, #dlg-choices) ~ .feedback-line:empty {
+    display: none;
+  }
+
+  /* Pictures fill whatever height is left */
+  .lesson :is(.flashcard-art, .build-art, .choice-card .art-wrap, #mg-pics .match-card) {
+    position: relative;
+  }
+
+  .lesson :is(.flashcard-art, .build-art, .choice-card .art-wrap, #mg-pics .match-card) :is(svg, img) {
+    position: absolute;
+    inset: 4px;
+    inline-size: calc(100% - 8px);
+    block-size: calc(100% - 8px);
+    max-inline-size: none;
+    aspect-ratio: auto;
+    object-fit: contain;
+  }
+
+  /* Discover and the Sound Lab letter card */
+  .lesson .flashcard {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    flex: 1 1 auto;
+    gap: var(--space-2);
+    padding: var(--space-3);
+  }
+
+  .lesson .flashcard-art {
+    flex: 1 1 0;
+    min-block-size: 5.5rem;
+    max-inline-size: none;
+    aspect-ratio: auto;
+  }
+
+  .lesson .flashcard-body {
+    flex-flow: row wrap;
+    align-items: center;
+    gap: var(--space-1) var(--space-3);
+  }
+
+  .lesson .flashcard-body :is(.word-es, .syllables) {
+    font-size: 1.625rem;
+  }
+
+  .lesson .flashcard-body :is(.word-note, .audio-controls) {
+    flex: 1 0 100%;
+  }
+
+  .lesson .word-note {
+    line-height: 1.35;
+  }
+
+  .lesson .audio-controls {
+    flex-wrap: nowrap;
+  }
+
+  .lesson .audio-controls .btn {
+    flex: 1 1 auto;
+    padding-inline: var(--space-2);
+    font-size: 0.9375rem;
+  }
+
+  .lesson .card-options {
+    display: flex;
+    flex-wrap: nowrap;
+  }
+
+  .lesson .card-options .seg-item {
+    flex: 1 1 auto;
+    padding-block: 0;
+    box-shadow: none;
+    border: 0;
+  }
+
+  /* Listen & Tap */
+  .lesson .listen-prompt {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .lesson .choice-grid {
+    flex: 1 1 auto;
+    grid-auto-rows: minmax(6rem, 1fr);
+    gap: var(--space-2);
+  }
+
+  .lesson .choice-grid--2 {
+    grid-template-columns: 1fr;
+  }
+
+  .lesson .choice-card {
+    min-block-size: 0;
+    padding: var(--space-2);
+    gap: var(--space-1);
+  }
+
+  .lesson .choice-card .art-wrap {
+    flex: 1 1 0;
+    inline-size: 100%;
+    min-block-size: 3rem;
+  }
+
+  /* Match Pairs */
+  .lesson #mg-pics {
+    flex: 1 1 auto;
+    grid-auto-rows: minmax(4rem, 1fr);
+  }
+
+  .lesson #mg-pics:has(> :nth-child(5)) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .lesson .match-grid {
+    gap: var(--space-2);
+  }
+
+  .lesson .match-card {
+    min-block-size: var(--target-min);
+    padding: var(--space-1) var(--space-2);
+  }
+
+  .lesson #mg-words .match-card {
+    flex-direction: row;
+  }
+
+  .lesson #mg-words svg {
+    flex: none;
+    inline-size: 1.375rem;
+  }
+
+  .lesson #mg-words .word-es {
+    font-size: 0.9375rem !important;
+  }
+
+  /* Build the Phrase */
+  .lesson .build-art {
+    flex: 1 1 0;
+    inline-size: 100%;
+    min-block-size: 3.5rem;
+    max-inline-size: none;
+  }
+
+  .lesson .build-prompt {
+    font-size: 1.0625rem;
+    line-height: 1.3;
+  }
+
+  .lesson .build-count {
+    font-size: var(--text-sm);
+  }
+
+  .lesson .build-tray {
+    min-block-size: 3.75rem;
+    padding: var(--space-2);
+  }
+
+  /* Mini-Dialogue: older lines scroll inside the conversation box */
+  .lesson .dialogue-head {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+  }
+
+  .lesson .dialogue-scene {
+    flex: none;
+    inline-size: 6rem;
+    margin: 0;
+    border-radius: var(--radius-sm);
+  }
+
+  .lesson .dialogue-head h2 {
+    font-size: 1.0625rem;
+  }
+
+  .lesson .dialogue-log {
+    flex: 1 1 0;
+    min-block-size: 7rem;
+    gap: var(--space-2);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .lesson .bubble {
+    flex: none;
+    gap: 0;
+    padding: var(--space-1) var(--space-3);
+  }
+
+  .lesson .bubble-es {
+    font-size: 1.0625rem;
+    line-height: 1.35;
+  }
+
+  .lesson .dialogue-choices {
+    gap: 0.375rem;
+  }
+
+  .lesson .dialogue-choice .btn {
+    padding-block: var(--space-1);
+  }
+
+  /* Sound Lab and Patterns: one part at a time */
+  .lab-tabs,
+  .pager {
+    display: flex;
+  }
+
+  .lesson.sound-lab[data-pane="letters"] > .lab-pairs,
+  .lesson.sound-lab[data-pane="pairs"] > .lab-letters,
+  .lab-pairs h2,
+  #lab-hint.is-read,
+  .lesson #pages > :not(.is-current) {
+    display: none;
+  }
+
+  .lesson #pages {
+    flex: 1 1 auto;
+  }
+
+  .lab-pairs #pages {
+    align-content: center;
+    display: grid;
+  }
+
+  .lesson .pattern-card {
+    gap: var(--space-2);
+  }
+
+  .lesson .pattern-card--verbs {
+    gap: var(--space-1);
+    padding-block: var(--space-2);
+  }
+
+  .lesson .verb-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-1);
+  }
+
+  .lesson .verb-tile {
+    gap: 0;
+    padding: var(--space-1) var(--space-2);
+    font-size: var(--text-sm);
+    line-height: 1.3;
+  }
+
+  .lesson .phonics-grid {
+    grid-template-columns: repeat(auto-fit, minmax(var(--target-min), 1fr));
+    gap: var(--space-1);
+  }
+
+  .lesson .phonics-tile {
+    min-block-size: var(--target-min);
+    padding: 0;
+    border-radius: var(--radius-sm);
+  }
+
+  .lab-match .btn {
+    inline-size: 100%;
+  }
+}
+
+/* Shorter phones: cards with a note put the picture beside the word */
+@media (width <= 40rem) and (28rem < height <= 41rem) {
+  .lesson .flashcard:has(.word-note) {
+    display: grid;
+    grid-template-columns: minmax(5rem, 30%) 1fr;
+    grid-template-rows: repeat(4, auto);
+    align-content: space-evenly;
+    gap: var(--space-1) var(--space-3);
+  }
+
+  .lesson .flashcard:has(.word-note) .flashcard-art {
+    grid-row: 1 / span 4;
+  }
+
+  .lesson .flashcard:has(.word-note) .flashcard-body {
+    display: contents;
+  }
+
+  .lesson .flashcard:has(.word-note) :is(.word-note, .audio-controls, .mastery) {
+    grid-column: 1 / -1;
+  }
+
+  .lesson .flashcard-body :is(.word-es, .syllables) {
+    font-size: 1.375rem;
+  }
+
+  .lesson .flashcard-body .word-en {
+    font-size: var(--text-body);
+  }
+
+  .lesson .flashcard-art {
+    min-block-size: 4.5rem;
+  }
+
+  .lesson #mg-pics {
+    grid-auto-rows: minmax(3.25rem, 1fr);
+  }
+}
+
+/* Smallest phones: tighter spacing, and progress dots stay on the units page */
+@media (width <= 40rem) and (28rem < height <= 36rem) {
+  .lesson,
+  .lesson .stage-wrap,
+  .lab-letters,
+  .lab-pairs {
+    gap: var(--space-1);
+  }
+
+  .lesson .flashcard {
+    gap: var(--space-1);
+    padding: var(--space-2);
+  }
+
+  .lesson .mastery {
+    display: none;
+  }
+
+  .lesson .word-note {
+    line-height: 1.25;
+    padding-block-start: var(--space-1);
+  }
+
+  .lesson .pattern-card {
+    gap: var(--space-1);
+    padding-block: var(--space-2);
+  }
+
+  .lesson .pattern-card--verbs {
+    padding-block: var(--space-1);
+  }
+
+  .lesson .verb-tile {
+    padding-block: 0;
+  }
 }
 
 /* Motion (case-by-case, explicit properties only) */
