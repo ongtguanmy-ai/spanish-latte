@@ -7,7 +7,7 @@ A calm, visual **Spain Spanish (`es-ES`, Castilian)** learning web app for **chi
 - **Children (`child`)**: Picture-first, spoken-first, and playable without reading. Starts with 2 choices (growing to 3 once a card reaches `box >= 3`), keeps syllable colours on by default, and covers greetings, colours (`marrón`), animals, snacks, numbers 1 to 10 (exact countable drawings), family, body, and nature.
 - **Adult (`adult`)**: Uses the same intuitive children-style visual method rather than dense grammar drills. Adds crisp spelling with blue `el` / rose `la` gender cues, practical Spain Spanish chunks led by **Café & Spanish Latte**, optional English hints (hidden while choosing), cognates, power verb tiles (including `vosotros`), mini-dialogues, and light Latin American footnotes.
 
-The Adult page opens with **Lesson 1** (`#/adult/start`) for complete beginners: six first words, each heard, repeated, recognised, then said from memory.
+The Adult page opens with ten short **lessons** for complete beginners (`js/lesson.js`, from `#/adult/start`): six words or phrases each, heard, repeated, recognised, then said from memory.
 
 Both doors share the **Phonics & Tricky Sounds Lab** (14 sounds covering the 5 pure vowels plus Castilian *distinción* for `z`/`ce`/`ci` as soft `th`, firmer `kh` for `j`/`ge`/`gi`, `ñ`, `ll`, `rr`, silent `h`, `g`/`gü`, and `qu`) and 9 kid-safe minimal pairs (`pero`/`perro`, `casa`/`caza`, `tasa`/`taza`, `siento`/`ciento`, and more).
 

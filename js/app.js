@@ -8,7 +8,7 @@ import {
   finishVisit, unitProgress, trackSummary, planListenRound, planMatchRound,
   planBuildRound, planDialogueRound, masteryLevel,
 } from './session.js';
-import { LESSON1, planLesson, meaningChoices } from './lesson.js';
+import { LESSONS, planLesson, meaningChoices } from './lesson.js';
 import { initAudio, unlockAudio, playClip, stopAudio, playSfx } from './audio.js';
 import { isMicSupported, startRecording, playLastEcho, stopAll as stopMic } from './record.js';
 import { renderArt, loadPicturesManifest, attachArtFallbacks } from './art.js';
@@ -143,7 +143,8 @@ function parseRoute() {
       ? { view: 'unit', track, unitId: 'sound', mode: 'match' }
       : { view: 'sound', track };
   }
-  if (track === 'adult' && parts[1] === 'start') return { view: 'start', track };
+  const lesson = track === 'adult' && LESSONS.find((l) => l.route === parts[1]);
+  if (lesson) return { view: 'start', track, lesson };
   const unit = UNIT_BY_ID[parts[1]];
   if (!unit || unit.track !== track) return { view: 'hub', track };
   return { view: 'unit', track, unitId: unit.id, mode: parts[2] || 'discover' };
@@ -222,7 +223,7 @@ function renderHub(track) {
         <h1>${TRACK_LABEL[track]}</h1>
         <p class="hub-summary tabular">${s.ready} of ${s.total} ready · ${s.practiced} practised · ${s.heard} heard</p>
       </header>
-      ${track === 'adult' ? startCard() : ''}
+      ${track === 'adult' ? lessonCards() : ''}
       <div class="unit-grid-wrap"><div class="unit-grid">
         <a class="unit-card" href="#/${track}/sound">
           <div class="unit-art">${art('unit_sound')}</div>
@@ -238,16 +239,22 @@ function renderHub(track) {
     </section>`;
 }
 
-function startCard() {
-  if (states.adult.lesson1) return '<p class="start-again"><a class="nav-link" href="#/adult/start">Do lesson 1 again</a></p>';
-  return `<a class="start-card" href="#/adult/start"><h2>Start here: lesson 1</h2>
-    <p>New to Spanish? Six first words. You hear each one before you have to say it.</p></a>`;
+function lessonCards() {
+  const done = states.adult;
+  const next = LESSONS.find((l) => !done[l.flag]);
+  const card = next ? `<a class="start-card" href="#/adult/${next.route}">
+    <h2>${next.n === 1 ? 'Start here: lesson 1' : `Next: lesson ${next.n}, ${esc(next.title)}`}</h2>
+    <p>${esc(next.blurb)} You hear each one before you have to say it.</p></a>` : '';
+  const picks = LESSONS.map((l) => `<a class="lesson-pick${done[l.flag] ? ' is-done' : ''}" href="#/adult/${l.route}"
+    aria-label="Lesson ${l.n}: ${esc(l.title)}${done[l.flag] ? ', done' : ''}">${l.n}</a>`).join('');
+  return `${card}<nav class="lesson-picks" aria-label="All lessons"><span>${next ? 'Lessons' : 'All lessons done. Do any of them again.'}</span>${picks}</nav>`;
 }
 
-/* ---------- lesson 1 ---------- */
+/* ---------- lessons ---------- */
 function startLesson() {
-  shell('adult', null, 'Lesson 1', [], '', '');
-  Object.assign(ctx, { steps: planLesson(), step: 0, shown: false, picked: null });
+  const { n, title, words } = ctx.route.lesson;
+  shell('adult', null, `${n}. ${title}`, [], '', '');
+  Object.assign(ctx, { steps: planLesson(words), step: 0, shown: false, picked: null });
   drawLesson();
 }
 function drawLesson() {
@@ -265,8 +272,8 @@ function drawLesson() {
     recognise: '',
     say: 'Say this in Spanish, out loud:',
   }[kind];
-  const note = ctx.step === 0 ? 'The grey line shows how to say it. Say the CAPITALS a little more strongly.' : w.note;
-  const choices = kind === 'recognise' ? `<div class="start-choices">${meaningChoices(w, ctx.step).map((c) =>
+  const note = ctx.step === 0 && ctx.route.lesson.n === 1 ? 'The grey line shows how to say it. Say the CAPITALS a little more strongly.' : w.note;
+  const choices = kind === 'recognise' ? `<div class="start-choices">${meaningChoices(w, ctx.step, ctx.route.lesson.words).map((c) =>
     `<button type="button" class="btn ${done && c.id === w.id ? 'btn-sage' : 'btn-quiet'}" data-action="start-pick" data-id="${c.id}" ${done ? 'disabled' : ''}>${esc(c.en)}</button>`).join('')}</div>
     <p class="feedback-line" id="fb"></p>` : '';
   stage().innerHTML = `
@@ -277,7 +284,7 @@ function drawLesson() {
       <div class="flashcard-body">
         ${kind === 'say' ? `<p class="word-en start-cue">${esc(w.en)}</p>` : ''}
         ${known ? `<p class="word-es" lang="es">${esc(w.es)}</p><p class="phonetic-guide">${esc(w.phonetic)}</p>` : ''}
-        ${teach ? `<p class="word-en">${esc(w.en)}</p><p class="word-note">${esc(note)}</p>` : ''}
+        ${teach ? `<p class="word-en">${esc(w.en)}</p>${note ? `<p class="word-note">${esc(note)}</p>` : ''}` : ''}
         ${known ? `<div class="audio-controls">
           ${btn('hear', `${ICON_SPEAKER} Hear it`, 'btn-primary', `data-id="${w.id}"`)}
           ${btn('hear-slow', `${ICON_TURTLE} Slow`, 'btn-quiet', `data-id="${w.id}"`)}
@@ -299,17 +306,19 @@ function drawLesson() {
   return undefined;
 }
 function finishLesson() {
+  const { n, flag, words } = ctx.route.lesson;
+  const next = LESSONS[n];
   stopAudio();
   ctx.heard = null;
-  states.adult = { ...states.adult, lesson1: true };
+  states.adult = { ...states.adult, [flag]: true };
   persist('adult');
-  stage().innerHTML = `<div class="complete-card"><h2 tabindex="-1">Lesson 1 done</h2>
+  stage().innerHTML = `<div class="complete-card"><h2 tabindex="-1">Lesson ${n} done</h2>
     <p>You can now say:</p>
-    <div class="start-words">${LESSON1.map((w) => `<button type="button" class="btn btn-quiet" data-action="hear" data-id="${w.id}"><b lang="es">${esc(w.es)}</b><span>${esc(w.en)}</span></button>`).join('')}</div>
-    <div class="unit-actions"><a class="btn btn-sage" href="#/adult/a2/discover">Next: ${esc(UNIT_BY_ID.a2.titleEn)}</a>${btn('again', 'Do it again')}</div></div>`;
+    <div class="start-words">${words.map((w) => `<button type="button" class="btn btn-quiet" data-action="hear" data-id="${w.id}"><b lang="es">${esc(w.es)}</b><span>${esc(w.en)}</span></button>`).join('')}</div>
+    <div class="unit-actions">${next ? `<a class="btn btn-sage" href="#/adult/${next.route}">Next: lesson ${next.n}</a>` : '<a class="btn btn-sage" href="#/adult">All units</a>'}${btn('again', 'Do it again')}</div></div>`;
   stage().querySelector('h2').focus({ preventScroll: true });
   sfx('complete');
-  announce('Lesson 1 done');
+  announce(`Lesson ${n} done`);
 }
 
 /* ---------- unit shell ---------- */
