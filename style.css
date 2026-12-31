@@ -796,7 +796,7 @@ pre,
   font-size: var(--text-body);
 }
 
-/* Lesson 1 */
+/* Lessons */
 .start-card {
   display: block;
   margin-block-end: var(--space-4);
@@ -817,8 +817,35 @@ pre,
   font-size: var(--text-heading);
 }
 
-.start-again {
-  margin-block-end: var(--space-3);
+.lesson-picks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-block-end: var(--space-4);
+}
+
+.lesson-picks > span {
+  flex-basis: 100%;
+  color: var(--ink-muted);
+}
+
+.lesson-pick {
+  display: grid;
+  place-items: center;
+  inline-size: var(--target-min);
+  block-size: var(--target-min);
+  border: var(--border-width) solid var(--border-ui);
+  border-radius: 50%;
+  background-color: var(--surface-card);
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.lesson-pick.is-done {
+  background-color: var(--sage);
+  border-color: var(--sage-deep);
+  color: #ffffff;
 }
 
 .start-title {
@@ -2091,13 +2118,24 @@ pre,
     border: 0;
   }
 
-  /* Lesson 1: questions sit in the middle of the card */
+  /* Lessons: questions sit in the middle of the card */
   .lesson .start-test {
     justify-content: center;
   }
 
   .lesson :is(.start-cue, .start-choices, .start-choices + .feedback-line) {
     flex: 1 0 100%;
+  }
+
+  .lesson .complete-card:has(.start-words) {
+    inline-size: 100%;
+    gap: var(--space-2);
+    padding: var(--space-3);
+  }
+
+  .lesson .start-words .btn {
+    padding: var(--space-1) var(--space-2);
+    line-height: 1.2;
   }
 
   /* Listen & Tap */

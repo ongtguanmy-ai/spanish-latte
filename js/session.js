@@ -12,6 +12,7 @@ import {
   DIALOGUES,
   TOO_ALIKE,
 } from './words.js';
+import { LESSONS, lessonFlags } from './lesson.js';
 
 export const GAP = Object.freeze([0, 1, 3, 7, 15]);
 export const KNOWN_BOX = 3;
@@ -246,7 +247,7 @@ export function readState(raw, track = 'child') {
     cards,
     unitsCompleted,
     updatedAt,
-    ...(obj.lesson1 === true && { lesson1: true }),
+    ...lessonFlags(obj),
   };
 }
 
@@ -336,7 +337,7 @@ function mergeStates(existing, incoming, now) {
     cards,
     unitsCompleted,
     updatedAt,
-    ...((existing.lesson1 || incoming.lesson1) && { lesson1: true }),
+    ...lessonFlags(existing, incoming),
   };
 }
 
@@ -574,8 +575,10 @@ function validateBackupStateStrict(obj, expectedTrack) {
       return { ok: false, error: `Backup card "${cardId}" has invalid misses value.` };
     }
   }
-  if (obj.lesson1 !== undefined && typeof obj.lesson1 !== 'boolean') {
-    return { ok: false, error: `Backup ${expectedTrack} lesson 1 flag is invalid.` };
+  for (const { n, flag } of LESSONS) {
+    if (obj[flag] !== undefined && typeof obj[flag] !== 'boolean') {
+      return { ok: false, error: `Backup ${expectedTrack} lesson ${n} flag is invalid.` };
+    }
   }
   if (!Array.isArray(obj.unitsCompleted)) {
     return { ok: false, error: `Backup ${expectedTrack} completed units list is invalid.` };

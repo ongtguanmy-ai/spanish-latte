@@ -729,33 +729,52 @@ def t3_25(env: TestEnv) -> None:
         _assert_one_screen(page, f"Sound Lab pairs at {vp}")
 
 
-@test("T3-26", 3, ("F5", "F14"), "Lesson 1 plays from the Adult page to the end, fits one phone screen and is remembered")
+def _play_lesson(page, n: int, vp) -> None:
+    nxt = page.locator('[data-action="start-next"]')
+    for step in range(1, 25):
+        expect(page.get_by_text(f"{step} of 24", exact=True)).to_be_visible()
+        _assert_one_screen(page, f"Lesson {n} step {step} at {vp}")
+        picks = page.locator('[data-action="start-pick"]')
+        show = page.locator('[data-action="start-show"]')
+        if picks.count():
+            expect(picks).to_have_count(3)
+            expect(nxt).to_be_disabled()
+            picks.first.click()
+            expect(page.locator("#fb")).not_to_be_empty()
+        elif show.count():
+            expect(page.locator("#stage .word-es")).to_have_count(0)
+            show.click()
+            expect(page.locator("#stage .word-es")).to_be_visible()
+        _assert_one_screen(page, f"Lesson {n} step {step} answered at {vp}")
+        expect(nxt).to_be_in_viewport(ratio=1)
+        nxt.click()
+    expect(page.get_by_role("heading", name=f"Lesson {n} done")).to_be_visible()
+    expect(page.locator(".start-words button")).to_have_count(6)
+    _assert_one_screen(page, f"Lesson {n} end at {vp}")
+
+
+def _play_all_lessons(env: TestEnv, vp) -> None:
+    _, page = env.open_page(viewport=vp, has_touch=True, is_mobile=True)
+    goto_route(page, env.base_url, "#/adult")
+    page.get_by_role("link", name="Start here: lesson 1").click()
+    for n in range(1, 11):
+        _play_lesson(page, n, vp)
+        if n == 1:  # the Adult page remembers it and offers the next one
+            goto_route(page, env.base_url, "#/adult")
+            expect(page.get_by_role("link", name="Lesson 1: First words, done")).to_be_visible()
+            page.get_by_role("link", name="Next: lesson 2").click()
+        elif n < 10:
+            page.get_by_role("link", name=f"Next: lesson {n + 1}").click()
+    page.get_by_role("link", name="All units", exact=True).click()
+    expect(page.locator(".lesson-pick.is-done")).to_have_count(10)
+    expect(page.locator(".start-card")).to_have_count(0)
+
+
+@test("T3-26", 3, ("F5", "F14"), "All ten lessons play to the end, fit the smallest phone screen and are remembered")
 def t3_26(env: TestEnv) -> None:
-    for vp in _SMALL_PHONES:
-        _, page = env.open_page(viewport=vp, has_touch=True, is_mobile=True)
-        goto_route(page, env.base_url, "#/adult")
-        page.get_by_role("link", name="Start here: lesson 1").click()
-        nxt = page.locator('[data-action="start-next"]')
-        for n in range(1, 25):
-            expect(page.get_by_text(f"{n} of 24", exact=True)).to_be_visible()
-            _assert_one_screen(page, f"Lesson 1 step {n} at {vp}")
-            picks = page.locator('[data-action="start-pick"]')
-            show = page.locator('[data-action="start-show"]')
-            if picks.count():
-                expect(picks).to_have_count(3)
-                expect(nxt).to_be_disabled()
-                picks.first.click()
-                expect(page.locator("#fb")).not_to_be_empty()
-            elif show.count():
-                expect(page.locator("#stage .word-es")).to_have_count(0)
-                show.click()
-                expect(page.locator("#stage .word-es")).to_be_visible()
-            _assert_one_screen(page, f"Lesson 1 step {n} answered at {vp}")
-            expect(nxt).to_be_in_viewport(ratio=1)
-            nxt.click()
-        expect(page.get_by_role("heading", name="Lesson 1 done")).to_be_visible()
-        expect(page.locator(".start-words button")).to_have_count(6)
-        _assert_one_screen(page, f"Lesson 1 end at {vp}")
-        goto_route(page, env.base_url, "#/adult")
-        expect(page.get_by_role("link", name="Do lesson 1 again")).to_be_visible()
-        expect(page.get_by_role("link", name="Start here: lesson 1")).to_have_count(0)
+    _play_all_lessons(env, _SMALL_PHONES[0])
+
+
+@test("T3-27", 3, ("F5", "F14"), "All ten lessons play to the end, fit a larger phone screen and are remembered")
+def t3_27(env: TestEnv) -> None:
+    _play_all_lessons(env, _SMALL_PHONES[1])
