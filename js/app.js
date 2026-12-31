@@ -8,6 +8,7 @@ import {
   finishVisit, unitProgress, trackSummary, planListenRound, planMatchRound,
   planBuildRound, planDialogueRound, masteryLevel,
 } from './session.js';
+import { LESSON1, planLesson, meaningChoices } from './lesson.js';
 import { initAudio, unlockAudio, playClip, stopAudio, playSfx } from './audio.js';
 import { isMicSupported, startRecording, playLastEcho, stopAll as stopMic } from './record.js';
 import { renderArt, loadPicturesManifest, attachArtFallbacks } from './art.js';
@@ -142,6 +143,7 @@ function parseRoute() {
       ? { view: 'unit', track, unitId: 'sound', mode: 'match' }
       : { view: 'sound', track };
   }
+  if (track === 'adult' && parts[1] === 'start') return { view: 'start', track };
   const unit = UNIT_BY_ID[parts[1]];
   if (!unit || unit.track !== track) return { view: 'hub', track };
   return { view: 'unit', track, unitId: unit.id, mode: parts[2] || 'discover' };
@@ -156,13 +158,14 @@ function route() {
   ctx = { route: r };
   const track = r.track || null;
   root.dataset.track = track || '';
-  root.dataset.view = r.view === 'unit' || r.view === 'sound' ? 'lesson' : 'browse'; // lessons fit one phone screen
+  root.dataset.view = ['unit', 'sound', 'start'].includes(r.view) ? 'lesson' : 'browse'; // lessons fit one phone screen
   app.dataset.track = track || '';
   if (track && prefs.lastDoor !== track) setPrefs({ ...prefs, lastDoor: track });
   renderHeaderControls(track);
   if (r.view === 'landing') renderLanding();
   else if (r.view === 'hub') renderHub(r.track);
   else if (r.view === 'sound') renderSoundLab(r.track);
+  else if (r.view === 'start') startLesson();
   else renderUnit(r);
   attachArtFallbacks(app);
   const h = app.querySelector('h1, h2');
@@ -219,6 +222,7 @@ function renderHub(track) {
         <h1>${TRACK_LABEL[track]}</h1>
         <p class="hub-summary tabular">${s.ready} of ${s.total} ready · ${s.practiced} practised · ${s.heard} heard</p>
       </header>
+      ${track === 'adult' ? startCard() : ''}
       <div class="unit-grid-wrap"><div class="unit-grid">
         <a class="unit-card" href="#/${track}/sound">
           <div class="unit-art">${art('unit_sound')}</div>
@@ -232,6 +236,80 @@ function renderHub(track) {
         ${cards}
       </div></div>
     </section>`;
+}
+
+function startCard() {
+  if (states.adult.lesson1) return '<p class="start-again"><a class="nav-link" href="#/adult/start">Do lesson 1 again</a></p>';
+  return `<a class="start-card" href="#/adult/start"><h2>Start here: lesson 1</h2>
+    <p>New to Spanish? Six first words. You hear each one before you have to say it.</p></a>`;
+}
+
+/* ---------- lesson 1 ---------- */
+function startLesson() {
+  shell('adult', null, 'Lesson 1', [], '', '');
+  Object.assign(ctx, { steps: planLesson(), step: 0, shown: false, picked: null });
+  drawLesson();
+}
+function drawLesson() {
+  const step = ctx.steps[ctx.step];
+  if (!step) return finishLesson();
+  const { kind, word: w } = step;
+  const teach = kind === 'listen' || kind === 'repeat';
+  const known = kind !== 'say' || ctx.shown; // the Spanish is on screen
+  const done = ctx.picked !== null;
+  ctx.heard = known ? { id: w.id, es: w.es } : null;
+  const title = { listen: 'Listen', repeat: 'Say it with the voice', recognise: 'What does it mean?', say: 'Now from memory' }[kind];
+  const ask = {
+    listen: 'Nothing to answer yet. Play it as often as you like.',
+    repeat: 'Say it out loud with the slow voice, then at normal speed.',
+    recognise: '',
+    say: 'Say this in Spanish, out loud:',
+  }[kind];
+  const note = ctx.step === 0 ? 'The grey line shows how to say it. Say the CAPITALS a little more strongly.' : w.note;
+  const choices = kind === 'recognise' ? `<div class="start-choices">${meaningChoices(w, ctx.step).map((c) =>
+    `<button type="button" class="btn ${done && c.id === w.id ? 'btn-sage' : 'btn-quiet'}" data-action="start-pick" data-id="${c.id}" ${done ? 'disabled' : ''}>${esc(c.en)}</button>`).join('')}</div>
+    <p class="feedback-line" id="fb"></p>` : '';
+  stage().innerHTML = `
+    <h2 class="start-title">${title}</h2>
+    ${ask ? `<p class="start-ask">${ask}</p>` : ''}
+    <article class="flashcard${teach ? '' : ' start-test'}">
+      ${teach ? `<div class="flashcard-art">${art(w.artId)}</div>` : ''}
+      <div class="flashcard-body">
+        ${kind === 'say' ? `<p class="word-en start-cue">${esc(w.en)}</p>` : ''}
+        ${known ? `<p class="word-es" lang="es">${esc(w.es)}</p><p class="phonetic-guide">${esc(w.phonetic)}</p>` : ''}
+        ${teach ? `<p class="word-en">${esc(w.en)}</p><p class="word-note">${esc(note)}</p>` : ''}
+        ${known ? `<div class="audio-controls">
+          ${btn('hear', `${ICON_SPEAKER} Hear it`, 'btn-primary', `data-id="${w.id}"`)}
+          ${btn('hear-slow', `${ICON_TURTLE} Slow`, 'btn-quiet', `data-id="${w.id}"`)}
+        </div>` : ''}
+        ${choices}
+      </div>
+    </article>
+    <div class="stage-nav">
+      <span class="tabular">${ctx.step + 1} of ${ctx.steps.length}</span>
+      ${known ? btn('start-next', kind === 'repeat' ? 'I said it →' : 'Next →', 'btn-sage', kind === 'recognise' && !done ? 'disabled' : '')
+        : btn('start-show', 'Show me', 'btn-primary')}
+    </div>`;
+  attachArtFallbacks(stage());
+  if (done) feedback(ctx.picked === w.id ? 'Yes.' : `This one means "${w.en}".`);
+  else announce(`${title}. ${ask}`);
+  if (ctx.step || ctx.shown) stage().querySelector('.stage-nav button:not(:disabled), .start-choices button')?.focus({ preventScroll: true });
+  if (known) say(w.id, w.es, kind === 'repeat');
+  else stopAudio();
+  return undefined;
+}
+function finishLesson() {
+  stopAudio();
+  ctx.heard = null;
+  states.adult = { ...states.adult, lesson1: true };
+  persist('adult');
+  stage().innerHTML = `<div class="complete-card"><h2 tabindex="-1">Lesson 1 done</h2>
+    <p>You can now say:</p>
+    <div class="start-words">${LESSON1.map((w) => `<button type="button" class="btn btn-quiet" data-action="hear" data-id="${w.id}"><b lang="es">${esc(w.es)}</b><span>${esc(w.en)}</span></button>`).join('')}</div>
+    <div class="unit-actions"><a class="btn btn-sage" href="#/adult/a2/discover">Next: ${esc(UNIT_BY_ID.a2.titleEn)}</a>${btn('again', 'Do it again')}</div></div>`;
+  stage().querySelector('h2').focus({ preventScroll: true });
+  sfx('complete');
+  announce('Lesson 1 done');
 }
 
 /* ---------- unit shell ---------- */
@@ -735,6 +813,9 @@ app.addEventListener('click', (e) => {
     case 'dlg-hear': say(ctx.heard.id, ctx.heard.es); break;
     case 'dlg-hear-slow': say(ctx.heard.id, ctx.heard.es, true); break;
     case 'again': route(); break;
+    case 'start-pick': ctx.picked = el.dataset.id; drawLesson(); break;
+    case 'start-show': ctx.shown = true; drawLesson(); break;
+    case 'start-next': Object.assign(ctx, { step: ctx.step + 1, shown: false, picked: null }); drawLesson(); break;
     case 'dlg-choose': chooseDialogue(el); break;
     case 'phon': showPhonic(el); break;
     case 'page-prev': turnPage(-1); break;

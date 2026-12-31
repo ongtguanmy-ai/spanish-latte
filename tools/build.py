@@ -19,6 +19,7 @@ EXPECTED_FILES = [
     "manifest.webmanifest",
     "js/words.js",
     "js/session.js",
+    "js/lesson.js",
     "js/audio.js",
     "js/record.js",
     "js/art.js",
