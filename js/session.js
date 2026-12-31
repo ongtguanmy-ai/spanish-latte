@@ -246,6 +246,7 @@ export function readState(raw, track = 'child') {
     cards,
     unitsCompleted,
     updatedAt,
+    ...(obj.lesson1 === true && { lesson1: true }),
   };
 }
 
@@ -335,6 +336,7 @@ function mergeStates(existing, incoming, now) {
     cards,
     unitsCompleted,
     updatedAt,
+    ...((existing.lesson1 || incoming.lesson1) && { lesson1: true }),
   };
 }
 
@@ -571,6 +573,9 @@ function validateBackupStateStrict(obj, expectedTrack) {
     if (entry.misses !== undefined && !isValidNonNegInt(entry.misses)) {
       return { ok: false, error: `Backup card "${cardId}" has invalid misses value.` };
     }
+  }
+  if (obj.lesson1 !== undefined && typeof obj.lesson1 !== 'boolean') {
+    return { ok: false, error: `Backup ${expectedTrack} lesson 1 flag is invalid.` };
   }
   if (!Array.isArray(obj.unitsCompleted)) {
     return { ok: false, error: `Backup ${expectedTrack} completed units list is invalid.` };

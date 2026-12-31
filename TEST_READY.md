@@ -1,13 +1,13 @@
 # Spanish Latte: browser test suite
 
-**203** Python Playwright tests in 4 tiers (84 / 84 / 25 / 10) run against the finished app at phone and desktop size, online and offline.
+**204** Python Playwright tests in 4 tiers (84 / 84 / 26 / 10) run against the finished app at phone and desktop size, online and offline.
 
 ## Results
 
 | Address | Result |
 |---|---|
-| `/` | 203 of 203 passed |
-| `/spanish-latte/` (as on GitHub Pages) | 203 of 203 passed |
+| `/` | 204 of 204 passed |
+| `/spanish-latte/` (as on GitHub Pages) | 204 of 204 passed |
 
 ## Running it
 

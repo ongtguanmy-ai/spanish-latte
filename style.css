@@ -796,6 +796,75 @@ pre,
   font-size: var(--text-body);
 }
 
+/* Lesson 1 */
+.start-card {
+  display: block;
+  margin-block-end: var(--space-4);
+  padding: var(--space-4);
+  border-radius: var(--radius-lg);
+  background-color: var(--cinnamon);
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.start-card:hover {
+  background-color: var(--cinnamon-deep);
+  color: #ffffff;
+}
+
+.start-card h2 {
+  color: inherit;
+  font-size: var(--text-heading);
+}
+
+.start-again {
+  margin-block-end: var(--space-3);
+}
+
+.start-title {
+  font-size: var(--text-heading);
+}
+
+.start-ask {
+  color: var(--ink-muted);
+}
+
+.start-test,
+.start-title + .flashcard,
+.start-ask + .flashcard {
+  margin-block-start: var(--space-3);
+}
+
+.flashcard.start-test {
+  grid-template-columns: 1fr;
+}
+
+.flashcard .flashcard-body .start-cue {
+  font-size: var(--text-title);
+}
+
+.start-choices {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.start-choices .btn:disabled {
+  opacity: 1;
+}
+
+.start-words {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-2);
+  inline-size: 100%;
+}
+
+.start-words .btn {
+  flex-direction: column;
+  gap: 0;
+}
+
 .mode-shortcuts {
   display: flex;
   flex-wrap: wrap;
@@ -2020,6 +2089,15 @@ pre,
     padding-block: 0;
     box-shadow: none;
     border: 0;
+  }
+
+  /* Lesson 1: questions sit in the middle of the card */
+  .lesson .start-test {
+    justify-content: center;
+  }
+
+  .lesson :is(.start-cue, .start-choices, .start-choices + .feedback-line) {
+    flex: 1 0 100%;
   }
 
   /* Listen & Tap */
